@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import NavIconSvg from './NavIconSvg';
+import { getMarsTime } from '../lib/mars-time.mjs';
 
 const COORDS = {
   '/': { x: 0, y: 0, name: 'CITIZEN SUITE' },
@@ -124,13 +125,7 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
 
   useEffect(() => {
     function updateTime() {
-      const now = new Date();
-      const my38StartUTC = Date.UTC(2024, 10, 12, 0, 0, 0);
-      const timeDeltaMs = now.getTime() - my38StartUTC;
-      const deltaEarthDays = timeDeltaMs / (1000 * 60 * 60 * 24);
-      const totalSolsSinceMY38 = deltaEarthDays / 1.02749125;
-      const solsElapsed = Math.max(0, totalSolsSinceMY38);
-      setSolFraction(solsElapsed - Math.floor(solsElapsed));
+      setSolFraction(getMarsTime(Date.now()).solFraction);
     }
     updateTime();
     const interval = setInterval(updateTime, 10000);
@@ -505,16 +500,18 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                 ? (pathname === '/research' || pathname.startsWith('/research/'))
                 : isRouteActive(sector.route)));
 
+          const activateSector = () => {
+            if (isAcad) {
+              setAcademicSyncActive(!academicSyncActive);
+            } else {
+              handleTransit(sector.route);
+            }
+          };
+
           return (
             <div
               key={sector.id}
-              onClick={() => {
-                if (isAcad) {
-                  setAcademicSyncActive(!academicSyncActive);
-                } else {
-                  handleTransit(sector.route);
-                }
-              }}
+              onClick={activateSector}
               onMouseEnter={() => {
                 setMapHoverNode(sector.title);
                 setHoveredSectorId(sector.id);
@@ -573,7 +570,16 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
               </div>
 
               {/* Title & Redirection Target Row */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', minWidth: 0, gap: '12px' }}>
+              <button
+                type="button"
+                className="map-sector-button"
+                aria-expanded={isAcad ? academicSyncActive : undefined}
+                aria-current={!isAcad && isRouteActive(sector.route) ? 'location' : undefined}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  activateSector();
+                }}
+                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', minWidth: 0, gap: '12px' }}>
                 <span style={{ fontFamily: 'monospace, var(--font-tech)', fontSize: '0.86rem', color: '#ffffff', fontWeight: 'bold', display: 'flex', alignItems: 'flex-start', gap: '8px', minWidth: 0, flexShrink: 1, flex: 1 }}>
                   <span className="sector-card-icon" style={{ width: '18px', height: '18px', display: 'inline-block', flexShrink: 0, color: isCurrentActive ? sector.color : 'rgba(255, 255, 255, 0.45)', transition: 'transform 0.2s ease, filter 0.2s ease', marginTop: '1px' }}>
                     <NavIconSvg type={sector.icon} />
@@ -582,10 +588,10 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                     {sector.title}
                   </span>
                 </span>
-                <span style={{ fontSize: '0.58rem', color: isCurrentActive ? sector.color : 'rgba(255, 255, 255, 0.4)', fontFamily: 'monospace', fontWeight: 600, flexShrink: 0, whiteSpace: 'nowrap', marginTop: '3px' }}>
+                <span aria-hidden="true" style={{ fontSize: '0.58rem', color: isCurrentActive ? sector.color : 'rgba(255, 255, 255, 0.4)', fontFamily: 'monospace', fontWeight: 600, flexShrink: 0, whiteSpace: 'nowrap', marginTop: '3px' }}>
                   {isAcad ? (academicSyncActive ? '[TAP TO BREAK SYNC]' : '[TAP TO SYNC DATA]') : (isCurrentActive ? '[📍 CURRENT LOCATION]' : '[➔ CYCLE]')}
                 </span>
-              </div>
+              </button>
 
               {/* Dynamic walking distance metrics or inline details */}
               <div
@@ -630,7 +636,9 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                   </span>
 
                   {/* Item 1: Habitat Entrance Plaza & Gardens */}
-                  <div
+                  <button
+                    type="button"
+                    aria-current={pathname === '/park' ? 'location' : undefined}
                     onClick={() => {
                       handleTransit('/park');
                     }}
@@ -657,7 +665,7 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                       Park Entrance Plaza
                     </span>
                     {pathname === '/park' && <span style={{ fontSize: '0.52rem' }}>[ ACTIVE ]</span>}
-                  </div>
+                  </button>
 
                   {/* Item 2: Collapsible Neurodiversity Lawn Collapsible Folder */}
                   <div
@@ -703,7 +711,9 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                       ].map((subSector) => {
                         const isSubActive = pathname === subSector.route;
                         return (
-                          <div
+                          <button
+                            type="button"
+                            aria-current={isSubActive ? 'location' : undefined}
                             key={subSector.route}
                             onClick={() => {
                               handleTransit(subSector.route);
@@ -731,7 +741,7 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                               {subSector.label}
                             </span>
                             {isSubActive && <span style={{ fontSize: '0.52rem' }}>[ ACTIVE ]</span>}
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
@@ -760,7 +770,9 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                   </span>
 
                   {/* Item 1: Lab Entrance */}
-                  <div
+                  <button
+                    type="button"
+                    aria-current={pathname === '/research' ? 'location' : undefined}
                     onClick={() => {
                       handleTransit('/research');
                     }}
@@ -807,10 +819,12 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                     ) : (
                       <span style={{ fontSize: '0.52rem', color: 'rgba(255,255,255,0.35)', flexShrink: 0, whiteSpace: 'nowrap', marginTop: '2px' }}>[ ➔ WALK ]</span>
                     )}
-                  </div>
+                  </button>
 
                   {/* Item 2: BCI Pill Bay */}
-                  <div
+                  <button
+                    type="button"
+                    aria-current={pathname === '/research/nanobot-pill' ? 'location' : undefined}
                     onClick={() => {
                       handleTransit('/research/nanobot-pill');
                     }}
@@ -857,7 +871,7 @@ export default function CityGridMap({ isDrawer = false, onTransitStart }) {
                     ) : (
                       <span style={{ fontSize: '0.52rem', color: 'rgba(255,255,255,0.35)', flexShrink: 0, whiteSpace: 'nowrap', marginTop: '2px' }}>[ ➔ WALK ]</span>
                     )}
-                  </div>
+                  </button>
                 </div>
               )}
 

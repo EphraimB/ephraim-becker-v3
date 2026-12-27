@@ -1,0 +1,304 @@
+.clock {
+  grid-column: var(--city-clock-column, 3);
+  width: var(--city-hud-size);
+  color: #fff4e9;
+}
+
+.trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: filter 180ms ease;
+}
+
+.trigger:hover {
+  filter: brightness(1.12);
+}
+
+.trigger:focus-visible,
+.close:focus-visible {
+  outline: 2px solid #86e7f5;
+  outline-offset: 4px;
+}
+
+.clock:has(.dialog[open]) .trigger .face {
+  opacity: 0;
+}
+
+.face {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  isolation: isolate;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 47%, #170b09a8 12%, #190d0a80 53%, transparent 79%),
+    radial-gradient(circle at 26% 20%, #ffe8c12b, transparent 47%, #190c0aab 100%),
+    #503021 url('/assets/images/mars-viking-pia00407.webp') center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px #fff1d139, inset -9px -10px 21px #16090680, 0 4px 14px #07040665;
+  color: #fff6ec;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-shadow: 0 1px 5px #1e0b05f0;
+}
+
+.title {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.title svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.title text {
+  fill: currentColor;
+  stroke: #291710;
+  stroke-width: 0.75;
+  stroke-opacity: 0.78;
+  paint-order: stroke;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+
+.date {
+  position: absolute;
+  inset: 34% 12% auto;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6cqi;
+}
+
+.field {
+  position: relative;
+  display: block;
+  line-height: 1;
+}
+
+.year {
+  font-size: 29cqi;
+  font-weight: 650;
+}
+
+.sol {
+  font-size: 20cqi;
+  font-weight: 550;
+}
+
+.fraction {
+  position: absolute;
+  top: 70%;
+  inset-inline: 20%;
+  color: #fff1df;
+  font-size: 15cqi;
+  font-weight: 550;
+  letter-spacing: 0.045em;
+}
+
+.fieldLabel {
+  position: absolute;
+  top: calc(100% + 1px);
+  inset-inline: 0;
+  font-size: 4.2cqi;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.date .fieldLabel {
+  top: auto;
+  bottom: -5.5cqi;
+  inset-inline: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.globe .fraction {
+  top: 72%;
+}
+
+.fraction .fieldLabel {
+  top: calc(100% + 2px);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #0b0c10bd;
+  backdrop-filter: blur(7px);
+}
+
+.layout {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: max(64px, calc(env(safe-area-inset-top) + 54px)) max(16px, env(safe-area-inset-right))
+    max(64px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.panel {
+  --planet-size: min(34vw, 56dvh, 21rem);
+  display: grid;
+  grid-template-columns: repeat(2, var(--planet-size));
+  gap: clamp(24px, 5vw, 72px);
+  justify-items: center;
+}
+
+.globe {
+  width: var(--planet-size);
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+.earthFace {
+  overflow: hidden;
+  background: #193149;
+  color: #f4f7ff;
+  text-shadow: 0 1px 5px #020711e0;
+}
+
+.earthFace::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 52% 53%, #050c18a8 10%, #060e1c80 52%, #040a1320 89%),
+    radial-gradient(circle at 28% 20%, transparent 47%, #06102378 100%);
+  box-shadow: inset 0 0 0 1px #e8f3ff35, inset -9px -10px 21px #02091670;
+  content: '';
+}
+
+.earthImage {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.earthFace .title text {
+  stroke: #101a29;
+}
+
+.earthTime,
+.earthDate {
+  position: absolute;
+  inset-inline: 14%;
+}
+
+.earthTime {
+  top: 41%;
+  font-size: 21cqi;
+  line-height: 1;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.dayPeriod {
+  font-size: 0.33em;
+  font-weight: 600;
+}
+
+.earthDate {
+  top: 70%;
+  font-size: 6cqi;
+  font-weight: 550;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.close {
+  position: fixed;
+  z-index: 1;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #f3f4ff2b;
+  border-radius: 50%;
+  background: #eef3ff18;
+  color: #f3f4ff;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: #eef3ff32;
+}
+
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    --planet-size: min(76vw, 17.5rem);
+    grid-template-columns: var(--planet-size);
+    gap: clamp(20px, 5vw, 32px);
+  }
+
+  .layout {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
+}

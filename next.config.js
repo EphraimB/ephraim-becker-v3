@@ -5,7 +5,7 @@ const nextConfig = {
     unoptimized: true, // Required for static export
   },
   reactStrictMode: true,
-  allowedDevOrigins: ['192.168.1.168', '192.168.1.168:3000', '192.168.1.168:8000'],
+  allowedDevOrigins: ['192.168.1.165'],
 };
 
 module.exports = nextConfig;

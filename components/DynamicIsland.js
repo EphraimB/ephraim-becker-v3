@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import NavIconSvg from './NavIconSvg';
 import SolClock from './SolClock';
-import { cyclingEstimate, searchCity } from '../lib/city-navigation';
-import { completionYears, emptyCriteria, filterProjects, getFacet, normalize, suggestedFacets, writeCriteria } from '../lib/portfolio-search';
+import { citySectors, cyclingEstimate, searchCity } from '../lib/city-navigation';
+import { emptyCriteria, filterProjects, getFacet, interpretPortfolioQuery, normalize, writeCriteria } from '../lib/portfolio-search';
 import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfolio-criteria';
+
+const shortcutLabels = { suite: 'Citizen Suite', portfolio: 'Portfolio', research: 'Research Lab', museum: 'Museum' };
 
 function SearchIcon() {
   return (
@@ -42,80 +44,66 @@ function LocationIcon() {
   );
 }
 
-function ProjectRefinements({ criteria, matches, onChange }) {
-  const suggestions = suggestedFacets(matches, criteria.facets);
-  const visible = ['Category', 'Technology', 'Tag', 'Development', 'Status']
-    .map((type) => suggestions.find((facet) => facet.type === type)).filter(Boolean).slice(0, 4);
-  const remaining = suggestions.filter((facet) => !visible.includes(facet));
-  const active = criteria.facets.map(getFacet);
-  const differentiated = criteria.from || criteria.to || criteria.sort === 'oldest';
-  const add = (id) => onChange({ ...criteria, facets: [...criteria.facets, id] });
+const searchExamples = [
+  'Search Ares City…',
+  'Show all projects from 2024…',
+  'Find my React projects…',
+  'Show finished projects…',
+  'Projects using Blender…',
+  'Explore the Research Lab…',
+];
 
-  const chip = ({ id, label, type, count }) => (
-    <button key={id} type="button" className="island-chip" onClick={() => add(id)}
-      aria-label={`Filter by ${type.toLowerCase()}: ${label}, ${count} matching projects`} title={type}>{label}</button>
-  );
+function SearchField({ input, value, onChange, onKeyDown }) {
+  const [focused, setFocused] = useState(false);
+  const [example, setExample] = useState(0);
+
+  useEffect(() => {
+    if (focused || value) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    const updateRotation = () => {
+      window.clearInterval(timer);
+      if (motion.matches) setExample(0);
+      else timer = window.setInterval(() => setExample((index) => (index + 1) % searchExamples.length), 6500);
+    };
+    updateRotation();
+    motion.addEventListener('change', updateRotation);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener('change', updateRotation);
+    };
+  }, [focused, value]);
 
   return (
-    <section className="island-refinements" aria-label="Refine portfolio projects">
-      {(active.length > 0 || criteria.query || differentiated) && (
-        <div className="island-facets">
-          {active.map(({ id, label }) => (
-            <button key={id} type="button" className="island-chip island-chip-active"
-              aria-label={`Remove filter ${label}`} onClick={() => onChange({ ...criteria, facets: criteria.facets.filter((facet) => facet !== id) })}>
-              {label} <span aria-hidden="true">×</span>
-            </button>
-          ))}
-          {[
-            ['from', criteria.from && `From ${criteria.from}`, null],
-            ['to', criteria.to && `Through ${criteria.to}`, null],
-            ['sort', criteria.sort === 'oldest' && 'Oldest first', 'newest'],
-          ].filter(([, label]) => label).map(([key, label, reset]) => (
-            <button key={key} type="button" className="island-chip island-chip-active"
-              aria-label={`Remove ${label}`} onClick={() => onChange({ ...criteria, [key]: reset })}>
-              {label} <span aria-hidden="true">×</span>
-            </button>
-          ))}
-          <button type="button" className="island-chip" onClick={() => onChange(emptyCriteria)}>Clear all</button>
-        </div>
-      )}
-      {visible.length > 0 && (
-        <div className="island-facets" aria-label="Suggested filters">{visible.map(chip)}</div>
-      )}
-      {(matches.length > 0 || differentiated) && (
-        <details className="island-more-filters">
-          <summary>More filters and sorting</summary>
-          {remaining.length > 0 && <div className="island-facets">{remaining.map(chip)}</div>}
-          <div className="island-filter-fields">
-            <label>From year
-              <select value={criteria.from ?? ''} onChange={(event) => {
-                const from = Number(event.target.value) || null;
-                onChange({ ...criteria, from, to: criteria.to && from > criteria.to ? from : criteria.to });
-              }}>
-                <option value="">Any</option>
-                {completionYears.map((year) => <option key={year}>{year}</option>)}
-              </select>
-            </label>
-            <label>Through year
-              <select value={criteria.to ?? ''} onChange={(event) => {
-                const to = Number(event.target.value) || null;
-                onChange({ ...criteria, to, from: to && criteria.from > to ? to : criteria.from });
-              }}>
-                <option value="">Any</option>
-                {completionYears.map((year) => <option key={year}>{year}</option>)}
-              </select>
-            </label>
-            <label>Order
-              <select value={criteria.sort} onChange={(event) => onChange({ ...criteria, sort: event.target.value })}>
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-              </select>
-            </label>
-          </div>
-        </details>
-      )}
-    </section>
+    <div className="island-search-field">
+      <SearchIcon />
+      <div className="island-search-entry">
+        <input ref={input} type="search" aria-label="Search city and portfolio"
+          placeholder={focused ? searchExamples[0] : undefined} value={value}
+          onChange={onChange} onKeyDown={onKeyDown}
+          onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
+        {!focused && !value && (
+          <span key={example} className="island-search-example" aria-hidden="true">{searchExamples[example]}</span>
+        )}
+      </div>
+    </div>
   );
+}
+
+function summarizeSearch(criteria, interpreted) {
+  const { facets, unfinished, years, sort, text } = interpreted;
+  const labels = [...new Set([...criteria.facets, ...facets])].map((id) => {
+    const { type, label } = getFacet(id);
+    return `${type}: ${label}`;
+  });
+  if (unfinished) labels.push('Status: Unfinished');
+  for (const [from, to] of years) labels.push(from === to ? `Year: ${from}` : `Years: ${from}–${to}`);
+  if (criteria.from) labels.push(`From ${criteria.from}`);
+  if (criteria.to) labels.push(`Through ${criteria.to}`);
+  const order = sort ?? (criteria.sort === 'oldest' ? 'oldest' : null);
+  if (order) labels.push(order === 'oldest' ? 'Oldest first' : 'Newest first');
+  if (labels.length && text) labels.push(`Text: “${text}”`);
+  return labels;
 }
 
 export default function DynamicIsland({ pathname, sectorName }) {
@@ -123,53 +111,59 @@ export default function DynamicIsland({ pathname, sectorName }) {
   const [expanded, setExpanded] = useState(false);
   const criteria = usePortfolioCriteria();
   const typing = useRef(false);
-  const [highlighted, setHighlighted] = useState(-1);
   const [target, setTarget] = useState(null);
   const [pending, startTransition] = useTransition();
   const island = useRef(null);
   const toggle = useRef(null);
   const input = useRef(null);
+  const restoreFocus = useRef(false);
 
   const cycling = pending && target && target.route !== pathname;
   const onPortfolio = pathname === '/portfolio';
   const hasQuery = Boolean(normalize(criteria.query));
   const hasRefinements = criteria.facets.length > 0 || criteria.from || criteria.to || criteria.sort === 'oldest';
-  const showProjects = hasQuery || hasRefinements;
-  const matchedProjects = expanded && (onPortfolio || showProjects) ? filterProjects(criteria) : [];
-  const groups = expanded ? [
-    { kind: 'city', label: 'City destinations', items: searchCity(criteria.query, pathname) },
-    { kind: 'project', label: 'Portfolio projects', items: !onPortfolio && showProjects
-      ? [...matchedProjects].sort((a, b) => Number(b.name.includes(normalize(criteria.query))) - Number(a.name.includes(normalize(criteria.query))))
-        .map(({ project }) => ({
-          kind: 'project', title: project.title, id: `project-${project.id}`, icon: 'portfolio', route: '/portfolio',
-          href: `/portfolio?project=${encodeURIComponent(project.id)}`,
-        })) : [] },
-  ] : [];
-  const options = groups.flatMap(({ items }) => items).filter(({ href }) => href);
-  const focused = options[highlighted];
+  const interpreted = expanded ? interpretPortfolioQuery(criteria.query) : null;
+  const queryLabels = interpreted ? summarizeSearch(criteria, interpreted) : [];
+  const cityQuery = criteria.query.replace(/^\s*(?:explore|visit|go to|take me to)\s+(?:the\s+)?/i, '');
+  const cityMatches = expanded && normalize(cityQuery) ? searchCity(cityQuery, pathname) : [];
+  const matchingRoutes = new Set(cityMatches.map(({ route }) => route));
+  const secondary = cityMatches.find(({ route, href }) => href && !citySectors.some((sector) => sector.route === route));
+  const mapOnly = !cityMatches.some(({ href }) => href) ? cityMatches[0] : null;
+  const projectCount = interpreted && (hasQuery || hasRefinements) ? filterProjects(criteria, interpreted).length : 0;
+  const portfolioIntent = interpreted && (interpreted.projectIntent || queryLabels.length > 0 || !cityMatches.length && projectCount > 0);
+  const showArchiveAction = !onPortfolio && portfolioIntent;
+  const searchFeedback = queryLabels.join(' · ') ||
+    (onPortfolio && interpreted?.text ? `Text: “${interpreted.text}”` : '');
+  const noMatches = hasQuery && !cityMatches.length && !projectCount;
+  const canClear = Boolean(criteria.query || hasRefinements);
+  const showFeedback = expanded && (canClear || showArchiveAction || secondary || mapOnly);
 
   useEffect(() => {
     setExpanded(false);
     typing.current = false;
-    setHighlighted(-1);
   }, [pathname]);
 
   useEffect(() => {
     const stopTyping = () => {
       typing.current = false;
-      setHighlighted(-1);
     };
     window.addEventListener('popstate', stopTyping);
     return () => window.removeEventListener('popstate', stopTyping);
   }, []);
 
+  useLayoutEffect(() => {
+    if (expanded) input.current?.focus({ preventScroll: true });
+    else if (restoreFocus.current) {
+      restoreFocus.current = false;
+      toggle.current?.focus({ preventScroll: true });
+    }
+  }, [expanded]);
+
   useEffect(() => {
     if (!expanded) return;
-    input.current?.focus({ preventScroll: true });
     const dismiss = (event) => {
       if (!island.current?.contains(event.target)) {
         setExpanded(false);
-        setHighlighted(-1);
         typing.current = false;
       }
     };
@@ -177,15 +171,10 @@ export default function DynamicIsland({ pathname, sectorName }) {
     return () => document.removeEventListener('pointerdown', dismiss);
   }, [expanded]);
 
-  useEffect(() => {
-    if (focused) document.getElementById(`island-result-${focused.id}`)?.scrollIntoView({ block: 'nearest' });
-  }, [focused?.id]);
-
   function closeNavigation() {
+    restoreFocus.current = true;
     setExpanded(false);
     typing.current = false;
-    setHighlighted(-1);
-    toggle.current?.focus({ preventScroll: true });
   }
 
   function navigate(destination) {
@@ -202,7 +191,6 @@ export default function DynamicIsland({ pathname, sectorName }) {
   }
 
   function changeCriteria(next) {
-    setHighlighted(-1);
     updatePortfolioCriteria(next);
     typing.current = false;
     input.current?.focus({ preventScroll: true });
@@ -215,27 +203,13 @@ export default function DynamicIsland({ pathname, sectorName }) {
   }
 
   function handleSearchKey(event) {
-    if (event.nativeEvent.isComposing || !options.length) return;
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      if (focused || !onPortfolio || !hasQuery) navigate(focused ?? options[0]);
-    }
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const delta = event.key === 'ArrowDown' ? 1 : -1;
-      setHighlighted((index) => index < 0 && delta < 0
-        ? options.length - 1 : (index + delta + options.length) % options.length);
-    }
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing || !hasQuery) return;
+    event.preventDefault();
+    const city = cityMatches.find(({ href }) => href);
+    const exactCity = city && city.name === normalize(cityQuery);
+    if (city && (exactCity || !portfolioIntent)) navigate(city);
+    else if (showArchiveAction) openMatchingProjects();
   }
-
-  const refinements = expanded && (onPortfolio || showProjects) && (
-    <>
-      <ProjectRefinements criteria={criteria} matches={matchedProjects} onChange={changeCriteria} />
-      {!onPortfolio && matchedProjects.length > 0 && (
-        <button type="button" className="island-chip island-view-projects" onClick={openMatchingProjects}>View matching projects</button>
-      )}
-    </>
-  );
 
   return (
     <header className="city-header">
@@ -249,67 +223,68 @@ export default function DynamicIsland({ pathname, sectorName }) {
         }}>
         <div className="city-island-top">
           <button ref={toggle} type="button" className="city-island-toggle"
-            tabIndex={expanded ? -1 : 0} aria-expanded={expanded} aria-controls="city-island-results"
+            tabIndex={expanded ? -1 : 0}
+            aria-expanded={expanded} aria-controls={expanded ? "city-island-inline" : undefined}
             aria-label={cycling ? `Cycling to ${target.title}. Open navigation` : `Open navigation. Current location: ${sectorName}`}
             onClick={() => setExpanded(true)}>
             <span className="city-island-icon" title={cycling ? undefined : 'Current location'}>
               {cycling ? <BicycleIcon animated /> : <LocationIcon />}
             </span>
-            <span className="city-island-sector">{cycling ? `Cycling to ${target.title}` : sectorName}</span>
+            <span className="city-island-location">
+              <span className="city-island-sector">{cycling ? `Cycling to ${target.title}` : sectorName}</span>
+              {!cycling && <small>Current location</small>}
+            </span>
             {!cycling && <span className="city-island-search-cue"><SearchIcon /></span>}
           </button>
           {expanded && (
-            <div className="island-search-row">
-              <SearchIcon />
-              <input ref={input} type="search" role="combobox" aria-label="Search city and portfolio"
-                aria-expanded="true" aria-controls="city-island-results" aria-autocomplete="list"
-                aria-activedescendant={focused ? `island-result-${focused.id}` : undefined}
-                placeholder="Search Ares City" value={criteria.query}
+            <div className="island-search-row" id="city-island-inline">
+              <SearchField input={input} value={criteria.query} onKeyDown={handleSearchKey}
                 onChange={(event) => {
                   updatePortfolioCriteria({ ...criteria, query: event.target.value }, typing.current);
                   typing.current = true;
-                  setHighlighted(-1);
-                }}
-                onKeyDown={handleSearchKey} />
+                }} />
+              <nav className="island-shortcuts" aria-label="Primary navigation">
+                {citySectors.map(({ id, route, title, icon }) => {
+                  const estimate = cyclingEstimate(pathname, route);
+                  return (
+                    <button key={route} type="button" className="island-shortcut"
+                      aria-label={title} aria-current={pathname === route ? 'page' : undefined}
+                      aria-description={[
+                        matchingRoutes.has(route) && 'Matches your search',
+                        estimate && `Estimated cycling: ${estimate.duration}, ${estimate.distance}`,
+                      ].filter(Boolean).join('. ') || undefined}
+                      data-matches={matchingRoutes.has(route) || undefined}
+                      onClick={() => navigate({ title, route, href: route })}>
+                      <span className="island-shortcut-label" aria-hidden="true">
+                        <span className="city-island-icon"><NavIconSvg type={icon} /></span>{shortcutLabels[id]}
+                      </span>
+                      {estimate && <small className="island-estimate" aria-hidden="true"><BicycleIcon />{estimate.duration} · {estimate.distance}</small>}
+                    </button>
+                  );
+                })}
+              </nav>
               <button type="button" aria-label="Close navigation" className="island-close" onClick={closeNavigation}>×</button>
             </div>
           )}
         </div>
-        <div className="city-island-panel" inert={!expanded}>
-          <div className="city-island-panel-clip">
-            <div className="city-island-details">
-              {onPortfolio && refinements}
-              <div id="city-island-results" role="listbox" aria-label="Navigation destinations">
-              {groups.filter(({ items }) => items.length).map(({ kind, label, items }) => (
-                <div key={kind} role="group" aria-label={label} className="island-result-group">
-                  {criteria.query.trim() && <div aria-hidden="true" className="island-group-label">{label}</div>}
-                  {items.map((item) => {
-                    const estimate = item.kind === 'city' && item.href ? cyclingEstimate(pathname, item.route) : null;
-                    const current = item.kind === 'city' && item.route === pathname;
-                    return (
-                      <div key={item.id} id={`island-result-${item.id}`} role="option"
-                        aria-selected={item.id === focused?.id} aria-current={current ? 'page' : undefined}
-                        aria-disabled={!item.href || undefined} className="island-result"
-                        onMouseDown={(event) => event.preventDefault()}
-                        onClick={() => { if (item.href) navigate(item); }}>
-                        <span className="city-island-icon" aria-hidden="true"><NavIconSvg type={item.icon} /></span>
-                        <span className="island-result-text">
-                          {item.title}
-                          {estimate && <small className="island-estimate"><BicycleIcon /><span className="island-visually-hidden">Estimated cycling: </span>{estimate.duration} · {estimate.distance}</small>}
-                        </span>
-                        {current && <small>Current</small>}
-                        {!item.href && <small>Map only</small>}
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
-              </div>
-              {!onPortfolio && refinements}
-              {expanded && (!onPortfolio || !matchedProjects.length) && !groups.some(({ items }) => items.length) && <p role="status" className="island-empty">No results found.</p>}
+        {showFeedback && (
+          <div className="island-query-feedback">
+            <div className="island-query-summary">
+              {showArchiveAction && (
+                <button type="button" onClick={openMatchingProjects}
+                  aria-label={`Open Portfolio Archives with ${projectCount} matching projects`}>Open Archives · {projectCount}</button>
+              )}
+              {secondary && <button type="button" onClick={() => navigate(secondary)}>{secondary.title}</button>}
+              {mapOnly && <span>{mapOnly.title} · Map only</span>}
+              {(searchFeedback || noMatches) && (
+                <span role="status">{[searchFeedback, noMatches && 'No matches'].filter(Boolean).join(' · ')}</span>
+              )}
             </div>
+            {canClear && (
+              <button type="button" aria-label="Clear search and filters" onClick={() => changeCriteria(emptyCriteria)}>Clear</button>
+            )}
           </div>
-        </div>
+        )}
         <span className="island-visually-hidden" role="status">{cycling ? `Cycling to ${target.title}` : ''}</span>
       </div>
       <SolClock />

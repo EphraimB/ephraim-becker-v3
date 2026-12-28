@@ -12,6 +12,153 @@
   grid-template-columns: repeat(2, 1fr) !important;
 }
 
+.modal-gallery-grid .gallery-thumbnail { min-width: 0; font: inherit; color: inherit; }
+.modal-gallery-grid .gallery-thumb-label { display: block; }
+.modal-gallery-grid .gallery-thumbnail:focus-visible { outline: 2px solid #ffdcbb; outline-offset: 2px; }
+.lightbox-overlay button:focus-visible { outline: 2px solid #ffdcbb !important; outline-offset: 3px; }
+
+.archive-gallery-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .modal-download-item:not(:last-child) {
   border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Archive presentations share one full-entry project trigger. */
+.portfolio-grid-deck .project-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  height: auto;
+  background: transparent;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.archive-entry-surface {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(6, 9, 20, .78);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.portfolio-grid-deck .project-title-button::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 13px;
+}
+
+.portfolio-grid-deck .project-title-button:focus-visible { outline: none; }
+.portfolio-grid-deck .project-title-button:focus-visible::after {
+  outline: 2px solid #ffdcbb;
+  outline-offset: -2px;
+}
+
+.archive-entry-copy,
+.archive-entry-meta,
+.archive-title-meta { min-width: 0; }
+.archive-entry-copy { overflow-wrap: anywhere; }
+.archive-title-meta .project-card-date,
+.archive-entry-meta .project-card-date { color: #c9bac0; }
+
+.portfolio-grid-deck[data-archive-view="cards"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  align-items: stretch;
+}
+
+.portfolio-grid-deck[data-archive-view="cards"] .project-card { gap: 12px; padding: 12px; }
+.portfolio-grid-deck[data-archive-view="cards"] .archive-entry-copy { flex: 1; }
+
+.archive-project-cover {
+  display: grid;
+  position: relative;
+  place-items: center;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #e5ad8440;
+  border-radius: 8px;
+  color: #e5ad84;
+  background: radial-gradient(ellipse at center, #4b2c29, #171622);
+}
+
+.archive-project-cover img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.archive-project-cover svg { width: 32px; height: 32px; }
+
+.portfolio-grid-deck:is([data-archive-view="list"], [data-archive-view="titles"]) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+
+.portfolio-grid-deck[data-archive-view="list"] .project-card {
+  display: grid;
+  grid-template: 'cover copy meta' auto / clamp(88px, 17vw, 178px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+}
+.portfolio-grid-deck[data-archive-view="list"] .archive-project-cover { grid-area: cover; aspect-ratio: 4 / 3; }
+.portfolio-grid-deck[data-archive-view="list"] .archive-entry-copy { grid-area: copy; }
+.portfolio-grid-deck[data-archive-view="list"] .archive-entry-meta { grid-area: meta; }
+.portfolio-grid-deck[data-archive-view="list"] .project-card-desc { -webkit-line-clamp: 2; }
+.portfolio-grid-deck[data-archive-view="list"] .project-card-meta { padding: 0; border: 0; }
+
+.portfolio-grid-deck[data-archive-view="titles"] .project-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.portfolio-grid-deck[data-archive-view="titles"] .project-card-title { margin: 0; padding: 0; border: 0; }
+.archive-title-meta { display: flex; flex: none; align-items: center; gap: 8px; }
+
+dialog.portfolio-modal-overlay {
+  margin: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+}
+dialog.portfolio-modal-overlay:not([open]) { display: none; }
+dialog.portfolio-modal-overlay::backdrop { background: transparent; }
+
+@media (max-width: 600px) {
+  .portfolio-grid-deck[data-archive-view="list"] .project-card {
+    grid-template: 'cover copy' auto 'cover meta' auto / clamp(72px, 22vw, 115px) minmax(0, 1fr);
+    gap: 5px 9px;
+  }
+  .portfolio-grid-deck[data-archive-view="list"] .project-card-title { margin-bottom: 4px; }
+  .portfolio-grid-deck[data-archive-view="titles"] .project-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-grid-deck .project-card,
+  .portfolio-grid-deck .badge-vibe-coded,
+  dialog.portfolio-modal-overlay,
+  .portfolio-modal-content,
+  .lightbox-overlay { animation: none; transition: none; }
+  .portfolio-grid-deck .project-card:hover { transform: none; }
+  .modal-gallery-grid .gallery-thumbnail,
+  .modal-gallery-grid .gallery-thumbnail-overlay,
+  .lightbox-overlay button { transition: none !important; }
+  .modal-gallery-grid .gallery-thumbnail:hover { transform: none; }
+  .lightbox-overlay .lightbox-arrow-btn:hover,
+  .lightbox-overlay .lightbox-arrow-btn:active { transform: translateY(-50%) !important; }
 }

@@ -1,16 +1,20 @@
 .clock {
-  grid-column: var(--city-clock-column, 3);
+  grid-column: 1;
   width: var(--city-hud-size);
   color: #fff4e9;
 }
 
 .trigger {
-  display: block;
+  display: grid;
+  place-items: center;
   width: 100%;
-  padding: 0;
-  border: 0;
+  height: var(--city-hud-size);
+  padding: 2px;
+  border: 1px solid var(--city-hud-border);
+  overflow: hidden;
   border-radius: 50%;
-  background: transparent;
+  background: var(--city-hud-bg);
+  box-shadow: var(--city-hud-shadow);
   color: inherit;
   cursor: pointer;
   transition: filter 180ms ease;
@@ -20,7 +24,15 @@
   filter: brightness(1.12);
 }
 
-.trigger:focus-visible,
+.trigger:active {
+  filter: brightness(.93);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--city-hud-focus);
+  outline-offset: -3px;
+}
+
 .close:focus-visible {
   outline: 2px solid #86e7f5;
   outline-offset: 4px;
@@ -48,6 +60,14 @@
   font-variant-numeric: tabular-nums;
   text-align: center;
   text-shadow: 0 1px 5px #1e0b05f0;
+}
+
+.trigger .face {
+  overflow: hidden;
+  color: var(--city-hud-text);
+  background: linear-gradient(#502d2380, #2b15137a),
+    var(--city-hud-bg) url('/assets/images/mars-viking-pia00407.webp') center / cover;
+  box-shadow: none;
 }
 
 .title {

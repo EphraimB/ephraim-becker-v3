@@ -1,14 +1,34 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, useTransition } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, useTransition } from 'react';
+import { flushSync } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import NavIconSvg from './NavIconSvg';
 import SolClock from './SolClock';
-import { citySectors, cyclingEstimate, searchCity } from '../lib/city-navigation';
-import { emptyCriteria, filterProjects, getFacet, interpretPortfolioQuery, normalize, writeCriteria } from '../lib/portfolio-search';
+import { citySectors, cyclingEstimate } from '../lib/city-navigation';
+import { emptyCriteria, getFacet, interpretPortfolioQuery, normalize } from '../lib/portfolio-search';
 import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfolio-criteria';
 
-const shortcutLabels = { suite: 'Citizen Suite', portfolio: 'Portfolio', research: 'Research Lab', museum: 'Museum' };
+const tipKey = 'ares-destination-tip-dismissed';
+const searchPlaceholder = 'Search projects...';
+
+function DirectionsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11 2.8a1.4 1.4 0 0 1 2 0l8.2 8.2a1.4 1.4 0 0 1 0 2L13 21.2a1.4 1.4 0 0 1-2 0L2.8 13a1.4 1.4 0 0 1 0-2L11 2.8Z M8 16v-5h8m-3-3 3 3-3 3" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55"
+      strokeLinecap="round" aria-hidden="true">
+      <path d="m7 7 10 10M17 7 7 17" />
+    </svg>
+  );
+}
 
 function SearchIcon() {
   return (
@@ -37,54 +57,22 @@ function BicycleIcon({ animated = false }) {
 
 function LocationIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-      <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" />
-      <circle cx="12" cy="10" r="2.3" fill="#84e4f4" stroke="none" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 9a6 6 0 1 0-12 0c0 4.5 6 10 6 10s6-5.5 6-10Z" />
+      <circle cx="12" cy="9" r="2" />
     </svg>
   );
 }
 
-const searchExamples = [
-  'Search Ares City…',
-  'Show all projects from 2024…',
-  'Find my React projects…',
-  'Show finished projects…',
-  'Projects using Blender…',
-  'Explore the Research Lab…',
-];
-
-function SearchField({ input, value, onChange, onKeyDown }) {
-  const [focused, setFocused] = useState(false);
-  const [example, setExample] = useState(0);
-
-  useEffect(() => {
-    if (focused || value) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer;
-    const updateRotation = () => {
-      window.clearInterval(timer);
-      if (motion.matches) setExample(0);
-      else timer = window.setInterval(() => setExample((index) => (index + 1) % searchExamples.length), 6500);
-    };
-    updateRotation();
-    motion.addEventListener('change', updateRotation);
-    return () => {
-      window.clearInterval(timer);
-      motion.removeEventListener('change', updateRotation);
-    };
-  }, [focused, value]);
-
+function SearchField({ input, value, onChange }) {
   return (
     <div className="island-search-field">
       <SearchIcon />
       <div className="island-search-entry">
-        <input ref={input} type="search" aria-label="Search city and portfolio"
-          placeholder={focused ? searchExamples[0] : undefined} value={value}
-          onChange={onChange} onKeyDown={onKeyDown}
-          onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
-        {!focused && !value && (
-          <span key={example} className="island-search-example" aria-hidden="true">{searchExamples[example]}</span>
-        )}
+        <input ref={input} type="search" aria-label="Search Portfolio Archives"
+          placeholder={searchPlaceholder} value={value} onChange={onChange} />
+        <span className="island-search-placeholder" aria-hidden="true">{searchPlaceholder}</span>
       </div>
     </div>
   );
@@ -108,186 +96,287 @@ function summarizeSearch(criteria, interpreted) {
 
 export default function DynamicIsland({ pathname, sectorName }) {
   const router = useRouter();
-  const [expanded, setExpanded] = useState(false);
+  const pickerId = useId();
+  const onPortfolio = pathname === '/portfolio';
   const criteria = usePortfolioCriteria();
-  const typing = useRef(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [tipVisible, setTipVisible] = useState(false);
   const [target, setTarget] = useState(null);
   const [pending, startTransition] = useTransition();
+
   const island = useRef(null);
-  const toggle = useRef(null);
+  const searchTrigger = useRef(null);
   const input = useRef(null);
-  const restoreFocus = useRef(false);
+  const directions = useRef(null);
+  const directionsTrigger = useRef(null);
+  const picker = useRef(null);
+  const safeArea = useRef(null);
+  const typing = useRef(false);
+  const restoreSearchFocus = useRef(false);
 
   const cycling = pending && target && target.route !== pathname;
-  const onPortfolio = pathname === '/portfolio';
-  const hasQuery = Boolean(normalize(criteria.query));
-  const hasRefinements = criteria.facets.length > 0 || criteria.from || criteria.to || criteria.sort === 'oldest';
-  const interpreted = expanded ? interpretPortfolioQuery(criteria.query) : null;
+  const trip = cycling ? cyclingEstimate(pathname, target.route) : null;
+  const locationName = cycling ? `Cycling to ${target.title}` : sectorName;
+  const searchVisible = onPortfolio && searchOpen;
+  const interpreted = searchVisible ? interpretPortfolioQuery(criteria.query) : null;
   const queryLabels = interpreted ? summarizeSearch(criteria, interpreted) : [];
-  const cityQuery = criteria.query.replace(/^\s*(?:explore|visit|go to|take me to)\s+(?:the\s+)?/i, '');
-  const cityMatches = expanded && normalize(cityQuery) ? searchCity(cityQuery, pathname) : [];
-  const matchingRoutes = new Set(cityMatches.map(({ route }) => route));
-  const secondary = cityMatches.find(({ route, href }) => href && !citySectors.some((sector) => sector.route === route));
-  const mapOnly = !cityMatches.some(({ href }) => href) ? cityMatches[0] : null;
-  const projectCount = interpreted && (hasQuery || hasRefinements) ? filterProjects(criteria, interpreted).length : 0;
-  const portfolioIntent = interpreted && (interpreted.projectIntent || queryLabels.length > 0 || !cityMatches.length && projectCount > 0);
-  const showArchiveAction = !onPortfolio && portfolioIntent;
-  const searchFeedback = queryLabels.join(' · ') ||
-    (onPortfolio && interpreted?.text ? `Text: “${interpreted.text}”` : '');
-  const noMatches = hasQuery && !cityMatches.length && !projectCount;
-  const canClear = Boolean(criteria.query || hasRefinements);
-  const showFeedback = expanded && (canClear || showArchiveAction || secondary || mapOnly);
+  const searchFeedback = queryLabels.join(' · ') || (interpreted?.text ? `Text: “${interpreted.text}”` : '');
+  const canClear = Boolean(criteria.query || criteria.facets.length || criteria.from || criteria.to || criteria.sort === 'oldest');
 
   useEffect(() => {
-    setExpanded(false);
-    typing.current = false;
-  }, [pathname]);
-
-  useEffect(() => {
-    const stopTyping = () => {
-      typing.current = false;
-    };
+    try {
+      setTipVisible(!window.localStorage.getItem(tipKey));
+    } catch {
+      setTipVisible(true);
+    }
+    const stopTyping = () => { typing.current = false; };
     window.addEventListener('popstate', stopTyping);
     return () => window.removeEventListener('popstate', stopTyping);
   }, []);
 
+  useEffect(() => {
+    setSearchOpen(false);
+    setPickerOpen(false);
+    typing.current = false;
+  }, [pathname]);
+
   useLayoutEffect(() => {
-    if (expanded) input.current?.focus({ preventScroll: true });
-    else if (restoreFocus.current) {
-      restoreFocus.current = false;
-      toggle.current?.focus({ preventScroll: true });
+    if (searchVisible) input.current?.focus({ preventScroll: true });
+    else if (restoreSearchFocus.current) {
+      restoreSearchFocus.current = false;
+      searchTrigger.current?.focus({ preventScroll: true });
     }
-  }, [expanded]);
+  }, [searchVisible]);
+
+  const overlayVisible = pickerOpen || tipVisible;
+  useLayoutEffect(() => {
+    if (!overlayVisible && !searchVisible) return;
+    const viewport = window.visualViewport;
+    const fitViewport = () => {
+      const viewportLeft = viewport?.offsetLeft ?? 0;
+      const viewportWidth = viewport?.width ?? window.innerWidth;
+      const viewportBottom = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight);
+      const inset = getComputedStyle(safeArea.current);
+      if (overlayVisible) {
+        const minLeft = viewportLeft + parseFloat(inset.paddingLeft);
+        const maxRight = viewportLeft + viewportWidth - parseFloat(inset.paddingRight);
+        const anchor = directionsTrigger.current.getBoundingClientRect();
+        const center = anchor.left + anchor.width / 2;
+        const centeredWidth = 2 * Math.min(center - minLeft, maxRight - center);
+        const width = Math.min(246, maxRight - minLeft, Math.max(204, centeredWidth));
+        const left = Math.max(minLeft, Math.min(center - width / 2, maxRight - width));
+        const available = viewportBottom - anchor.bottom - 6 - parseFloat(inset.paddingBottom);
+        const style = directions.current.style;
+        style.setProperty('--picker-left', `${left - anchor.left}px`);
+        style.setProperty('--picker-width', `${Math.max(0, width)}px`);
+        style.setProperty('--picker-origin', `${center - left}px`);
+        style.setProperty('--picker-available', `${Math.max(0, available)}px`);
+      }
+      if (searchVisible) {
+        const available = viewportBottom - island.current.getBoundingClientRect().top - parseFloat(inset.paddingBottom);
+        island.current.style.setProperty('--island-available-height', `${Math.max(44, available)}px`);
+      }
+    };
+    fitViewport();
+    viewport?.addEventListener('resize', fitViewport);
+    viewport?.addEventListener('scroll', fitViewport);
+    window.addEventListener('resize', fitViewport);
+    window.addEventListener('scroll', fitViewport, { passive: true });
+    return () => {
+      viewport?.removeEventListener('resize', fitViewport);
+      viewport?.removeEventListener('scroll', fitViewport);
+      window.removeEventListener('resize', fitViewport);
+      window.removeEventListener('scroll', fitViewport);
+    };
+  }, [overlayVisible, searchVisible]);
+
+  useLayoutEffect(() => {
+    if (!pickerOpen) return;
+    const panel = picker.current;
+    panel.scrollTop = 0;
+    const firstStop = panel.querySelector('[aria-current="page"]') ?? panel.querySelector('.island-shortcut');
+    firstStop?.focus({ preventScroll: true });
+    if (firstStop) {
+      const overflow = firstStop.getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom;
+      if (overflow > 0) panel.scrollTop += overflow + 6;
+    }
+  }, [pickerOpen]);
 
   useEffect(() => {
-    if (!expanded) return;
+    if (!searchVisible && !pickerOpen) return;
     const dismiss = (event) => {
-      if (!island.current?.contains(event.target)) {
-        setExpanded(false);
+      const target = event.target;
+      if (pickerOpen && !directions.current.contains(target)) setPickerOpen(false);
+      if (searchVisible && !island.current.contains(target) && !directions.current.contains(target)) {
+        setSearchOpen(false);
         typing.current = false;
       }
     };
     document.addEventListener('pointerdown', dismiss);
     return () => document.removeEventListener('pointerdown', dismiss);
-  }, [expanded]);
+  }, [searchVisible, pickerOpen]);
 
-  function closeNavigation() {
-    restoreFocus.current = true;
-    setExpanded(false);
+  function dismissTip() {
+    if (!tipVisible) return;
+    setTipVisible(false);
+    try {
+      window.localStorage.setItem(tipKey, '1');
+    } catch {}
+  }
+
+  function closeSearch(restore = false) {
+    restoreSearchFocus.current = restore;
     typing.current = false;
+    setSearchOpen(false);
+  }
+
+  function closePicker(restore = false) {
+    setPickerOpen(false);
+    if (restore) directionsTrigger.current?.focus({ preventScroll: true });
+  }
+
+  function openSearch() {
+    closePicker();
+    dismissTip();
+    flushSync(() => setSearchOpen(true));
+  }
+
+  function togglePicker() {
+    if (pickerOpen) {
+      closePicker(true);
+      return;
+    }
+    closeSearch();
+    dismissTip();
+    setPickerOpen(true);
   }
 
   function navigate(destination) {
-    closeNavigation();
-    if (destination.route === pathname && destination.kind !== 'project') {
-      // Override an earlier pending route if the visitor reselects the current page.
+    closePicker(true);
+    if (destination.route === pathname) {
+      // Reselecting the current sector can also supersede a pending route.
       if (pending) startTransition(() => router.replace(pathname + window.location.search));
       setTarget(null);
       return;
     }
-
     setTarget(destination);
-    startTransition(() => router.push(destination.href));
+    startTransition(() => router.push(destination.route));
   }
 
-  function changeCriteria(next) {
-    updatePortfolioCriteria(next);
-    typing.current = false;
-    input.current?.focus({ preventScroll: true });
-  }
-
-  function openMatchingProjects() {
-    const params = new URLSearchParams();
-    writeCriteria(params, criteria);
-    navigate({ title: 'Portfolio Archives', route: '/portfolio', href: `/portfolio?${params}` });
-  }
-
-  function handleSearchKey(event) {
-    if (event.key !== 'Enter' || event.nativeEvent.isComposing || !hasQuery) return;
+  function handleEscape(event) {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.target.closest('dialog[open]')) return;
+    if (pickerOpen) closePicker(true);
+    else if (searchVisible) closeSearch(true);
+    else if (tipVisible && directions.current.contains(event.target)) {
+      dismissTip();
+      directionsTrigger.current?.focus({ preventScroll: true });
+    } else return;
     event.preventDefault();
-    const city = cityMatches.find(({ href }) => href);
-    const exactCity = city && city.name === normalize(cityQuery);
-    if (city && (exactCity || !portfolioIntent)) navigate(city);
-    else if (showArchiveAction) openMatchingProjects();
+    event.stopPropagation();
   }
 
   return (
-    <header className="city-header">
-      <div ref={island} className="city-island" data-expanded={expanded}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape' && expanded) {
-            event.preventDefault();
-            event.stopPropagation();
-            closeNavigation();
-          }
-        }}>
-        <div className="city-island-top">
-          <button ref={toggle} type="button" className="city-island-toggle"
-            tabIndex={expanded ? -1 : 0}
-            aria-expanded={expanded} aria-controls={expanded ? "city-island-inline" : undefined}
-            aria-label={cycling ? `Cycling to ${target.title}. Open navigation` : `Open navigation. Current location: ${sectorName}`}
-            onClick={() => setExpanded(true)}>
-            <span className="city-island-icon" title={cycling ? undefined : 'Current location'}>
-              {cycling ? <BicycleIcon animated /> : <LocationIcon />}
-            </span>
-            <span className="city-island-location">
-              <span className="city-island-sector">{cycling ? `Cycling to ${target.title}` : sectorName}</span>
-              {!cycling && <small>Current location</small>}
-            </span>
-            {!cycling && <span className="city-island-search-cue"><SearchIcon /></span>}
-          </button>
-          {expanded && (
-            <div className="island-search-row" id="city-island-inline">
-              <SearchField input={input} value={criteria.query} onKeyDown={handleSearchKey}
+    <header className="city-header" onKeyDown={handleEscape}>
+      <SolClock />
+      <div ref={island} className="city-island" data-expanded={searchVisible}>
+        {searchVisible ? (
+          <div className="island-navigation">
+            <div className="island-search-row">
+              <SearchField input={input} value={criteria.query}
                 onChange={(event) => {
                   updatePortfolioCriteria({ ...criteria, query: event.target.value }, typing.current);
                   typing.current = true;
                 }} />
-              <nav className="island-shortcuts" aria-label="Primary navigation">
-                {citySectors.map(({ id, route, title, icon }) => {
-                  const estimate = cyclingEstimate(pathname, route);
-                  return (
-                    <button key={route} type="button" className="island-shortcut"
-                      aria-label={title} aria-current={pathname === route ? 'page' : undefined}
-                      aria-description={[
-                        matchingRoutes.has(route) && 'Matches your search',
-                        estimate && `Estimated cycling: ${estimate.duration}, ${estimate.distance}`,
-                      ].filter(Boolean).join('. ') || undefined}
-                      data-matches={matchingRoutes.has(route) || undefined}
-                      onClick={() => navigate({ title, route, href: route })}>
-                      <span className="island-shortcut-label" aria-hidden="true">
-                        <span className="city-island-icon"><NavIconSvg type={icon} /></span>{shortcutLabels[id]}
-                      </span>
-                      {estimate && <small className="island-estimate" aria-hidden="true"><BicycleIcon />{estimate.duration} · {estimate.distance}</small>}
-                    </button>
-                  );
-                })}
-              </nav>
-              <button type="button" aria-label="Close navigation" className="island-close" onClick={closeNavigation}>×</button>
-            </div>
-          )}
-        </div>
-        {showFeedback && (
-          <div className="island-query-feedback">
-            <div className="island-query-summary">
-              {showArchiveAction && (
-                <button type="button" onClick={openMatchingProjects}
-                  aria-label={`Open Portfolio Archives with ${projectCount} matching projects`}>Open Archives · {projectCount}</button>
-              )}
-              {secondary && <button type="button" onClick={() => navigate(secondary)}>{secondary.title}</button>}
-              {mapOnly && <span>{mapOnly.title} · Map only</span>}
-              {(searchFeedback || noMatches) && (
-                <span role="status">{[searchFeedback, noMatches && 'No matches'].filter(Boolean).join(' · ')}</span>
-              )}
+              <button type="button" aria-label="Close search" className="island-close" onClick={() => closeSearch(true)}>×</button>
             </div>
             {canClear && (
-              <button type="button" aria-label="Clear search and filters" onClick={() => changeCriteria(emptyCriteria)}>Clear</button>
+              <div className="island-query-feedback">
+                <div className="island-query-summary">
+                  {searchFeedback && <span role="status">{searchFeedback}</span>}
+                </div>
+                <button type="button" aria-label="Clear search and filters" onClick={() => {
+                  updatePortfolioCriteria(emptyCriteria);
+                  typing.current = false;
+                  input.current?.focus({ preventScroll: true });
+                }}>Clear</button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="city-island-top">
+            <span className="city-island-icon" aria-hidden="true">
+              {cycling ? <BicycleIcon animated /> : <LocationIcon />}
+            </span>
+            <span className="city-island-location">
+              <span className="city-island-sector" data-cycling={cycling || undefined}>
+                {cycling ? target.title : sectorName}
+              </span>
+              <small>{cycling ? 'Cycling to' : 'Current location'}</small>
+            </span>
+            {onPortfolio && (
+              <button ref={searchTrigger} type="button" className="city-island-toggle"
+                aria-label={`${locationName}. Search Portfolio Archives`} aria-expanded={false}
+                onClick={openSearch}>
+                <SearchIcon />
+              </button>
             )}
           </div>
         )}
-        <span className="island-visually-hidden" role="status">{cycling ? `Cycling to ${target.title}` : ''}</span>
+        <span className="island-visually-hidden" role="status">
+          {cycling ? `${locationName}${trip ? `, estimated ${trip.duration}, ${trip.distance}` : ''}` : ''}
+        </span>
       </div>
-      <SolClock />
+      <div ref={directions} className="island-directions">
+        <button ref={directionsTrigger} type="button" className="island-directions-button"
+          aria-label="Choose destination" title="Where to?" aria-expanded={pickerOpen} aria-controls={pickerId} onClick={togglePicker}>
+          <DirectionsIcon />
+        </button>
+        <nav ref={picker} className="island-picker" id={pickerId} aria-label="Choose a destination"
+          data-open={pickerOpen || undefined} inert={!pickerOpen}>
+          <div className="island-picker-header">
+            <strong>Where to?</strong>
+            <button type="button" className="island-picker-close" aria-label="Close destination picker" onClick={() => closePicker(true)}>
+              <CloseIcon />
+            </button>
+          </div>
+          <div className="island-shortcuts">
+            {citySectors.map((destination) => {
+              const { route, title, icon } = destination;
+              const current = route === pathname;
+              const estimate = cyclingEstimate(pathname, route);
+              const duration = estimate?.duration.replace(/(\d+)m\b/g, '$1 min').replace(/(\d+)s\b/g, '$1 sec');
+              return (
+                <button key={route} type="button" className="island-shortcut" aria-label={title}
+                  aria-current={current ? 'page' : undefined}
+                  aria-description={current ? 'Current location' : estimate ? `Biking estimate: ${duration}, ${estimate.distance}` : undefined}
+                  onClick={() => navigate(destination)}>
+                  <span className="city-island-icon"><NavIconSvg type={icon} /></span>
+                  <span>{title}</span>
+                  {current ? <small className="island-current">Current location</small> : estimate && (
+                    <small className="island-estimate">
+                      <span><BicycleIcon />Biking</span>
+                      <span>{duration} · {estimate.distance}</span>
+                    </small>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+        {tipVisible && (
+          <aside className="island-tip" aria-label="Navigation tip">
+            <span>Use the directions icon to choose a destination.</span>
+            <button type="button" className="island-picker-close" aria-label="Dismiss navigation tip" onClick={() => {
+              dismissTip();
+              directionsTrigger.current?.focus({ preventScroll: true });
+            }}>
+              <CloseIcon />
+            </button>
+          </aside>
+        )}
+      </div>
+      <span ref={safeArea} className="island-safe-area" aria-hidden="true" />
     </header>
   );
 }

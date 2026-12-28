@@ -1,35 +1,45 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
 import PROJECTS from '../../data/projects.json';
+import { filterProjects } from '../../lib/portfolio-search';
+import { usePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import './styles.css';
 
 
-const CATEGORIES = [
-  "All",
-  "Web development",
-  "3D modeling",
-  "Calculator apps",
-  "VR development",
-  "Computer building",
-  "Concepts"
-];
+function LinkedProject({ onSelect }) {
+  const projectId = useSearchParams().get('project');
+  const previousId = useRef(null);
+
+  useEffect(() => {
+    if (projectId || previousId.current) {
+      onSelect(PROJECTS.find((entry) => String(entry.id) === projectId) ?? null);
+    }
+    previousId.current = projectId;
+  }, [projectId, onSelect]);
+
+  return null;
+}
 
 export default function PortfolioDome() {
   const [transitState, setTransitState] = useState('slide-active');
-  const [category, setCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [minYear, setMinYear] = useState(2014);
-  const [maxYear, setMaxYear] = useState(2026);
   const [activeProject, setActiveProject] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' by default (recents first)
   const [downloadDropdownOpen, setDownloadDropdownOpen] = useState(false);
-  const [devStyle, setDevStyle] = useState('all');
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [catDropdownOpen, setCatDropdownOpen] = useState(false);
+
+  const closeProject = () => {
+    setActiveProject(null);
+    setLightboxIndex(null);
+    setDownloadDropdownOpen(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('project')) {
+      url.searchParams.delete('project');
+      window.history.replaceState(null, '', url);
+    }
+  };
 
   const getLightboxImages = () => {
     if (!activeProject) return [];
@@ -62,6 +72,7 @@ export default function PortfolioDome() {
 
   useEffect(() => {
     setDownloadDropdownOpen(false);
+    setLightboxIndex(null);
     if (activeProject) {
       document.documentElement.classList.add('modal-open');
     } else {
@@ -72,72 +83,21 @@ export default function PortfolioDome() {
     };
   }, [activeProject]);
 
-  useEffect(() => {
-    if (!catDropdownOpen) return;
-    const handleOutsideClick = (e) => {
-      if (!e.target.closest('.cat-dropdown-wrapper')) {
-        setCatDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, [catDropdownOpen]);
+  const criteria = usePortfolioCriteria();
+  const sortedProjects = filterProjects(criteria).map(({ project }) => project);
 
-
-  const getProjectYear = (project) => {
-    if (!project.finished) return 2026;
-    const year = parseInt(project.finished.substring(0, 4));
-    return isNaN(year) ? 2026 : year;
-  };
-
-  const filteredProjects = PROJECTS.filter(project => {
-    // 1. Category Filter
-    if (category !== 'All' && project.category !== category) {
-      return false;
-    }
-
-    // 2. Year Filter
-    const projectYear = getProjectYear(project);
-    if (projectYear < minYear || projectYear > maxYear) {
-      return false;
-    }
-
-    // 3. Search Query Filter
-    if (searchQuery.trim() !== '') {
-      const q = searchQuery.toLowerCase();
-      const matchTitle = project.title.toLowerCase().includes(q);
-      const matchDesc = project.description.toLowerCase().includes(q);
-      const matchTech = project.technologies.some(tech => tech.toLowerCase().includes(q));
-      const matchCategory = project.category.toLowerCase().includes(q);
-      if (!matchTitle && !matchDesc && !matchTech && !matchCategory) {
-        return false;
-      }
-    }
-
-    // 4. Development Style Filter
-    if (devStyle === 'vibeCoded' && !project.vibeCoded) {
-      return false;
-    }
-    if (devStyle === 'handCoded' && project.vibeCoded) {
-      return false;
-    }
-
-    return true;
-  });
-
-  const sortedProjects = [...filteredProjects].sort((a, b) => {
-    const timeA = a.finished ? Date.parse(a.finished) : Date.now();
-    const timeB = b.finished ? Date.parse(b.finished) : Date.now();
-
-    // Handle invalid/custom date strings like "Concept Design" by falling back to May 2026
-    const valA = isNaN(timeA) ? (a.finished === "Concept Design" ? Date.parse("2026-05-25") : Date.now()) : timeA;
-    const valB = isNaN(timeB) ? (b.finished === "Concept Design" ? Date.parse("2026-05-25") : Date.now()) : timeB;
-
-    return sortOrder === 'desc' ? valB - valA : valA - valB;
-  });
+  function openProject(project) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', String(project.id));
+    window.history.pushState(null, '', url);
+    setActiveProject(project);
+  }
 
   return (
     <div className="citizen-card-shell portfolio-shell">
+      <Suspense fallback={null}>
+        <LinkedProject onSelect={setActiveProject} />
+      </Suspense>
       {/* Walking Transit Sweeper Overlays */}
       <div className="walking-motion-overlay portfolio-walking-overlay"></div>
 
@@ -150,194 +110,14 @@ export default function PortfolioDome() {
             Holographic Project Archives
           </h3>
           <p className="portfolio-info-text">
-            Browse the engineering software systems, predictive engines, and physical configurations developed by Ephraim Becker. Filter projects instantly by category tag, keywords, or completed year, and click any card to open a hologram details bubble!
+            Explore Ephraim Becker’s projects. Use the Dynamic Island to search and refine the archive.
           </p>
         </div>
 
-        {/* Advanced Holographic Filter Deck */}
-        <div className="bubbly-panel portfolio-filter-panel">
-
-          <div className="filter-primary-row">
-
-            {/* Search Input Box */}
-            <div className="filter-search-col">
-              <label className="filter-col-label">
-                SECTOR ARCHIVE KEYWORD SEARCH
-              </label>
-              <div className="filter-input-wrap">
-                <input
-                  type="text"
-                  placeholder="🔍 Search titles, descriptions, technologies..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="net-input filter-search-input"
-                  suppressHydrationWarning
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="filter-clear-btn"
-                  >
-                    [✕]
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Category Dropdown Selector */}
-            <div className="cat-dropdown-col">
-              <label className="filter-col-label">
-                SECTOR CLASSIFICATION
-              </label>
-              <div className="cat-dropdown-wrapper">
-                <button
-                  type="button"
-                  onClick={() => setCatDropdownOpen(!catDropdownOpen)}
-                  className={`cat-dropdown-trigger ${catDropdownOpen ? 'open' : ''}`}
-                >
-                  <span className="cat-dropdown-value">
-                    {category.toUpperCase()}
-                  </span>
-                  <span className="cat-dropdown-arrow">
-                    {catDropdownOpen ? '▲' : '▼'}
-                  </span>
-                </button>
-                {catDropdownOpen && (
-                  <div className="cat-dropdown-menu custom-scroll">
-                    {CATEGORIES.map(cat => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => {
-                          setCategory(cat);
-                          setCatDropdownOpen(false);
-                        }}
-                        className={`cat-dropdown-item ${category === cat ? 'active' : ''}`}
-                      >
-                        {cat.toUpperCase()}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Actions Column: Development Style + Advanced Button */}
-            <div className="filter-actions-col">
-              <div className="filter-action-item">
-                <label className="filter-col-label">DEVELOPMENT TYPE</label>
-                <div className="dev-style-segmented-control">
-                  <button
-                    type="button"
-                    onClick={() => setDevStyle('all')}
-                    className={`segment-btn ${devStyle === 'all' ? 'active active-all' : ''}`}
-                  >
-                    ALL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDevStyle('vibeCoded')}
-                    className={`segment-btn ${devStyle === 'vibeCoded' ? 'active active-vibe' : ''}`}
-                  >
-                    AI CO-CREATIONS
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDevStyle('handCoded')}
-                    className={`segment-btn ${devStyle === 'handCoded' ? 'active active-hand' : ''}`}
-                  >
-                    HAND-CODED
-                  </button>
-                </div>
-              </div>
-
-              <div className="filter-action-item">
-                <label className="filter-col-label">DIAGNOSTIC MODE</label>
-                <button
-                  type="button"
-                  onClick={() => setShowAdvanced(!showAdvanced)}
-                  className={`advanced-toggle-btn ${showAdvanced ? 'active' : ''}`}
-                >
-                  ⚙️ {showAdvanced ? 'HIDE FILTERS' : 'ADVANCED FILTERS'}
-                </button>
-              </div>
-            </div>
-
-          </div>
-
-          {showAdvanced && (
-            <div className="filter-advanced-row animate-fade-in">
-
-              {/* Sort Order Selector */}
-              <div className="filter-sort-col">
-                <label className="filter-col-label">
-                  ARCHIVE CHRONO SORT ORDER
-                </label>
-                <div className="filter-sort-row">
-                  <button
-                    type="button"
-                    onClick={() => setSortOrder('desc')}
-                    className={`category-pill filter-sort-btn ${sortOrder === 'desc' ? 'active' : ''}`}
-                  >
-                    ⏳ RECENTS
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSortOrder('asc')}
-                    className={`category-pill filter-sort-btn ${sortOrder === 'asc' ? 'active' : ''}`}
-                  >
-                    ⌛ OLDEST
-                  </button>
-                </div>
-              </div>
-
-              {/* Date Range Control (Sliders side-by-side) */}
-              <div className="filter-sliders-container">
-                <div className="range-slider-group">
-                  <div className="filter-year-header">
-                    <span className="range-slider-label">MIN COMPLETED YEAR</span>
-                    <span className="filter-year-value">{minYear}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="2014"
-                    max="2026"
-                    value={minYear}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      setMinYear(val);
-                      if (val > maxYear) setMaxYear(val);
-                    }}
-                    className="range-slider-control"
-                  />
-                </div>
-
-                <div className="range-slider-group">
-                  <div className="filter-year-header">
-                    <span className="range-slider-label">MAX COMPLETED YEAR</span>
-                    <span className="filter-year-value">{maxYear}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="2014"
-                    max="2026"
-                    value={maxYear}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      setMaxYear(val);
-                      if (val < minYear) setMinYear(val);
-                    }}
-                    className="range-slider-control"
-                  />
-                </div>
-              </div>
-
-            </div>
-          )}
-
-        </div>
-
         {/* Scrollable Project Cards Grid */}
+        <p className="portfolio-result-count" role="status">
+          {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
+        </p>
         <div className="custom-scroll portfolio-scroll-area">
 
           <div className="portfolio-grid-deck">
@@ -346,14 +126,14 @@ export default function PortfolioDome() {
                 <span className="portfolio-empty-icon">🛰️</span>
                 <h4 className="portfolio-empty-title">NO PROJECTS MATCHED SECTOR QUERY</h4>
                 <p className="portfolio-empty-desc">
-                  Try broadening your keyword search parameters or adjusting the completed year range sliders.
+                  Try another search or clear a filter in the Dynamic Island.
                 </p>
               </div>
             ) : (
               sortedProjects.map((project) => (
                 <div
                   key={project.id}
-                  onClick={() => setActiveProject(project)}
+                  onClick={() => openProject(project)}
                   className={`project-card ${project.vibeCoded ? 'vibe-coded-card' : ''}`}
                 >
                   <div>
@@ -369,7 +149,7 @@ export default function PortfolioDome() {
                     </div>
 
                     <h4 className="project-card-title">
-                      {project.title}
+                      <button type="button" className="project-title-button">{project.title}</button>
                     </h4>
 
                     <p className="project-card-desc">
@@ -407,7 +187,7 @@ export default function PortfolioDome() {
       {activeProject && (
         <div
           className="portfolio-modal-overlay"
-          onClick={() => { setActiveProject(null); setLightboxIndex(null); setDownloadDropdownOpen(false); }}
+          onClick={closeProject}
         >
           <div
             className="portfolio-modal-content"
@@ -426,7 +206,7 @@ export default function PortfolioDome() {
                 )}
               </div>
               <button
-                onClick={() => { setActiveProject(null); setLightboxIndex(null); setDownloadDropdownOpen(false); }}
+                onClick={closeProject}
                 className="hud-btn portfolio-modal-close"
               >
                 [ ✕ CLOSE ARCHIVE ]

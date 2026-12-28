@@ -57,6 +57,12 @@ Navigation mimics a spatial networking interface:
 
 ---
 
+### Solar Clock globe imagery
+
+The Solar Clock uses a locally resized 768 × 768 WebP of *Global Color Views of Mars* (PIA00407), credited to NASA/JPL/USGS. Lighting and text contrast are added in CSS. [Image and credit](https://www.jpl.nasa.gov/images/pia00407-global-color-views-of-mars/) · [JPL Image Use Policy](https://www.jpl.nasa.gov/jpl-image-use-policy/)
+
+The Earth clock uses a locally cropped and resized 768 × 768 WebP of NASA’s Apollo 17 *Blue Marble* photograph (AS17-148-22727). [Image and credit](https://www.nasa.gov/image-article/blue-marble-view-from-apollo-17/) · [NASA media usage guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
 ## 🧠 Interaction Philosophy
 
 - **Functional Sophistication**: Interface panels look realistic, informative, and interactive, encouraging visitors to click around and explore datasets.

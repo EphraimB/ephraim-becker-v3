@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="100%" height="110px" style="background:#0a0d17;border-radius:8px;border:1px solid rgba(0,255,136,0.22);box-shadow:inset 0 0 10px rgba(0,255,255,0.1)">
-  <rect x="0" y="0" width="320" height="15" fill="#001a08"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">Double empathy</text>
-  <path d="M 20,40 Q 55,15 90,40 T 160,40 T 230,40 T 300,40" fill="none" stroke="#00ff88" stroke-width="2.2" filter="drop-shadow(0 0 3px #00ff88)"/>
-  <text x="30" y="32" fill="#00ff88" font-size="5.5" font-family="monospace" font-weight="bold">AUTISTIC RESONANCE</text>
-  <path d="M 20,70 Q 55,95 90,70 T 160,70 T 230,70 T 300,70" fill="none" stroke="#ff007f" stroke-width="2" stroke-dasharray="3 2" filter="drop-shadow(0 0 2.5px #ff007f)"/>
-  <text x="30" y="80" fill="#ff007f" font-size="5.5" font-family="monospace" font-weight="bold">ALLISTIC RESONANCE</text>
-  <line x1="160" y1="40" x2="160" y2="70" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="2 2"/>
-  <circle cx="160" cy="55" r="4" fill="#00f0ff" filter="drop-shadow(0 0 3px #00f0ff)"/>
-  <text x="168" y="57" fill="#00f0ff" font-size="5" font-family="monospace">SYNC: STABLE</text>
-  <text x="10" y="102" fill="rgba(255,255,255,0.4)" font-size="5.5" font-family="monospace" text-anchor="start">MODEL: dual_empathy_resonance_v1.0</text>
-  <text x="310" y="102" fill="#00ff88" font-size="5.5" font-family="monospace" text-anchor="end">SOCIAL SYNC: RESOLVED</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .talk { animation: talk 1.8s linear infinite; }
+    @keyframes talk { to { transform: translateX(40px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="640" height="240" fill="#0a0f1e"/>
+  <g transform="translate(84 150)"><path d="M-40 34Q-40 -8 0 -8Q40 -8 40 34Z" fill="#16203a" stroke="#00ff88" stroke-width="4"/><circle cx="0" cy="-36" r="22" fill="#16203a" stroke="#00ff88" stroke-width="4"/></g>
+  <g transform="translate(252 150)"><path d="M-40 34Q-40 -8 0 -8Q40 -8 40 34Z" fill="#16203a" stroke="#00ff88" stroke-width="4"/><circle cx="0" cy="-36" r="22" fill="#16203a" stroke="#00ff88" stroke-width="4"/></g>
+  <svg x="118" y="80" width="100" height="70" overflow="hidden"><g transform="translate(-40 34)"><path d="M0 0q10 -26 20 0t20 0q10 -26 20 0t20 0q10 -26 20 0t20 0q10 -26 20 0t20 0q10 -26 20 0t20 0" stroke="#00ff88" stroke-width="5" class="talk"/></g></svg>
+  <g transform="translate(388 150)"><path d="M-40 34Q-40 -8 0 -8Q40 -8 40 34Z" fill="#16203a" stroke="#c259ff" stroke-width="4"/><circle cx="0" cy="-36" r="22" fill="#16203a" stroke="#c259ff" stroke-width="4"/></g>
+  <g transform="translate(556 150)"><path d="M-40 34Q-40 -8 0 -8Q40 -8 40 34Z" fill="#16203a" stroke="#c259ff" stroke-width="4"/><circle cx="0" cy="-36" r="22" fill="#16203a" stroke="#c259ff" stroke-width="4"/></g>
+  <svg x="422" y="80" width="100" height="70" overflow="hidden"><g transform="translate(-40 34)"><path d="M0 0l10 -14l20 28l10 -14l10 -14l20 28l10 -14l10 -14l20 28l10 -14l10 -14l20 28l10 -14l10 -14l20 28l10 -14" stroke="#c259ff" stroke-width="5" class="talk"/></g></svg>
+  <path d="M320 60V190" stroke="#3d4d6b" stroke-width="3" stroke-dasharray="2 12"/>
 </svg>

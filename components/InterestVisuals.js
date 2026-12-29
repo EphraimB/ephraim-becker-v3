@@ -5,7 +5,7 @@ export default function InterestVisuals({ svgType }) {
 
   return (
     <img
-      src={`${SVG_BASE}${svgType}.svg?v=4`}
+      src={`${SVG_BASE}${svgType}.svg?v=5`}
       alt={svgType}
       width="100%"
       className="interest-visuals-img"

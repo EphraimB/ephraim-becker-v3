@@ -1,5 +1,3 @@
-import React from 'react';
-
 const SVG_BASE = '/assets/svgs/';
 
 export default function InterestVisuals({ svgType }) {

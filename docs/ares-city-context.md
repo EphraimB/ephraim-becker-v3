@@ -20,31 +20,19 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 
 ---
 
-## 🏙 Core Sectors (v1)
+## 🏙 Current Sectors
 
-- **Metropolis Core (City Grid & Transit Control)**: 
-  - *Function*: City-wide system overview, power grids, central transit matrix, and sector-to-sector navigation.
-  - *Aesthetic*: Cool, high-density cyan and steel-blue HUD controls representing the heartbeat of the city.
-
-- **Atmospheric & Biosphere Grid (Dome Dynamics)**: 
-  - *Function*: Megastructure climate controls, dome shielding parameters, water recycling metrics, and botanical oxygen filtration systems.
-  - *Aesthetic*: Clean cyber-botanical interfaces with soft emerald green indicators, showcasing a utopian integration of advanced technology and nature.
-
-- **Quantum Net Comms (Deep Space Link)**: 
-  - *Function*: Quantum telemetry streams, interstellar communication logs, and holographic network visualizations.
-  - *Aesthetic*: Cyber-luminescent amber and golden diagnostics displaying live signals and telemetry.
-
-- **Citizen Suite (Personal Penthouse & Portfolio Hub)**: 
-  - *Function*: A private, state-of-the-art luxury suite serving as **your personal portfolio hub**. Interactive terminal panels showcase your background, skills, interests, and professional project archives.
-  - *Aesthetic*: Premium glassmorphism with custom personalized accent tones, overlooking the towering Ares City dome skyline at dusk.
+- **Citizen Suite** (`/`): Ephraim's home and personal profile, with his biography, social links and interests.
+- **Portfolio Archives** (`/portfolio`): Searchable, filterable archive of his projects.
+- **Research Lab** (`/research`): Speculative concepts, including the BCI Nanobot Pill (`/research/nanobot-pill`).
+- **Ares City Museum** (`/museum`): How the website was designed and built.
 
 ---
 
 ## 🧭 Navigation Concept
 
-Navigation mimics a spatial networking interface:
-- Users interact with a **City Grid Matrix** node-map to warp between sectors.
-- Sector transitions feel smooth and organic, like shifting perspective across a high-speed transport grid, avoiding harsh traditional web-page reloads.
+- The **Dynamic Island** shows the current sector, and its "Where to?" picker lists destinations with biking estimates.
+- Sector transitions should feel smooth, avoiding harsh traditional web-page reloads.
 
 ---
 
@@ -73,8 +61,8 @@ The Earth clock uses a locally cropped and resized 768 × 768 WebP of NASA’s A
 
 ## ⚙️ Technical Philosophy
 
-- **Vanilla Core**: Keep the foundation built on modular HTML, clean vanilla CSS variables, and native JavaScript for maximum performance and instant load times.
-- **Component-Driven CSS**: Layout, UI panel effects, and ambient lighting should be organized in distinct stylesheets inside `/styles/`.
+- **Next.js and React**: Built with the App Router and exported as a static site (`output: 'export'`).
+- **Plain CSS**: Shared styles live in `/styles/global.css`; page-specific styles live beside their page in `/app`.
 - **Zero Bulk**: Prioritize beautiful codecrafting without bloated external dependencies.
 
 ---

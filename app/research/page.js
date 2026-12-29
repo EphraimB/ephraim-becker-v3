@@ -6,7 +6,6 @@ import './styles.css';
 
 export default function ResearchLab() {
   const [transitState, setTransitState] = useState('slide-active');
-  const [activeTelemetry, setActiveTelemetry] = useState(true);
 
   // Handle slide entrance transition
   useEffect(() => {

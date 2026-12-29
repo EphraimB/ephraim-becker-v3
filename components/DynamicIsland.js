@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import NavIconSvg from './NavIconSvg';
 import SolClock from './SolClock';
 import { citySectors, cyclingEstimate } from '../lib/city-navigation';
-import { emptyCriteria, getFacet, interpretPortfolioQuery, normalize } from '../lib/portfolio-search';
+import { emptyCriteria, getFacet, interpretPortfolioQuery } from '../lib/portfolio-search';
 import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfolio-criteria';
 
 const tipKey = 'ares-destination-tip-dismissed';

@@ -8,7 +8,7 @@
     .playbook-vibrate { animation: shakePlay 0.15s infinite ease-in-out; }
   </style>
   <rect x="0" y="0" width="320" height="15" fill="#1b100a"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">ARES_OS // PLAYBOOK_INCLUSION_CORE</text>
+  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">Team playbook</text>
   <g transform="translate(15, 20)">
     <g class="playbook-vibrate">
       <circle cx="20" cy="40" r="7" fill="none" stroke="#ff5722" stroke-width="1"/>

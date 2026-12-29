@@ -23,8 +23,7 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 ## 🏙 Current Sectors
 
 - **Citizen Suite** (`/`): Ephraim's home and personal profile, with his biography, social links and interests.
-- **Portfolio Archives** (`/portfolio`): Searchable, filterable archive of his projects.
-- **Research Lab** (`/research`): Speculative concepts, including the BCI Nanobot Pill (`/research/nanobot-pill`).
+- **Portfolio Archives** (`/portfolio`): Searchable, filterable archive of his projects, led by the featured projects set in `data/projects.json`.
 - **Ares City Museum** (`/museum`): How the website was designed and built.
 
 ---

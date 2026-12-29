@@ -11,8 +11,8 @@ Each page represents a physical, highly advanced sector of a Martian dome city. 
 
 The site is a Next.js App Router project, exported as static files. These top-level directories are in use:
 
-- `/app` ➔ One folder per sector route (`/`, `/portfolio`, `/research`, `/research/nanobot-pill`, `/museum`), with page-specific CSS beside its page
-- `/components` ➔ Reusable UI components shared between sectors (e.g., `DynamicIsland.js`, `SolClock.js`)
+- `/app` ➔ One folder per sector route (`/`, `/portfolio`, `/museum`), with page-specific CSS beside its page
+- `/components` ➔ Reusable UI components shared between sectors (e.g., `DynamicIsland.js`, `SolClock.js`). Section titles use `SectionHeader.js` and windows close with `CloseButton.js`
 - `/lib` ➔ Shared logic with no UI (navigation, portfolio search, Mars time)
 - `/data` ➔ JSON content: `personal.json`, `interests.json`, `projects.json`
 - `/styles` ➔ `global.css`: design tokens and styles shared by every sector

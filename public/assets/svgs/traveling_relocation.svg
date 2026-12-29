@@ -4,7 +4,7 @@
   
   <!-- Header -->
   <rect x="275" y="10" width="450" height="30" fill="#200512"/>
-  <text x="500" y="32" font-family="monospace" font-size="12" fill="#888888" text-anchor="middle" letter-spacing="1">ARES_OS // COLONY_RELOCATION_GRID</text>
+  <text x="500" y="32" font-family="monospace" font-size="12" fill="#888888" text-anchor="middle" letter-spacing="1">Relocation</text>
 
   <!-- NYC Node -->
   <circle cx="330" cy="115" r="25" fill="none" stroke="#d3307b" stroke-width="1" stroke-dasharray="4 4"/>

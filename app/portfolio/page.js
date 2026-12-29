@@ -9,6 +9,10 @@ import { usePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import './styles.css';
 import ContextualBar from './ContextualBar';
 import ArchiveProject from './ArchiveProject';
+import FeaturedProjects from './FeaturedProjects';
+import SectionHeader from '../../components/SectionHeader';
+import CloseButton from '../../components/CloseButton';
+import ActionIcon from '../../components/ActionIcon';
 import useArchiveViewMotion from './useArchiveViewMotion';
 
 
@@ -135,7 +139,7 @@ export default function PortfolioDome() {
       const target = opener.current?.isConnected
         ? opener.current
         : document.querySelector(`[data-archive-project="${projectId}"] button`);
-      (target ?? document.querySelector('.portfolio-info-heading'))?.focus({ preventScroll: true });
+      (target ?? document.querySelector('.portfolio-info-panel'))?.focus({ preventScroll: true });
       opener.current = null;
     };
   }, [projectId]);
@@ -199,6 +203,8 @@ export default function PortfolioDome() {
   useArchiveViewMotion(grid, criteria.archiveView);
   const filterKey = JSON.stringify([criteria.facets, criteria.years, criteria.from, criteria.to]);
   const previousFilters = useRef(filterKey);
+  const refined = Boolean(criteria.query.trim() || criteria.facets.length || criteria.years.length ||
+    criteria.from || criteria.to);
 
   useEffect(() => {
     if (previousFilters.current === filterKey) return;
@@ -220,7 +226,7 @@ export default function PortfolioDome() {
   }
 
   return (
-    <div className="citizen-card-shell portfolio-shell">
+    <div className="citizen-card-shell portfolio-shell page-scroll">
       <Suspense fallback={null}>
         <LinkedProject onSelect={setActiveProject} />
       </Suspense>
@@ -230,39 +236,37 @@ export default function PortfolioDome() {
       {/* Bubbly floating content area */}
       <div className={`walking-content-container ${transitState} portfolio-content-container`}>
 
-        {/* Upper Information Panel */}
-        <div className="bubbly-panel portfolio-info-panel">
-          <h3 className="portfolio-info-heading" tabIndex={-1}>
-            Holographic Project Archives
-          </h3>
+        <div className="bubbly-panel portfolio-info-panel" tabIndex={-1}>
+          <SectionHeader plain icon="archive">Holographic Project Archives</SectionHeader>
           <p className="portfolio-info-text">
             Explore Ephraim Becker’s projects. Use the Dynamic Island to search and refine the archive.
           </p>
         </div>
 
-        {/* Scrollable Project Cards Grid */}
-        <p className="portfolio-result-count" role="status">
-          {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
-        </p>
-        <div className="custom-scroll portfolio-scroll-area">
+        {!refined && <FeaturedProjects onOpen={openProject} />}
 
-          <div className="portfolio-grid-deck" data-archive-view={criteria.archiveView} ref={grid}>
-            {sortedProjects.length === 0 ? (
-              <div className="portfolio-empty-state">
-                <span className="portfolio-empty-icon">🛰️</span>
-                <h4 className="portfolio-empty-title">NO PROJECTS MATCHED SECTOR QUERY</h4>
-                <p className="portfolio-empty-desc">
-                  Try another search or choose Clear All under Filters.
-                </p>
-              </div>
-            ) : (
-              sortedProjects.map((entry, index) => (
-                <ArchiveProject key={entry.project.id} entry={entry} index={index}
-                  view={criteria.archiveView} onOpen={openProject} />
-              ))
-            )}
-          </div>
+        <div className="portfolio-results-header">
+          <SectionHeader icon="projects">{refined ? 'Matching projects' : 'All projects'}</SectionHeader>
+          <p className="portfolio-result-count" role="status">
+            {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
+          </p>
+        </div>
 
+        <div className="portfolio-grid-deck" data-archive-view={criteria.archiveView} ref={grid}>
+          {sortedProjects.length === 0 ? (
+            <div className="portfolio-empty-state">
+              <span className="portfolio-empty-icon">🛰️</span>
+              <h3 className="portfolio-empty-title">No projects found</h3>
+              <p className="portfolio-empty-desc">
+                Try another search or choose Clear All under Filters.
+              </p>
+            </div>
+          ) : (
+            sortedProjects.map((entry, index) => (
+              <ArchiveProject key={entry.project.id} entry={entry} index={index}
+                view={criteria.archiveView} onOpen={openProject} />
+            ))
+          )}
         </div>
 
       </div>
@@ -295,21 +299,14 @@ export default function PortfolioDome() {
             {/* Modal Header */}
             <div className="portfolio-modal-header">
               <div className="portfolio-modal-title-bar">
-                <span className="portfolio-modal-title">
-                  // HOLOGRAM_SECTOR: {activeProject.category.toUpperCase()}
-                </span>
+                <SectionHeader plain icon="archive" as="p">{activeProject.category}</SectionHeader>
                 {activeProject.vibeCoded && (
                   <span className="badge-vibe-coded badge-vibe-coded--aligned">
                     🤖 VIBE CODED WITH AI
                   </span>
                 )}
               </div>
-              <button
-                onClick={closeProject}
-                className="hud-btn portfolio-modal-close" ref={dialogClose}
-              >
-                [ ✕ CLOSE ARCHIVE ]
-              </button>
+              <CloseButton label="Close project" onClick={closeProject} ref={dialogClose} />
             </div>
 
             {/* Modal Scrollable Body */}
@@ -366,8 +363,8 @@ export default function PortfolioDome() {
                                   </span>
                                 )}
                                 <span className="gallery-thumb-label">
-                                  {showAll ? '[ VIEW ALL SCREENSHOTS 🔍 ]' : single
-                                    ? '[ EXPAND SCREENSHOT 🔍 ]' : `[ EXPAND SCREENSHOT ${idx + 1} 🔍 ]`}
+                                  <ActionIcon name="expand" />
+                                  {showAll ? 'View all' : single ? 'Enlarge' : `Screenshot ${idx + 1}`}
                                 </span>
                               </button>
                             );
@@ -403,9 +400,6 @@ export default function PortfolioDome() {
                     <h3 className="modal-project-title" id="archive-project-title">
                       {activeProject.title}
                     </h3>
-                    <span className="modal-project-category">
-                      CATEGORY // {activeProject.category.toUpperCase()}
-                    </span>
 
                     {/* Quick Tech Summary Panel */}
                     <div className="modal-desc-panel">
@@ -535,19 +529,9 @@ export default function PortfolioDome() {
               {/* Lightbox Controls HUD */}
               <div className="lightbox-hud">
                 <span className="lightbox-label" role="status" aria-atomic="true">
-                  <span className="archive-gallery-status">
-                    Screenshot {lightboxIndex + 1} of {lightboxImages.length}
-                  </span>
-                  <span aria-hidden="true">
-                    // UPLINK_SCREEN_VIEW: IMAGE {lightboxIndex + 1} / {lightboxImages.length}
-                  </span>
+                  Screenshot {lightboxIndex + 1} of {lightboxImages.length}
                 </span>
-                <button
-                  onClick={closeLightbox}
-                  className="hud-btn lightbox-close-btn" ref={lightboxClose}
-                >
-                  [ ✕ CLOSE SCREEN ]
-                </button>
+                <CloseButton label="Close screenshot" onClick={closeLightbox} ref={lightboxClose} />
               </div>
 
               {/* Lightbox Stage (Image & Slide Arrows) */}

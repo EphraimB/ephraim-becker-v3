@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import ActionIcon from '../../components/ActionIcon';
 
 function ProjectCover({ source, eager }) {
   const [failed, setFailed] = useState(false);
@@ -42,10 +43,10 @@ export default function ArchiveProject({ entry, index, view, onOpen }) {
             {project.vibeCoded && <span className="badge-vibe-coded">🤖 VIBE CODED WITH AI</span>}
           </div>
         )}
-        <h4 className="project-card-title">
+        <h3 className="project-card-title">
           <button type="button" className="project-title-button" aria-haspopup="dialog"
             onClick={(event) => onOpen(project, event.currentTarget)}>{project.title}</button>
-        </h4>
+        </h3>
         {imageLed && <p className="project-card-desc">{project.description}</p>}
       </div>
       {titles ? (
@@ -62,7 +63,9 @@ export default function ArchiveProject({ entry, index, view, onOpen }) {
           )}
           <div className="project-card-meta">
             <span className="project-card-date">{project.finished || project.status}</span>
-            {view === 'cards' && <span className="project-card-cta">[ ACTIVATE HOLOGRAM ⚡ ]</span>}
+            {view === 'cards' && (
+              <span className="city-pill"><ActionIcon name="hologram" /> Activate hologram</span>
+            )}
           </div>
         </div>
       )}

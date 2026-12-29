@@ -1,29 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="100%" height="110px" style="background:#0a0d17;border-radius:8px;border:1px solid rgba(255,87,34,0.22);box-shadow:inset 0 0 10px rgba(0,0,0,0.4)">
-  <rect x="0" y="0" width="320" height="15" fill="#1b100a"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">ARES_OS // PLAYMAKER_HIGHLIGHT_GRID</text>
-  <g opacity="0.1">
-    <line x1="10" y1="20" x2="310" y2="20" stroke="#ff5722" stroke-width="0.5"/>
-    <line x1="10" y1="50" x2="310" y2="50" stroke="#ff5722" stroke-width="0.5"/>
-    <line x1="10" y1="80" x2="310" y2="80" stroke="#ff5722" stroke-width="0.5"/>
-    <line x1="50" y1="15" x2="50" y2="100" stroke="#ff5722" stroke-width="0.5"/>
-    <line x1="110" y1="15" x2="110" y2="100" stroke="#ff5722" stroke-width="0.5"/>
-    <line x1="170" y1="15" x2="170" y2="100" stroke="#ff5722" stroke-width="0.5"/>
-    <line x1="230" y1="15" x2="230" y2="100" stroke="#ff5722" stroke-width="0.5"/>
-  </g>
-  <g transform="translate(10, 20)">
-    <circle cx="45" cy="30" r="18" fill="none" stroke="rgba(255,87,34,0.2)" stroke-width="1" stroke-dasharray="2 2"/>
-    <circle cx="45" cy="30" r="10" fill="none" stroke="rgba(0,240,255,0.3)" stroke-width="1"/>
-    <circle cx="45" cy="30" r="3" fill="#ff5722"/>
-    <path d="M 15,48 L 35,35 L 45,30" fill="none" stroke="#ff5722" stroke-width="2.2" filter="drop-shadow(0 0 3px rgba(255,87,34,0.6))"/>
-    <text x="45" y="58" fill="rgba(255,255,255,0.5)" font-size="5.5" font-family="monospace" text-anchor="middle">INTERCEPT RADAR</text>
-  </g>
-  <g transform="translate(180, 25)">
-    <rect x="0" y="0" width="130" height="52" rx="4" fill="rgba(0,0,0,0.6)" stroke="rgba(255,87,34,0.2)" stroke-width="1"/>
-    <text x="10" y="12" fill="#ff5722" font-size="6.5" font-family="monospace" font-weight="bold">HIGHLIGHT: PASS INT</text>
-    <text x="10" y="22" fill="#fff" font-size="5.5" font-family="monospace">TOUCHDOWN CAPTURE</text>
-    <text x="10" y="32" fill="rgba(255,255,255,0.7)" font-size="5" font-family="monospace">TEAM EXCITEMENT: PEAK</text>
-    <text x="10" y="42" fill="#00f0ff" font-size="5" font-family="monospace" font-weight="bold">SOCIAL SCRIPTS: SUCCESS</text>
-  </g>
-  <text x="10" y="102" fill="rgba(255,255,255,0.4)" font-size="5.5" font-family="monospace" text-anchor="start">PREDICTION: INTERCEPT_OK</text>
-  <text x="310" y="102" fill="#ff5722" font-size="5.5" font-family="monospace" text-anchor="end">THRILL_INDEX: 100%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .leap { animation: leap 2.4s ease-in-out infinite; }
+    @keyframes leap { 0%, 100% { transform: translateY(14px); } 50% { transform: translateY(-6px); } }
+    .cheer { animation: cheer .8s ease-in-out infinite alternate; }
+    .ch2 { animation-delay: -.4s; } .ch3 { animation-delay: -.6s; }
+    @keyframes cheer { to { transform: translateY(-9px); } }
+    .burst { animation: burst 2.4s ease-in-out infinite; }
+    @keyframes burst { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="640" height="240" fill="#0a0f1e"/>
+  <path d="M0 214H640" stroke="#3d4d6b" stroke-width="4"/><path d="M80 214L60 240M240 214L230 240M400 214L410 240M560 214L580 240" stroke="#3d4d6b" stroke-width="3"/>
+  <g transform="translate(110 172)"><g class="cheer "><path d="M0 6L-10 40M0 6L10 40" stroke="#8fa0bd" stroke-width="10"/><path d="M0 -34V6" stroke="#8fa0bd" stroke-width="17"/><path d="M0 -30L-22 -50L-26 -78M0 -30L22 -50L26 -78" stroke="#8fa0bd" stroke-width="8"/><circle cx="0" cy="-58" r="13" fill="#8fa0bd"/><path d="M-9 4H9" stroke="#ffd166" stroke-width="4"/><path d="M-12 4L-20 24M12 4L20 24" stroke="#ffd166" stroke-width="5"/></g></g>
+  <g transform="translate(196 172)"><g class="cheer ch2"><path d="M0 6L-10 40M0 6L10 40" stroke="#8fa0bd" stroke-width="10"/><path d="M0 -34V6" stroke="#8fa0bd" stroke-width="17"/><path d="M0 -30L-22 -50L-26 -78M0 -30L22 -50L26 -78" stroke="#8fa0bd" stroke-width="8"/><circle cx="0" cy="-58" r="13" fill="#8fa0bd"/><path d="M-9 4H9" stroke="#ffd166" stroke-width="4"/><path d="M-12 4L-20 24M12 4L20 24" stroke="#ffd166" stroke-width="5"/></g></g>
+  <g transform="translate(444 172)"><g class="cheer ch3"><path d="M0 6L-10 40M0 6L10 40" stroke="#8fa0bd" stroke-width="10"/><path d="M0 -34V6" stroke="#8fa0bd" stroke-width="17"/><path d="M0 -30L-22 -50L-26 -78M0 -30L22 -50L26 -78" stroke="#8fa0bd" stroke-width="8"/><circle cx="0" cy="-58" r="13" fill="#8fa0bd"/><path d="M-9 4H9" stroke="#ffd166" stroke-width="4"/><path d="M-12 4L-20 24M12 4L20 24" stroke="#ffd166" stroke-width="5"/></g></g>
+  <g transform="translate(530 172)"><g class="cheer "><path d="M0 6L-10 40M0 6L10 40" stroke="#8fa0bd" stroke-width="10"/><path d="M0 -34V6" stroke="#8fa0bd" stroke-width="17"/><path d="M0 -30L-22 -50L-26 -78M0 -30L22 -50L26 -78" stroke="#8fa0bd" stroke-width="8"/><circle cx="0" cy="-58" r="13" fill="#8fa0bd"/><path d="M-9 4H9" stroke="#ffd166" stroke-width="4"/><path d="M-12 4L-20 24M12 4L20 24" stroke="#ffd166" stroke-width="5"/></g></g>
+  <g transform="translate(320 142)"><g class="leap"><path d="M-52 -112L-66 -122M52 -112L66 -122M-56 -88H-74M56 -88H74" stroke="#ffd166" stroke-width="4" class="burst"/><path d="M0 6L-16 26L-34 38M0 6L18 24L10 48" stroke="#ff5722" stroke-width="10"/><path d="M0 -34V6" stroke="#ff5722" stroke-width="17"/><path d="M0 -30L-16 -56L-9 -86M0 -30L16 -56L9 -86" stroke="#ff5722" stroke-width="8"/><circle cx="0" cy="-58" r="13" fill="#ff5722"/><path d="M-9 4H9" stroke="#ffd166" stroke-width="4"/><path d="M-12 4L-20 24M12 4L20 24" stroke="#ffd166" stroke-width="5"/><g transform="translate(0 -96)"><g transform="rotate(-28)"><path d="M-17 0Q0 -17 17 0Q0 17 -17 0Z" fill="#a8481f" stroke="#e6edf7" stroke-width="2.5"/><path d="M-6 0H6M-3 -3V3M3 -3V3" stroke="#e6edf7" stroke-width="2"/></g></g></g></g>
 </svg>

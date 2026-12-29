@@ -9,19 +9,16 @@ Each page represents a physical, highly advanced sector of a Martian dome city. 
 
 ## 🧱 Folder Structure Rules (STRICT)
 
-The following top-level directory structure is mandatory and must be strictly adhered to:
+The site is a Next.js App Router project, exported as static files. These top-level directories are in use:
 
-- `/pages` ➔ Sector HTML pages (one per city sector, e.g., `metropolis-core.html`, `citizen-suite.html`)
-- `/assets/images/backgrounds` ➔ AI-generated high-fidelity Mars sector environments (no legacy room plates)
-- `/assets/images/ui` ➔ Glassmorphic UI textures, glows, background grids, overlays
-- `/assets/images/icons` ➔ Sleek futuristic HUD icons
-- `/assets/sketches` ➔ Raw hand-drawn sketches (kept separate from production assets)
-- `/assets/ai-prompts` ➔ Unified prompt library for generating Ares City assets
-- `/components` ➔ Reusable, modular UI components (e.g., custom terminal overlays)
-- `/scripts` ➔ Modular JavaScript logic and OS state behavior
-- `/styles` ➔ CSS sheets separated by purpose (e.g., `layout.css`, `glassmorphism.css`, `hud-effects.css`)
-- `/data` ➔ JSON files containing city grid matrix layout and navigation nodes
-- `/research` ➔ Design notes, color palettes, and technical research references
+- `/app` ➔ One folder per sector route (`/`, `/portfolio`, `/museum`), with page-specific CSS beside its page
+- `/components` ➔ Reusable UI components shared between sectors (e.g., `DynamicIsland.js`, `SolClock.js`). Section titles use `SectionHeader.js` and windows close with `CloseButton.js`
+- `/lib` ➔ Shared logic with no UI (navigation, portfolio search, Mars time)
+- `/data` ➔ JSON content: `personal.json`, `interests.json`, `projects.json`
+- `/styles` ➔ `global.css`: design tokens and styles shared by every sector
+- `/public` ➔ Files the live site serves. Only put a file here if a page uses it
+- `/assets/images` ➔ Source artwork that no page currently uses
+- `/assets/ai-prompts` ➔ Prompt library for generating Ares City artwork
 - `/docs` ➔ Core system documentation only
 
 ---
@@ -31,8 +28,8 @@ The following top-level directory structure is mandatory and must be strictly ad
 - **Do NOT create new top-level folders** (stick strictly to the structure above).
 - **Do NOT inject dirty or grungy visual assets**. Ares City is clean, optimistic, and utopian.
 - **Do NOT mix presentation styles** arbitrarily—always use CSS variables defined in a global design token sheet.
-- **Do NOT overcomplicate early development** with heavy JS frameworks (Vite/Next.js/React) unless explicitly requested. Keep the vanilla HTML/CSS/JS architecture lightning-fast.
-- **Do NOT place assets outside the `/assets` directory**.
+- **Do NOT add dependencies** beyond Next.js and React unless explicitly requested.
+- **Do NOT leave replaced code behind**. When a feature is replaced, delete its old components, styles, data and images in the same change.
 
 ---
 
@@ -54,15 +51,15 @@ Each sector page must adhere to these rules:
 
 ---
 
-## 🗺 Navigation Grid
+## 🗺 Navigation
 
-- **Primary Navigation**: A sleek, node-based **City Grid Matrix** overlay mimicking a transportation/networking diagram of Ares City.
-- **Spatial Transitions**: Navigating between sectors must trigger slick, high-speed networking transition animations rather than sudden jarring page reloads.
+- **Primary Navigation**: The **Dynamic Island** header and its "Where to?" destination picker. Destinations are listed in `lib/city-navigation.js`.
+- **Spatial Transitions**: Moving between sectors should feel like travel, not a sudden page reload.
 
 ---
 
 ## ⚙️ Coding Guidelines
 
-- Use vanilla HTML, CSS variables, and modern ES6 JavaScript.
+- Use React components, plain CSS with variables, and modern JavaScript.
 - Maintain documentation integrity: do not strip comments or architectural descriptions.
 - Optimize and compress background images to ensure smooth rendering and rapid loading.

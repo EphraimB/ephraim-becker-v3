@@ -1,30 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="100%" height="90px" style="background:#0a0d17;border-radius:8px;border:1px solid rgba(0,255,136,0.15);box-shadow:inset 0 0 8px rgba(0,0,0,0.4)">
-  <rect x="0" y="0" width="320" height="15" fill="#081c13"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">ARES_OS // ROUTING_EFFICIENCY_DECK</text>
-  <g opacity="0.15">
-    <line x1="10" y1="20" x2="310" y2="20" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="10" y1="40" x2="310" y2="40" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="10" y1="60" x2="310" y2="60" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="50" y1="15" x2="50" y2="80" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="110" y1="15" x2="110" y2="80" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="170" y1="15" x2="170" y2="80" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="230" y1="15" x2="230" y2="80" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="290" y1="15" x2="290" y2="80" stroke="#00ff88" stroke-width="0.5"/>
-  </g>
-  <path d="M 20,65 L 50,65 L 50,45 L 110,45 L 110,25 L 140,25" fill="none" stroke="rgba(255,87,34,0.4)" stroke-width="1.5" stroke-dasharray="2 2"/>
-  <text x="60" y="38" fill="rgba(255,87,34,0.8)" font-size="5" font-family="monospace">TRANSIT: 75 MINS</text>
-  <path d="M 20,65 L 80,65 L 140,25" fill="none" stroke="#00ff88" stroke-width="2.5" filter="drop-shadow(0 0 3px rgba(0,255,136,0.6))"/>
-  <circle cx="20" cy="65" r="4" fill="#00ff88" stroke="#fff" stroke-width="0.8"/>
-  <text x="20" y="58" fill="#fff" font-size="4.5" font-family="monospace" font-weight="bold">HOME</text>
-  <circle cx="140" cy="25" r="4" fill="#00f0ff" stroke="#fff" stroke-width="0.8"/>
-  <text x="140" y="18" fill="#fff" font-size="4.5" font-family="monospace" font-weight="bold">ADELPHI</text>
-  <g transform="translate(180, 22)">
-    <rect x="0" y="0" width="130" height="52" rx="4" fill="rgba(0,0,0,0.6)" stroke="rgba(0,255,136,0.2)" stroke-width="1"/>
-    <text x="10" y="12" fill="#00ff88" font-size="7" font-family="monospace" font-weight="bold">DELTA: -30 MINS</text>
-    <text x="10" y="24" fill="#fff" font-size="6.5" font-family="monospace">BIKE COMMUTE: 45m</text>
-    <text x="10" y="34" fill="rgba(255,255,255,0.6)" font-size="5" font-family="monospace">MAPS RATIO: 1.66x FASTER</text>
-    <text x="10" y="44" fill="#00f0ff" font-size="5.5" font-family="monospace" font-weight="bold">TAILWIND SPEED BOOST</text>
-  </g>
-  <text x="10" y="84" fill="rgba(255,255,255,0.4)" font-size="5.5" font-family="monospace" text-anchor="start">SCHEDULING: INDEPENDENT</text>
-  <text x="310" y="84" fill="#00ff88" font-size="5.5" font-family="monospace" text-anchor="end">ROUTE A5: SAVINGS CORE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @keyframes bike { 0%, 4% { transform: translate(0, 0); } 7.7% { transform: translate(30.7px, -20.6px); } 11.5% { transform: translate(63.6px, -37.5px); } 15.2% { transform: translate(98.2px, -50.6px); } 19% { transform: translate(134.1px, -60px); } 22.7% { transform: translate(170.8px, -65.6px); } 26.5% { transform: translate(208px, -67.5px); } 30.3% { transform: translate(245.2px, -65.6px); } 34% { transform: translate(281.9px, -60px); } 37.8% { transform: translate(317.8px, -50.6px); } 41.5% { transform: translate(352.4px, -37.5px); } 45.3% { transform: translate(385.3px, -20.6px); } 49%, 94% { transform: translate(416px, 0px); } }
+    @keyframes bus { 0%, 4% { transform: translate(0, 0); } 15.8% { transform: translate(88px, 0px); } 19.8% { transform: translate(88px, 30px); } 35.9% { transform: translate(208px, 30px); } 41.5% { transform: translate(208px, -12px); } 56.2% { transform: translate(318px, -12px); } 61.9% { transform: translate(318px, 30px); } 75% { transform: translate(416px, 30px); } 79%, 94% { transform: translate(416px, 0px); } }
+    .bike { animation: bike 10s linear infinite; }
+    .bus { animation: bus 10s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="640" height="240" fill="#0a0f1e"/>
+  <path d="M112 150C230 60 410 60 528 150" stroke="#00ff88" stroke-width="6"/><path d="M112 192L200 192L200 222L320 222L320 180L430 180L430 222L528 222L528 192" stroke="#3d4d6b" stroke-width="4" stroke-dasharray="2 10"/>
+  <g transform="translate(52 158)"><path d="M-34 4L0 -28L34 4M24 -2V32H-24V-2" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><rect x="-7" y="12" width="14" height="20" fill="#ffd166"/></g>
+  <g transform="translate(590 158)"><path d="M-32 -8L0 -30L32 -8Z" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><path d="M-22 -4V26M-7 -4V26M7 -4V26M22 -4V26M-34 32H34" stroke="#e6edf7" stroke-width="4"/></g>
+  <g font-family="system-ui, sans-serif" font-weight="700" text-anchor="middle"><text x="320" y="46" font-size="26" fill="#00ff88">45 min</text><text x="375" y="217" font-size="18" fill="#8fa0bd">75 min</text></g>
+  <g transform="translate(112 150)"><g class="bike"><circle cx="0" cy="0" r="21" fill="#00ff88"/><circle cx="-11" cy="5" r="7.5" stroke="#0a0f1e" stroke-width="3"/><circle cx="11" cy="5" r="7.5" stroke="#0a0f1e" stroke-width="3"/><path d="M-11 5L-4 -6H7L0 5L-4 -6M7 -8L11 5" stroke="#0a0f1e" stroke-width="2.5"/></g></g>
+  <g transform="translate(112 192)"><g class="bus"><circle cx="0" cy="0" r="17" fill="#8fa0bd"/><g transform="scale(.85)"><rect x="-13" y="-10" width="26" height="18" rx="4" fill="#0a0f1e"/><rect x="-9" y="-6" width="7" height="6" fill="#e6edf7"/><rect x="2" y="-6" width="7" height="6" fill="#e6edf7"/><circle cx="-6" cy="9" r="3" fill="#0a0f1e"/><circle cx="6" cy="9" r="3" fill="#0a0f1e"/></g></g></g>
 </svg>

@@ -8,6 +8,9 @@ import PERSONAL from '../data/personal.json';
 import InterestVisuals from '../components/InterestVisuals';
 import InterestIconSvg from '../components/InterestIconSvg';
 import SocialIconSvg from '../components/SocialIconSvg';
+import SectionHeader from '../components/SectionHeader';
+import CloseButton from '../components/CloseButton';
+import ActionIcon from '../components/ActionIcon';
 
 const getBrandColor = (name) => {
   switch (name.toLowerCase()) {
@@ -154,7 +157,7 @@ export default function AresDashboard() {
         <div className="terminal-right-pane">
           {/* Biography Block */}
           <div className="dashboard-bio-block">
-            <span className="dashboard-section-label">// CITIZEN BIOGRAPHY LOG</span>
+            <SectionHeader icon="profile">About Ephraim</SectionHeader>
             <p className="dashboard-bio-text">
               {PERSONAL.bio}
             </p>
@@ -162,8 +165,8 @@ export default function AresDashboard() {
 
           {/* Clickable Interests Mini-Tags (One-Scan Dashboard View) */}
           <div className="dashboard-interests-block">
-            <span className="dashboard-section-label">// CLASSIFIED INTEREST REGISTRY</span>
-            
+            <SectionHeader icon="interests">Interests</SectionHeader>
+
             <div className="dashboard-interests-list">
               {INTERESTS.map((interest) => (
                 <button
@@ -204,19 +207,17 @@ export default function AresDashboard() {
           <div 
             onClick={(e) => e.stopPropagation()}
             className="interest-modal-content"
-            style={{ '--dynamic-color': activeInterest.themeColor || '#ff5722' }}
+            style={{
+              '--dynamic-color': activeInterest.themeColor || '#ff5722',
+              '--section-accent': activeInterest.themeColor,
+            }}
           >
             {/* Modal Header */}
             <div className="interest-modal-header">
-              <span className="interest-modal-title">
-                // ACTIVE_SECTOR_SYNC: {activeInterest.tag}
-              </span>
-              <button 
-                onClick={() => setActiveInterest(null)}
-                className="hud-btn custom-close-btn interest-modal-close"
-              >
-                [ ✕ CLOSE DECK ]
-              </button>
+              <SectionHeader plain icon={<InterestIconSvg type={activeInterest.id} />}>
+                {activeInterest.title}
+              </SectionHeader>
+              <CloseButton label="Close interest" onClick={() => setActiveInterest(null)} />
             </div>
 
             {/* Modal Scrollable Body */}
@@ -226,10 +227,6 @@ export default function AresDashboard() {
                 {/* Description Narrative card */}
                 <div className="interest-desc-card">
                   <div className="interest-header-row">
-                    <span className="interest-log-label">
-                      // DATA DESCRIPTIVE LOG {activeSlide === 0 ? `[ ${activeInterest.tag} OVERVIEW_DECK ]` : `[ DECK_SLIDE 0${activeSlide}/0${activeInterest.slides ? activeInterest.slides.length - 1 : 1} ]`}
-                    </span>
-
                     {/* Dynamic Paging Indicators */}
                     {activeInterest.slides && (
                       <div className="interest-tabs-container">
@@ -247,7 +244,7 @@ export default function AresDashboard() {
                                 color: activeInterest.themeColor,
                               } : {}}
                             >
-                              [ {slide.label} ]
+                              {slide.label}
                             </button>
                           );
                         })}
@@ -258,19 +255,18 @@ export default function AresDashboard() {
                   <div className="interest-desc-text">
                      {activeInterest.slides && activeInterest.slides[activeSlide] ? (
                        <div>
-                         <span className="interest-slide-content">
-                           {activeInterest.slides[activeSlide].content}
-                         </span>
+                         <div className="interest-slide-content">
+                           {activeInterest.slides[activeSlide].content.split('\n\n').map((paragraph) => (
+                             <p key={paragraph}>{paragraph}</p>
+                           ))}
+                         </div>
                          
                          {/* Sub-slides back button */}
                          {activeSlide > 0 && (
 
                            <div className="interest-back-row">
-                             <button
-                               onClick={() => setActiveSlide(0)}
-                               className="hud-btn interest-back-btn"
-                             >
-                               [ ↩ BACK TO OVERVIEW ]
+                             <button type="button" className="city-pill interest-back-btn" onClick={() => setActiveSlide(0)}>
+                               <ActionIcon name="back" /> Back to overview
                              </button>
                            </div>
                          )}
@@ -283,8 +279,6 @@ export default function AresDashboard() {
 
                   {/* Tactical SVG Graphic Canvas */}
                   <div>
-                  <span className="interest-visual-label">// VISUAL CORE GRAPHIC</span>
-                  
                   <InterestVisuals svgType={activeInterest.slides?.[activeSlide]?.svgType} />
 
                 </div>
@@ -292,7 +286,7 @@ export default function AresDashboard() {
                 {/* Embedded YouTube Transmission Deck */}
                 {activeInterest.slides?.[activeSlide]?.embed === 'youtube_playlist' && (
                   <div className="interest-youtube-card">
-                    <span className="interest-youtube-label">// TRANSMISSION DECK // PLAYLIST EMBED</span>
+                    <SectionHeader icon="playlist" as="h3">Playlist</SectionHeader>
                     <div 
                       className="interest-youtube-ratio"
                       style={{ border: `1.5px solid ${activeInterest.themeColor || 'rgba(255, 179, 0, 0.3)'}`, boxShadow: `0 0 15px ${activeInterest.themeColor ? activeInterest.themeColor + '33' : 'rgba(255, 179, 0, 0.12)'}` }}
@@ -318,9 +312,9 @@ export default function AresDashboard() {
                       boxShadow: `0 0 15px ${activeInterest.themeColor ? activeInterest.themeColor + '22' : 'rgba(0, 210, 255, 0.12)'}`
                     }}
                   >
-                    <span className="interest-photo-label" style={{ color: activeInterest.themeColor || '#00d2ff' }}>
-                      {activeInterest.slides[activeSlide].imageLabel || '// PHOTO TRANSMISSION'}
-                    </span>
+                    <SectionHeader icon="photo" as="h3">
+                      {activeInterest.slides[activeSlide].imageLabel || 'Photo'}
+                    </SectionHeader>
                     <div 
                       className="interest-photo-frame"
                       onClick={() => setInterestLightboxImg({
@@ -334,9 +328,9 @@ export default function AresDashboard() {
                         alt={activeInterest.slides[activeSlide].imageCaption || 'Interest Photo'} 
                         className="interest-photo-img"
                       />
-                      <div className="interest-photo-zoom-hint" style={{ borderColor: activeInterest.themeColor || '#00d2ff', color: activeInterest.themeColor || '#00d2ff' }}>
-                        <span>🔍 CLICK TO EXPAND</span>
-                      </div>
+                      <span className="city-pill interest-photo-zoom-hint">
+                        <ActionIcon name="expand" /> Enlarge
+                      </span>
                     </div>
                     {activeInterest.slides[activeSlide].imageCaption && (
                       <div className="interest-photo-caption">
@@ -358,11 +352,9 @@ export default function AresDashboard() {
         <div className="lightbox-overlay" onClick={() => setInterestLightboxImg(null)}>
           <div className="lightbox-hud">
             <div className="lightbox-label" style={{ color: activeInterest?.themeColor || '#00d2ff' }}>
-              {interestLightboxImg.label || '// PHOTO TRANSMISSION // FULL_RES_VIEW'}
+              {interestLightboxImg.label || 'Photo'}
             </div>
-            <button className="hud-btn lightbox-close-btn" onClick={() => setInterestLightboxImg(null)}>
-              [ CLOSE ]
-            </button>
+            <CloseButton label="Close photo" onClick={() => setInterestLightboxImg(null)} />
           </div>
           <div className="lightbox-stage" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox-image-box" style={{ borderColor: activeInterest?.themeColor || '#00d2ff' }}>

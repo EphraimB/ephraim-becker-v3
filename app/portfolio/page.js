@@ -1,35 +1,89 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 import PROJECTS from '../../data/projects.json';
+import { filterProjects, interpretPortfolioQuery } from '../../lib/portfolio-search';
+import { usePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import './styles.css';
+import ContextualBar from './ContextualBar';
+import ArchiveProject from './ArchiveProject';
+import FeaturedProjects from './FeaturedProjects';
+import SectionHeader from '../../components/SectionHeader';
+import CloseButton from '../../components/CloseButton';
+import ActionIcon from '../../components/ActionIcon';
+import useArchiveViewMotion from './useArchiveViewMotion';
 
 
-const CATEGORIES = [
-  "All",
-  "Web development",
-  "3D modeling",
-  "Calculator apps",
-  "VR development",
-  "Computer building",
-  "Concepts"
-];
+function LinkedProject({ onSelect }) {
+  const projectId = useSearchParams().get('project');
+  const previousId = useRef(null);
+
+  useEffect(() => {
+    if (projectId || previousId.current) {
+      onSelect(PROJECTS.find((entry) => String(entry.id) === projectId) ?? null);
+    }
+    previousId.current = projectId;
+  }, [projectId, onSelect]);
+
+  return null;
+}
+
+function useArchiveSortMotion(sort, view) {
+  const grid = useRef(null);
+  const previous = useRef(null);
+
+  useLayoutEffect(() => {
+    const width = grid.current.clientWidth;
+    const cards = new Map([...grid.current.querySelectorAll('[data-archive-project]')].map((card) =>
+      [card.dataset.archiveProject, { card, x: card.offsetLeft, y: card.offsetTop }]
+    ));
+    const before = previous.current;
+    previous.current = { sort, view, width, cards };
+    if (!before || before.sort === sort || before.view !== view || before.width !== width ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const animations = [];
+    for (const [id, { card, x, y }] of cards) {
+      const start = before.cards.get(id);
+      if (!start || (start.x === x && start.y === y)) continue;
+      animations.push(card.animate(
+        [{ translate: `${start.x - x}px ${start.y - y}px` }, { translate: '0 0' }],
+        { duration: 240, easing: 'cubic-bezier(.22,.75,.28,1)' },
+      ));
+    }
+    return () => animations.forEach((animation) => animation.cancel());
+  });
+
+  return grid;
+}
 
 export default function PortfolioDome() {
   const [transitState, setTransitState] = useState('slide-active');
-  const [category, setCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [minYear, setMinYear] = useState(2014);
-  const [maxYear, setMaxYear] = useState(2026);
   const [activeProject, setActiveProject] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' by default (recents first)
+  const [viewedImage, setViewedImage] = useState(null);
   const [downloadDropdownOpen, setDownloadDropdownOpen] = useState(false);
-  const [devStyle, setDevStyle] = useState('all');
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [catDropdownOpen, setCatDropdownOpen] = useState(false);
+
+  const dialog = useRef(null);
+  const opener = useRef(null);
+  const dialogClose = useRef(null);
+  const lightboxClose = useRef(null);
+  const galleryOpener = useRef(null);
+  const projectId = activeProject?.id;
+  const lightboxOpen = lightboxIndex !== null;
+
+  const closeProject = () => {
+    setActiveProject(null);
+    setLightboxIndex(null);
+    setDownloadDropdownOpen(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('project')) {
+      url.searchParams.delete('project');
+      window.history.replaceState(null, '', url);
+    }
+  };
 
   const getLightboxImages = () => {
     if (!activeProject) return [];
@@ -39,6 +93,8 @@ export default function PortfolioDome() {
   };
 
   const lightboxImages = getLightboxImages();
+  const currentScreenshot = lightboxIndex ?? (viewedImage?.projectId === projectId ? viewedImage?.index ?? null : null);
+  const hasHiddenCurrentScreenshot = currentScreenshot !== null && currentScreenshot >= 4;
 
   const downloadLinks = activeProject && activeProject.links ? activeProject.links.filter(l => l.type === 'download') : [];
   const otherLinks = activeProject && activeProject.links ? activeProject.links.filter(l => l.type !== 'download') : [];
@@ -62,6 +118,7 @@ export default function PortfolioDome() {
 
   useEffect(() => {
     setDownloadDropdownOpen(false);
+    setLightboxIndex(null);
     if (activeProject) {
       document.documentElement.classList.add('modal-open');
     } else {
@@ -72,365 +129,184 @@ export default function PortfolioDome() {
     };
   }, [activeProject]);
 
-  useEffect(() => {
-    if (!catDropdownOpen) return;
-    const handleOutsideClick = (e) => {
-      if (!e.target.closest('.cat-dropdown-wrapper')) {
-        setCatDropdownOpen(false);
-      }
+  useLayoutEffect(() => {
+    if (!projectId) return;
+    const modal = dialog.current;
+    modal.showModal();
+    dialogClose.current.focus({ preventScroll: true });
+    return () => {
+      modal.close();
+      const target = opener.current?.isConnected
+        ? opener.current
+        : document.querySelector(`[data-archive-project="${projectId}"] button`);
+      (target ?? document.querySelector('.portfolio-info-panel'))?.focus({ preventScroll: true });
+      opener.current = null;
     };
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, [catDropdownOpen]);
+  }, [projectId]);
 
-
-  const getProjectYear = (project) => {
-    if (!project.finished) return 2026;
-    const year = parseInt(project.finished.substring(0, 4));
-    return isNaN(year) ? 2026 : year;
-  };
-
-  const filteredProjects = PROJECTS.filter(project => {
-    // 1. Category Filter
-    if (category !== 'All' && project.category !== category) {
-      return false;
-    }
-
-    // 2. Year Filter
-    const projectYear = getProjectYear(project);
-    if (projectYear < minYear || projectYear > maxYear) {
-      return false;
-    }
-
-    // 3. Search Query Filter
-    if (searchQuery.trim() !== '') {
-      const q = searchQuery.toLowerCase();
-      const matchTitle = project.title.toLowerCase().includes(q);
-      const matchDesc = project.description.toLowerCase().includes(q);
-      const matchTech = project.technologies.some(tech => tech.toLowerCase().includes(q));
-      const matchCategory = project.category.toLowerCase().includes(q);
-      if (!matchTitle && !matchDesc && !matchTech && !matchCategory) {
-        return false;
+  useLayoutEffect(() => {
+    if (lightboxOpen) lightboxClose.current?.focus({ preventScroll: true });
+    else if (galleryOpener.current) {
+      const thumbnail = galleryOpener.current;
+      galleryOpener.current = null;
+      if (dialog.current?.open) {
+        (thumbnail.isConnected ? thumbnail : dialogClose.current)?.focus({ preventScroll: true });
       }
     }
+  }, [lightboxOpen]);
 
-    // 4. Development Style Filter
-    if (devStyle === 'vibeCoded' && !project.vibeCoded) {
-      return false;
+  function openLightbox(index, event) {
+    galleryOpener.current = event.currentTarget;
+    setLightboxIndex(index);
+  }
+
+  function closeLightbox() {
+    setViewedImage({ projectId, index: lightboxIndex });
+    setLightboxIndex(null);
+  }
+
+  function stepImage(index, offset) {
+    return (index + offset + lightboxImages.length) % lightboxImages.length;
+  }
+
+  function handleLightboxKeys(event) {
+    if (event.key === 'Tab') {
+      const controls = event.currentTarget.querySelectorAll('button:not([tabindex="-1"])');
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if ((event.shiftKey && event.target === first) || (!event.shiftKey && event.target === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+      return;
     }
-    if (devStyle === 'handCoded' && project.vibeCoded) {
-      return false;
-    }
 
-    return true;
-  });
+    if (lightboxImages.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
+    const selectors = event.target.closest('.lightbox-dots');
+    const index = {
+      ArrowLeft: stepImage(lightboxIndex, -1),
+      ArrowRight: stepImage(lightboxIndex, 1),
+      Home: selectors ? 0 : undefined,
+      End: selectors ? lightboxImages.length - 1 : undefined,
+    }[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    setLightboxIndex(index);
+    selectors?.querySelectorAll('button')[index]?.focus({ preventScroll: true });
+  }
 
-  const sortedProjects = [...filteredProjects].sort((a, b) => {
-    const timeA = a.finished ? Date.parse(a.finished) : Date.now();
-    const timeB = b.finished ? Date.parse(b.finished) : Date.now();
+  const criteria = usePortfolioCriteria();
+  const interpreted = interpretPortfolioQuery(criteria.query);
+  const sortedProjects = filterProjects(criteria, interpreted);
+  const activeSort = criteria.archiveSort ?? interpreted.sort ?? criteria.sort;
+  const grid = useArchiveSortMotion(activeSort, criteria.archiveView);
+  useArchiveViewMotion(grid, criteria.archiveView);
+  const filterKey = JSON.stringify([criteria.facets, criteria.years, criteria.from, criteria.to]);
+  const previousFilters = useRef(filterKey);
+  const refined = Boolean(criteria.query.trim() || criteria.facets.length || criteria.years.length ||
+    criteria.from || criteria.to);
 
-    // Handle invalid/custom date strings like "Concept Design" by falling back to May 2026
-    const valA = isNaN(timeA) ? (a.finished === "Concept Design" ? Date.parse("2026-05-25") : Date.now()) : timeA;
-    const valB = isNaN(timeB) ? (b.finished === "Concept Design" ? Date.parse("2026-05-25") : Date.now()) : timeB;
+  useEffect(() => {
+    if (previousFilters.current === filterKey) return;
+    previousFilters.current = filterKey;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const animation = grid.current.animate([{ opacity: .72 }, { opacity: 1 }], {
+      duration: 180,
+      easing: 'ease-out',
+    });
+    return () => animation.cancel();
+  }, [filterKey, grid]);
 
-    return sortOrder === 'desc' ? valB - valA : valA - valB;
-  });
+  function openProject(project, trigger) {
+    opener.current = trigger;
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', String(project.id));
+    window.history.pushState(null, '', url);
+    setActiveProject(project);
+  }
 
   return (
-    <div className="citizen-card-shell portfolio-shell">
+    <div className="citizen-card-shell portfolio-shell page-scroll">
+      <Suspense fallback={null}>
+        <LinkedProject onSelect={setActiveProject} />
+      </Suspense>
       {/* Walking Transit Sweeper Overlays */}
       <div className="walking-motion-overlay portfolio-walking-overlay"></div>
 
       {/* Bubbly floating content area */}
       <div className={`walking-content-container ${transitState} portfolio-content-container`}>
 
-        {/* Upper Information Panel */}
-        <div className="bubbly-panel portfolio-info-panel">
-          <h3 className="portfolio-info-heading">
-            Holographic Project Archives
-          </h3>
+        <div className="bubbly-panel portfolio-info-panel" tabIndex={-1}>
+          <SectionHeader plain icon="archive">Holographic Project Archives</SectionHeader>
           <p className="portfolio-info-text">
-            Browse the engineering software systems, predictive engines, and physical configurations developed by Ephraim Becker. Filter projects instantly by category tag, keywords, or completed year, and click any card to open a hologram details bubble!
+            Explore the projects I’ve made, from a calculator app in high school to a 3D space simulator. Use the search icon at the top to find one.
           </p>
         </div>
 
-        {/* Advanced Holographic Filter Deck */}
-        <div className="bubbly-panel portfolio-filter-panel">
+        {!refined && <FeaturedProjects onOpen={openProject} />}
 
-          <div className="filter-primary-row">
-
-            {/* Search Input Box */}
-            <div className="filter-search-col">
-              <label className="filter-col-label">
-                SECTOR ARCHIVE KEYWORD SEARCH
-              </label>
-              <div className="filter-input-wrap">
-                <input
-                  type="text"
-                  placeholder="🔍 Search titles, descriptions, technologies..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="net-input filter-search-input"
-                  suppressHydrationWarning
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="filter-clear-btn"
-                  >
-                    [✕]
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Category Dropdown Selector */}
-            <div className="cat-dropdown-col">
-              <label className="filter-col-label">
-                SECTOR CLASSIFICATION
-              </label>
-              <div className="cat-dropdown-wrapper">
-                <button
-                  type="button"
-                  onClick={() => setCatDropdownOpen(!catDropdownOpen)}
-                  className={`cat-dropdown-trigger ${catDropdownOpen ? 'open' : ''}`}
-                >
-                  <span className="cat-dropdown-value">
-                    {category.toUpperCase()}
-                  </span>
-                  <span className="cat-dropdown-arrow">
-                    {catDropdownOpen ? '▲' : '▼'}
-                  </span>
-                </button>
-                {catDropdownOpen && (
-                  <div className="cat-dropdown-menu custom-scroll">
-                    {CATEGORIES.map(cat => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => {
-                          setCategory(cat);
-                          setCatDropdownOpen(false);
-                        }}
-                        className={`cat-dropdown-item ${category === cat ? 'active' : ''}`}
-                      >
-                        {cat.toUpperCase()}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Actions Column: Development Style + Advanced Button */}
-            <div className="filter-actions-col">
-              <div className="filter-action-item">
-                <label className="filter-col-label">DEVELOPMENT TYPE</label>
-                <div className="dev-style-segmented-control">
-                  <button
-                    type="button"
-                    onClick={() => setDevStyle('all')}
-                    className={`segment-btn ${devStyle === 'all' ? 'active active-all' : ''}`}
-                  >
-                    ALL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDevStyle('vibeCoded')}
-                    className={`segment-btn ${devStyle === 'vibeCoded' ? 'active active-vibe' : ''}`}
-                  >
-                    AI CO-CREATIONS
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDevStyle('handCoded')}
-                    className={`segment-btn ${devStyle === 'handCoded' ? 'active active-hand' : ''}`}
-                  >
-                    HAND-CODED
-                  </button>
-                </div>
-              </div>
-
-              <div className="filter-action-item">
-                <label className="filter-col-label">DIAGNOSTIC MODE</label>
-                <button
-                  type="button"
-                  onClick={() => setShowAdvanced(!showAdvanced)}
-                  className={`advanced-toggle-btn ${showAdvanced ? 'active' : ''}`}
-                >
-                  ⚙️ {showAdvanced ? 'HIDE FILTERS' : 'ADVANCED FILTERS'}
-                </button>
-              </div>
-            </div>
-
-          </div>
-
-          {showAdvanced && (
-            <div className="filter-advanced-row animate-fade-in">
-
-              {/* Sort Order Selector */}
-              <div className="filter-sort-col">
-                <label className="filter-col-label">
-                  ARCHIVE CHRONO SORT ORDER
-                </label>
-                <div className="filter-sort-row">
-                  <button
-                    type="button"
-                    onClick={() => setSortOrder('desc')}
-                    className={`category-pill filter-sort-btn ${sortOrder === 'desc' ? 'active' : ''}`}
-                  >
-                    ⏳ RECENTS
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSortOrder('asc')}
-                    className={`category-pill filter-sort-btn ${sortOrder === 'asc' ? 'active' : ''}`}
-                  >
-                    ⌛ OLDEST
-                  </button>
-                </div>
-              </div>
-
-              {/* Date Range Control (Sliders side-by-side) */}
-              <div className="filter-sliders-container">
-                <div className="range-slider-group">
-                  <div className="filter-year-header">
-                    <span className="range-slider-label">MIN COMPLETED YEAR</span>
-                    <span className="filter-year-value">{minYear}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="2014"
-                    max="2026"
-                    value={minYear}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      setMinYear(val);
-                      if (val > maxYear) setMaxYear(val);
-                    }}
-                    className="range-slider-control"
-                  />
-                </div>
-
-                <div className="range-slider-group">
-                  <div className="filter-year-header">
-                    <span className="range-slider-label">MAX COMPLETED YEAR</span>
-                    <span className="filter-year-value">{maxYear}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="2014"
-                    max="2026"
-                    value={maxYear}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      setMaxYear(val);
-                      if (val < minYear) setMinYear(val);
-                    }}
-                    className="range-slider-control"
-                  />
-                </div>
-              </div>
-
-            </div>
-          )}
-
+        <div className="portfolio-results-header">
+          <SectionHeader icon="projects">{refined ? 'Matching projects' : 'All projects'}</SectionHeader>
+          <p className="portfolio-result-count" role="status">
+            {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
+          </p>
         </div>
 
-        {/* Scrollable Project Cards Grid */}
-        <div className="custom-scroll portfolio-scroll-area">
-
-          <div className="portfolio-grid-deck">
-            {sortedProjects.length === 0 ? (
-              <div className="portfolio-empty-state">
-                <span className="portfolio-empty-icon">🛰️</span>
-                <h4 className="portfolio-empty-title">NO PROJECTS MATCHED SECTOR QUERY</h4>
-                <p className="portfolio-empty-desc">
-                  Try broadening your keyword search parameters or adjusting the completed year range sliders.
-                </p>
-              </div>
-            ) : (
-              sortedProjects.map((project) => (
-                <div
-                  key={project.id}
-                  onClick={() => setActiveProject(project)}
-                  className={`project-card ${project.vibeCoded ? 'vibe-coded-card' : ''}`}
-                >
-                  <div>
-                    <div className="project-card-header">
-                      <span className="project-card-category">
-                        {project.category.toUpperCase()}
-                      </span>
-                      {project.vibeCoded && (
-                        <span className="badge-vibe-coded">
-                          🤖 VIBE CODED WITH AI
-                        </span>
-                      )}
-                    </div>
-
-                    <h4 className="project-card-title">
-                      {project.title}
-                    </h4>
-
-                    <p className="project-card-desc">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="project-card-techs">
-                      {project.technologies.slice(0, 3).map((tech, idx) => (
-                        <span key={idx} className="project-tech-chip">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="project-card-meta">
-                      <span className="project-card-date">
-                        {project.finished || "Active"}
-                      </span>
-                      <span className="project-card-cta">
-                        [ ACTIVATE HOLOGRAM ⚡ ]
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-
+        <div className="portfolio-grid-deck" data-archive-view={criteria.archiveView} ref={grid}>
+          {sortedProjects.length === 0 ? (
+            <div className="portfolio-empty-state">
+              <span className="portfolio-empty-icon">🛰️</span>
+              <h3 className="portfolio-empty-title">No projects found</h3>
+              <p className="portfolio-empty-desc">
+                Try another search or choose Clear All under Filters.
+              </p>
+            </div>
+          ) : (
+            sortedProjects.map((entry, index) => (
+              <ArchiveProject key={entry.project.id} entry={entry} index={index}
+                view={criteria.archiveView} onOpen={openProject} />
+            ))
+          )}
         </div>
 
       </div>
 
+      <ContextualBar criteria={criteria} activeSort={activeSort} resultCount={sortedProjects.length}
+        disabled={Boolean(activeProject)} />
+
       {/* FULL-SCREEN IMMERSIVE HOLOGRAPHIC MODAL OVERLAY */}
       {activeProject && (
-        <div
-          className="portfolio-modal-overlay"
-          onClick={() => { setActiveProject(null); setLightboxIndex(null); setDownloadDropdownOpen(false); }}
-        >
+        <dialog className="portfolio-modal-overlay" ref={dialog}
+          aria-labelledby={lightboxOpen ? undefined : 'archive-project-title'}
+          aria-label={lightboxOpen ? `${activeProject.title} image viewer` : undefined}
+          onClick={(event) => { if (event.target === event.currentTarget) closeProject(); }}
+          onKeyDown={(event) => {
+            if (event.key !== 'Escape') return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (lightboxOpen) closeLightbox();
+            else closeProject();
+          }}
+          onCancel={(event) => {
+            event.preventDefault();
+            if (lightboxOpen) closeLightbox();
+            else closeProject();
+          }}>
           <div
             className="portfolio-modal-content"
-            onClick={(e) => e.stopPropagation()} // Prevent closing on click inside content
+            inert={lightboxOpen}
           >
             {/* Modal Header */}
             <div className="portfolio-modal-header">
               <div className="portfolio-modal-title-bar">
-                <span className="portfolio-modal-title">
-                  // HOLOGRAM_SECTOR: {activeProject.category.toUpperCase()}
-                </span>
+                <SectionHeader plain icon="archive" as="p">{activeProject.category}</SectionHeader>
                 {activeProject.vibeCoded && (
                   <span className="badge-vibe-coded badge-vibe-coded--aligned">
                     🤖 VIBE CODED WITH AI
                   </span>
                 )}
               </div>
-              <button
-                onClick={() => { setActiveProject(null); setLightboxIndex(null); setDownloadDropdownOpen(false); }}
-                className="hud-btn portfolio-modal-close"
-              >
-                [ ✕ CLOSE ARCHIVE ]
-              </button>
+              <CloseButton label="Close project" onClick={closeProject} ref={dialogClose} />
             </div>
 
             {/* Modal Scrollable Body */}
@@ -457,50 +333,42 @@ export default function PortfolioDome() {
                     </div>
                   ) : (
                     <div className="modal-gallery-wrapper">
+                      {hasHiddenCurrentScreenshot && (
+                        <span className="archive-gallery-status" id="archive-gallery-last-viewed">
+                          Last viewed screenshot {currentScreenshot + 1} of {lightboxImages.length}
+                        </span>
+                      )}
                       <div className={`modal-gallery-grid ${activeProject.images ? 'modal-gallery-grid--multi' : ''}`}>
-                        {activeProject.images ? (
-                          activeProject.images.slice(0, 4).map((img, idx) => {
-                            const isLastVisible = idx === 3;
-                            const hasMore = activeProject.images.length > 4;
-                            const remainingCount = activeProject.images.length - 3;
-
+                        {lightboxImages.length ? (
+                          lightboxImages.slice(0, 4).map((img, idx) => {
+                            const showAll = idx === 3 && lightboxImages.length > 4;
+                            const single = !activeProject.images;
                             return (
-                              <div
-                                key={idx}
-                                onClick={() => setLightboxIndex(idx)}
-                                className="gallery-thumbnail"
-                              >
+                              <button type="button" key={idx} onClick={(event) => openLightbox(idx, event)}
+                                className={`gallery-thumbnail${single ? ' gallery-thumbnail--single' : ''}`}
+                                aria-haspopup="dialog" aria-current={currentScreenshot === idx ? 'true' : undefined}
+                                aria-describedby={showAll && hasHiddenCurrentScreenshot ? 'archive-gallery-last-viewed' : undefined}
+                                aria-label={showAll
+                                  ? `View all ${lightboxImages.length} screenshots of ${activeProject.title}, starting at screenshot ${idx + 1}`
+                                  : `Enlarge screenshot ${idx + 1} of ${lightboxImages.length}: ${activeProject.title}`}>
                                 <img
                                   src={img}
-                                  alt={`${activeProject.title} screenshot ${idx + 1}`}
-                                  className="gallery-thumb-img"
+                                  alt=""
+                                  className={single ? 'gallery-single-img' : 'gallery-thumb-img'}
                                 />
-                                {isLastVisible && hasMore && (
-                                  <div className="gallery-thumbnail-overlay">
-                                    <span className="gallery-overlay-count">+{remainingCount}</span>
+                                {showAll && (
+                                  <span className="gallery-thumbnail-overlay">
+                                    <span className="gallery-overlay-count">+{lightboxImages.length - 3}</span>
                                     <span className="gallery-overlay-text">more screenshots</span>
-                                  </div>
+                                  </span>
                                 )}
-                                <div className="gallery-thumb-label">
-                                  {isLastVisible && hasMore ? '[ VIEW ALL SCREENSHOTS 🔍 ]' : `[ EXPAND SCREENSHOT ${idx + 1} 🔍 ]`}
-                                </div>
-                              </div>
+                                <span className="gallery-thumb-label">
+                                  <ActionIcon name="expand" />
+                                  {showAll ? 'View all' : single ? 'Enlarge' : `Screenshot ${idx + 1}`}
+                                </span>
+                              </button>
                             );
                           })
-                        ) : activeProject.image ? (
-                          <div
-                            onClick={() => setLightboxIndex(0)}
-                            className="gallery-thumbnail gallery-thumbnail--single"
-                          >
-                            <img
-                              src={activeProject.image}
-                              alt={activeProject.title}
-                              className="gallery-single-img"
-                            />
-                            <div className="gallery-thumb-label">
-                              [ EXPAND SCREENSHOT 🔍 ]
-                            </div>
-                          </div>
                         ) : (
                           /* Default Visual placeholder if zero media */
                           <div className="modal-media-placeholder">
@@ -529,12 +397,9 @@ export default function PortfolioDome() {
                 {/* Right Column: Holographic Details & Telemetry */}
                 <div className="modal-right-col">
                   <div>
-                    <h3 className="modal-project-title">
+                    <h3 className="modal-project-title" id="archive-project-title">
                       {activeProject.title}
                     </h3>
-                    <span className="modal-project-category">
-                      CATEGORY // {activeProject.category.toUpperCase()}
-                    </span>
 
                     {/* Quick Tech Summary Panel */}
                     <div className="modal-desc-panel">
@@ -559,9 +424,9 @@ export default function PortfolioDome() {
 
                       <div>
                         <h4 className="modal-section-heading modal-section-heading--emerald">
-                          CORE RETROSPECTIVE TAKEAWAYS
+                          WHAT I TOOK AWAY
                         </h4>
-                        <p className="modal-section-text modal-section-text--secondary">
+                        <p className="modal-section-text">
                           {activeProject.takeaways}
                         </p>
                       </div>
@@ -654,81 +519,77 @@ export default function PortfolioDome() {
             </div>
 
           </div>
-        </div>
-      )}
-
-
-
-      {/* IMMERSIVE HOLOGRAPHIC LIGHTBOX DECK */}
-      {lightboxIndex !== null && lightboxImages.length > 0 && (
-        <div
-          className="lightbox-overlay"
-          onClick={() => setLightboxIndex(null)}
-        >
-          {/* Lightbox Controls HUD */}
-          <div className="lightbox-hud">
-            <span className="lightbox-label">
-              // UPLINK_SCREEN_VIEW: IMAGE {lightboxIndex + 1} / {lightboxImages.length}
-            </span>
-            <button
-              onClick={() => setLightboxIndex(null)}
-              className="hud-btn lightbox-close-btn"
+          {/* IMMERSIVE HOLOGRAPHIC LIGHTBOX DECK */}
+          {lightboxIndex !== null && lightboxImages.length > 0 && (
+            <div
+              className="lightbox-overlay"
+              onKeyDown={handleLightboxKeys}
+              onClick={(event) => { if (event.target === event.currentTarget) closeLightbox(); }}
             >
-              [ ✕ CLOSE SCREEN ]
-            </button>
-          </div>
+              {/* Lightbox Controls HUD */}
+              <div className="lightbox-hud">
+                <span className="lightbox-label" role="status" aria-atomic="true">
+                  Screenshot {lightboxIndex + 1} of {lightboxImages.length}
+                </span>
+                <CloseButton label="Close screenshot" onClick={closeLightbox} ref={lightboxClose} />
+              </div>
 
-          {/* Lightbox Stage (Image & Slide Arrows) */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="lightbox-stage"
-          >
-            {/* Left Slide Arrow */}
-            {lightboxImages.length > 1 && (
-              <button
-                onClick={() => setLightboxIndex(prev => (prev === 0 ? lightboxImages.length - 1 : prev - 1))}
-                className="lightbox-arrow-btn lightbox-arrow-left"
+              {/* Lightbox Stage (Image & Slide Arrows) */}
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="lightbox-stage"
               >
-                ◀
-              </button>
-            )}
+                {/* Left Slide Arrow */}
+                {lightboxImages.length > 1 && (
+                  <button
+                    type="button" aria-label="Previous screenshot"
+                    onClick={() => setLightboxIndex(prev => stepImage(prev, -1))}
+                    className="lightbox-arrow-btn lightbox-arrow-left"
+                  >
+                    ◀
+                  </button>
+                )}
 
-            {/* Central Expanded Image Box */}
-            <div className="lightbox-image-box">
-              <img
-                src={lightboxImages[lightboxIndex]}
-                alt={`${activeProject.title} expanded view`}
-                className="lightbox-image"
-              />
-            </div>
+                {/* Central Expanded Image Box */}
+                <div className="lightbox-image-box">
+                  <img
+                    src={lightboxImages[lightboxIndex]}
+                    alt={`${activeProject.title}, screenshot ${lightboxIndex + 1}`}
+                    className="lightbox-image"
+                  />
+                </div>
 
-            {/* Right Slide Arrow */}
-            {lightboxImages.length > 1 && (
-              <button
-                onClick={() => setLightboxIndex(prev => (prev === lightboxImages.length - 1 ? 0 : prev + 1))}
-                className="lightbox-arrow-btn lightbox-arrow-right"
-              >
-                ▶
-              </button>
-            )}
-          </div>
+                {/* Right Slide Arrow */}
+                {lightboxImages.length > 1 && (
+                  <button
+                    type="button" aria-label="Next screenshot"
+                    onClick={() => setLightboxIndex(prev => stepImage(prev, 1))}
+                    className="lightbox-arrow-btn lightbox-arrow-right"
+                  >
+                    ▶
+                  </button>
+                )}
+              </div>
 
-          {/* Floating Slide Index Indicator */}
-          {lightboxImages.length > 1 && (
-            <div className="lightbox-dots">
-              {lightboxImages.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLightboxIndex(idx);
-                  }}
-                  className={`lightbox-dot ${lightboxIndex === idx ? 'lightbox-dot--active' : ''}`}
-                />
-              ))}
+              {/* Floating Slide Index Indicator */}
+              {lightboxImages.length > 1 && (
+                <div className="lightbox-dots" role="group" aria-label="Choose a screenshot">
+                  {lightboxImages.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`Show screenshot ${idx + 1} of ${lightboxImages.length}: ${activeProject.title}`}
+                      aria-current={lightboxIndex === idx ? 'true' : undefined}
+                      tabIndex={lightboxIndex === idx ? 0 : -1}
+                      onClick={() => setLightboxIndex(idx)}
+                      className={`lightbox-dot ${lightboxIndex === idx ? 'lightbox-dot--active' : ''}`}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           )}
-        </div>
+        </dialog>
       )}
     </div>
   );

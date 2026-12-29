@@ -1,48 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="100%" height="110px" style="background:#080b13;border-radius:8px;border:1px solid rgba(0,240,255,0.22);box-shadow:inset 0 0 10px rgba(0,240,255,0.1)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <style>
-    @keyframes pulseGlow { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.9; } }
-    @keyframes floatCore { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
-    @keyframes dashflow { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
-    .synapse-line { animation: dashflow 1.2s linear infinite; }
-    .laptop-line { animation: pulseGlow 1.5s infinite ease-in-out; }
-    .gadget-float { animation: floatCore 3s infinite ease-in-out; }
+    .send { animation: send 5s ease-in-out infinite; }
+    .land { animation: land 5s ease-in-out infinite; }
+    @keyframes send { 0%, 15% { transform: translate(0, 0); opacity: 1; } 50% { transform: translate(229px, 27px) scale(.62); opacity: 1; } 56%, 90% { transform: translate(229px, 27px) scale(.62); opacity: 0; } 91% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+    @keyframes land { 0%, 48% { opacity: .15; } 56%, 88% { opacity: 1; } 100% { opacity: .15; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
-  <rect x="0" y="0" width="320" height="15" fill="#141a29"/>
-  <circle cx="10" cy="7.5" r="3" fill="#ea4335"/>
-  <circle cx="20" cy="7.5" r="3" fill="#ffb300"/>
-  <circle cx="30" cy="7.5" r="3" fill="#00ff88"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">ARES_OS // TECH_INTEGRATION_CORE</text>
-  <g opacity="0.1">
-    <line x1="0" y1="40" x2="320" y2="40" stroke="#00f0ff" stroke-width="0.5"/>
-    <line x1="0" y1="70" x2="320" y2="70" stroke="#00f0ff" stroke-width="0.5"/>
-    <line x1="160" y1="15" x2="160" y2="110" stroke="#00f0ff" stroke-width="0.5"/>
-  </g>
-  <g transform="translate(15, 20)">
-    <rect x="5" y="10" width="80" height="50" rx="3" fill="none" stroke="#00f0ff" stroke-width="1.2" filter="drop-shadow(0 0 2px rgba(0,240,255,0.3))"/>
-    <rect x="10" y="15" width="70" height="30" rx="1.5" fill="#060910" stroke="rgba(0,240,255,0.2)" stroke-width="0.8"/>
-    <line x1="15" y1="20" x2="45" y2="20" stroke="#00f0ff" stroke-width="1"/>
-    <line x1="15" y1="26" x2="35" y2="26" stroke="#00ff88" stroke-width="0.8" class="laptop-line"/>
-    <line x1="15" y1="32" x2="55" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
-    <circle cx="65" cy="25" r="5" fill="none" stroke="#2979ff" stroke-width="1"/>
-    <text x="45" y="55" fill="rgba(255,255,255,0.6)" font-size="6" font-family="monospace" text-anchor="middle">GUI SYSTEMS</text>
-  </g>
-  <g transform="translate(110, 55)">
-    <line x1="0" y1="0" x2="100" y2="0" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="5 3" class="synapse-line"/>
-    <path d="M 40,-8 L 50,0 L 40,8" fill="none" stroke="#00ff88" stroke-width="1"/>
-    <path d="M 60,-8 L 50,0 L 60,8" fill="none" stroke="#00f0ff" stroke-width="1"/>
-    <rect x="33" y="-6" width="34" height="12" rx="2" fill="#141a29" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
-    <text x="50" y="2.5" fill="#00f0ff" font-size="5" font-family="monospace" text-anchor="middle" font-weight="bold">SYNAPSE</text>
-  </g>
-  <g transform="translate(225, 20)">
-    <g class="gadget-float">
-      <ellipse cx="40" cy="35" rx="25" ry="10" fill="none" stroke="#00ff88" stroke-width="1.2" filter="drop-shadow(0 0 2px rgba(0,255,136,0.3))"/>
-      <ellipse cx="40" cy="35" rx="10" ry="4" fill="none" stroke="#00f0ff" stroke-width="1"/>
-      <path d="M 30,35 Q 40,10 50,35" fill="none" stroke="#c259ff" stroke-width="1" stroke-dasharray="2 1"/>
-      <circle cx="40" cy="15" r="3" fill="#fff" filter="drop-shadow(0 0 3px #00ff88)"/>
-      <line x1="40" y1="35" x2="40" y2="15" stroke="rgba(0,255,136,0.4)" stroke-width="0.8"/>
-    </g>
-    <text x="40" y="55" fill="rgba(255,255,255,0.6)" font-size="6" font-family="monospace" text-anchor="middle">GADGET CORES</text>
-  </g>
-  <text x="10" y="102" fill="rgba(255,255,255,0.4)" font-size="5.5" font-family="monospace" text-anchor="start">HYBRID_PORT: interactive_deck_v3</text>
-  <text x="310" y="102" fill="#00f0ff" font-size="5.5" font-family="monospace" text-anchor="end">INTEGRATION: ACTIVE</text>
+  <rect width="640" height="240" fill="#0a0f1e"/>
+  <g transform="translate(130 34)"><rect x="0" y="0" width="230" height="140" rx="10" fill="#16203a" stroke="#00f0ff" stroke-width="4"/><rect x="18" y="18" width="52" height="104" rx="6" fill="#3d4d6b"/><rect x="84" y="18" width="128" height="46" rx="6" fill="#3d4d6b"/><rect x="84" y="76" width="58" height="46" rx="6" fill="#3d4d6b"/><path d="M115 142V166M75 168H155" stroke="#00f0ff" stroke-width="4"/></g>
+  <g transform="translate(418 56)"><rect x="0" y="0" width="82" height="146" rx="14" fill="#16203a" stroke="#00f0ff" stroke-width="4"/><path d="M32 12H50" stroke="#00f0ff" stroke-width="3"/><rect x="12" y="24" width="58" height="36" rx="5" fill="#3d4d6b"/><rect x="12" y="102" width="58" height="30" rx="5" fill="#3d4d6b"/><g class="land"><rect x="12" y="69" width="36" height="28" rx="4" fill="#ffd166"/></g></g>
+  <g transform="translate(284 110)"><g class="send"><rect x="0" y="0" width="58" height="46" rx="6" fill="#ffd166"/></g></g>
 </svg>

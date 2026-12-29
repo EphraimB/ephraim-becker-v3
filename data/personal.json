@@ -1,8 +1,8 @@
 {
   "name": "Ephraim Becker",
   "birthDate": "1996-07-19",
-  "avatar": "/assets/images/profile.png",
-  "bio": "Ephraim Becker is studying Computer Science at Adelphi University. Backed by mathematical rigor in Calculus, his true passion lies in building highly interactive graphical user interfaces, responsive web layouts, and futuristic spatial interfaces.",
+  "avatar": "/assets/images/profile.webp",
+  "bio": "I'm a computer science student at Adelphi University. I got into coding because graphical interfaces fascinated me, and I still love building them, including this city on Mars.",
   "socials": [
     {
       "name": "GitHub",

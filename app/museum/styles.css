@@ -1,0 +1,139 @@
+.museum-shell {
+  width: 100%;
+  padding: 5px 20px 15px 20px;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start !important;
+  align-items: stretch;
+}
+
+.museum-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 8px 16px;
+  background: rgba(4, 6, 12, 0.72);
+  border-left: 3px solid #00f0ff;
+  border-right: 1px solid rgba(0, 240, 255, 0.15);
+  border-top: 1px solid rgba(0, 240, 255, 0.15);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: 6px;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 3-column grid of exhibits. Rows grow to fit their tallest text, and the page scrolls when they outgrow the window. */
+.museum-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.plaque-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(4, 6, 12, 0.94) !important;
+  border: 1.5px solid rgba(0, 240, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.plaque-card:hover {
+  border-color: #00f0ff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6),
+              inset 0 1px 1px rgba(255, 255, 255, 0.1),
+              0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+.plaque-card .section-header {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--city-hud-border);
+}
+
+.plaque-body {
+  flex: 1;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.plaque-body p + p { margin-top: 0.85em; }
+
+.highlight-cyan {
+  color: #00f0ff;
+  font-weight: 600;
+}
+
+.highlight-amber {
+  color: #ffb300;
+  font-weight: 600;
+}
+
+/* Same clock face as the Dynamic Island, with its readings beside it */
+.museum-clock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.museum-clock-face {
+  flex: none;
+  width: 124px;
+  height: 124px;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid var(--city-hud-border);
+  border-radius: 50%;
+  background: var(--city-hud-bg);
+  box-shadow: var(--city-hud-shadow);
+}
+
+.museum-clock-facts {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.museum-clock-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 1px 0;
+}
+
+.museum-clock-facts dt { color: var(--city-hud-muted); white-space: nowrap; }
+.museum-clock-facts dd { margin: 0; color: var(--city-hud-text); font-weight: 600; text-align: right; }
+
+/* Responsive Mobile Layout Override */
+@media (max-width: 900px) {
+  .museum-shell {
+    padding: 10px 10px 30px 10px;
+  }
+  .museum-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .museum-grid-container {
+    grid-template-columns: 1fr;
+    height: auto !important;
+  }
+  .plaque-card {
+    flex-shrink: 0;
+    height: auto !important;
+  }
+}

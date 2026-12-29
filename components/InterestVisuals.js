@@ -1,5 +1,3 @@
-import React from 'react';
-
 const SVG_BASE = '/assets/svgs/';
 
 export default function InterestVisuals({ svgType }) {
@@ -7,7 +5,7 @@ export default function InterestVisuals({ svgType }) {
 
   return (
     <img
-      src={`${SVG_BASE}${svgType}.svg?v=3`}
+      src={`${SVG_BASE}${svgType}.svg?v=5`}
       alt={svgType}
       width="100%"
       className="interest-visuals-img"

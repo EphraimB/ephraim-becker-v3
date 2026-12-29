@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="100%" height="90px" style="background:#0a0d17;border-radius:8px;border:1px solid rgba(0,255,136,0.15);box-shadow:inset 0 0 8px rgba(0,0,0,0.4)">
-  <rect x="0" y="0" width="320" height="15" fill="#081c13"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">ARES_OS // VOCAL_SPECTRUM_HUD</text>
-  <g transform="translate(10, 20)">
-    <path d="M 10,25 Q 30,5 50,25 T 90,25 T 130,25 T 170,25 T 210,25 T 250,25 T 290,25" fill="none" stroke="#00ff88" stroke-width="1.5" filter="drop-shadow(0 0 4px rgba(0,255,136,0.6))"/>
-    <path d="M 10,25 Q 30,15 50,25 T 90,25 T 130,25 T 170,25 T 210,25 T 250,25 T 290,25" fill="none" stroke="#00f0ff" stroke-width="0.8" opacity="0.6"/>
-    <line x1="10" y1="25" x2="290" y2="25" stroke="rgba(255,255,255,0.1)" stroke-width="0.8" stroke-dasharray="3 3"/>
-  </g>
-  <text x="160" y="80" fill="rgba(255,255,255,0.5)" font-size="5.5" font-family="monospace" text-anchor="middle">VIBRATO DETECTOR // KARAOKE SCRIPT CORES: 44.1kHz</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .mouth { animation: sing 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .m2 { animation-delay: -.5s; } .m3 { animation-delay: -1s; }
+    @keyframes sing { 50% { transform: scaleY(.35); } }
+    .wave { animation: glide 4s linear infinite; }
+    .w2 { animation-duration: 6s; } .w3 { animation-duration: 8s; }
+    @keyframes glide { to { transform: translateX(-160px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="640" height="240" fill="#0a0f1e"/>
+  <path d="M-20 54q40 -56 80 0t80 0q40 -56 80 0t80 0q40 -56 80 0t80 0q40 -56 80 0t80 0q40 -56 80 0t80 0q40 -56 80 0t80 0" stroke="#ffb300" stroke-width="3.5" class="wave " opacity="0.9"/><path d="M-20 54q40 -36 80 0t80 0q40 -36 80 0t80 0q40 -36 80 0t80 0q40 -36 80 0t80 0q40 -36 80 0t80 0q40 -36 80 0t80 0" stroke="#e6edf7" stroke-width="3.5" class="wave w2" opacity="0.9"/><path d="M-20 54q40 -18 80 0t80 0q40 -18 80 0t80 0q40 -18 80 0t80 0q40 -18 80 0t80 0q40 -18 80 0t80 0q40 -18 80 0t80 0" stroke="#ff007f" stroke-width="3.5" class="wave w3" opacity="0.9"/>
+  <g transform="translate(140 150)"><path d="M-32 100V44Q-32 6 0 6Q32 6 32 44V100" fill="#16203a" stroke="#3d4d6b" stroke-width="4"/><circle cx="0" cy="-20" r="21" fill="#16203a" stroke="#3d4d6b" stroke-width="4"/><ellipse cy="-11" rx="6" ry="7" fill="#3d4d6b" class="mouth m2"/><path d="M-9 -25H-7M7 -25H9" stroke="#3d4d6b" stroke-width="4"/></g>
+  <g transform="translate(500 150)"><path d="M-32 100V44Q-32 6 0 6Q32 6 32 44V100" fill="#16203a" stroke="#3d4d6b" stroke-width="4"/><circle cx="0" cy="-20" r="21" fill="#16203a" stroke="#3d4d6b" stroke-width="4"/><ellipse cy="-11" rx="6" ry="7" fill="#3d4d6b" class="mouth m3"/><path d="M-9 -25H-7M7 -25H9" stroke="#3d4d6b" stroke-width="4"/></g>
+  <g transform="translate(230 158)"><path d="M-32 100V44Q-32 6 0 6Q32 6 32 44V100" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><circle cx="0" cy="-20" r="21" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><ellipse cy="-11" rx="6" ry="7" fill="#e6edf7" class="mouth m3"/><path d="M-9 -25H-7M7 -25H9" stroke="#e6edf7" stroke-width="4"/></g>
+  <g transform="translate(410 158)"><path d="M-32 100V44Q-32 6 0 6Q32 6 32 44V100" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><circle cx="0" cy="-20" r="21" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><ellipse cy="-11" rx="6" ry="7" fill="#e6edf7" class="mouth m2"/><path d="M-9 -25H-7M7 -25H9" stroke="#e6edf7" stroke-width="4"/></g>
+  <g transform="translate(320 166)"><path d="M-32 100V44Q-32 6 0 6Q32 6 32 44V100" fill="#16203a" stroke="#ffb300" stroke-width="4"/><circle cx="0" cy="-20" r="21" fill="#16203a" stroke="#ffb300" stroke-width="4"/><ellipse cy="-11" rx="6" ry="7" fill="#ffb300" class="mouth "/><path d="M-9 -25H-7M7 -25H9" stroke="#ffb300" stroke-width="4"/><path d="M28 40L16 6" stroke="#ffb300" stroke-width="7"/><circle cx="13" cy="-2" r="8" fill="#ffd166"/></g>
 </svg>

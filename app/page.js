@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import './page.css';
 
 import INTERESTS from '../data/interests.json';
@@ -9,7 +8,6 @@ import PERSONAL from '../data/personal.json';
 import InterestVisuals from '../components/InterestVisuals';
 import InterestIconSvg from '../components/InterestIconSvg';
 import SocialIconSvg from '../components/SocialIconSvg';
-import FeaturedProjects from './FeaturedProjects';
 
 const getBrandColor = (name) => {
   switch (name.toLowerCase()) {
@@ -129,13 +127,6 @@ export default function AresDashboard() {
             <div>MARS AGE: <span className="dashboard-stats-value">{isMounted ? marsAge : '15.800 MY'}</span></div>
           </div>
 
-          <Link href="/portfolio" className="view-projects-btn">
-            View projects
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-          </Link>
-
           {/* Complete 6-Link Social Registry Matrix */}
           <div className="dashboard-socials-grid">
             {PERSONAL.socials.map((social) => (
@@ -168,8 +159,6 @@ export default function AresDashboard() {
               {PERSONAL.bio}
             </p>
           </div>
-
-          <FeaturedProjects />
 
           {/* Clickable Interests Mini-Tags (One-Scan Dashboard View) */}
           <div className="dashboard-interests-block">

@@ -26,31 +26,7 @@ export default function ClientLayoutWrapper({ children }) {
     bgImage = '/assets/images/backgrounds/ares-city-museum.png';
     currentTheme = 'quantum';
     hudSectorName = 'Ares City Museum';
-  } else if (pathname === '/park' || pathname.startsWith('/neurodiversity')) {
-    currentTheme = 'biosphere';
-    if (pathname === '/park') {
-      bgImage = '/assets/images/backgrounds/mars-dome-park.png';
-      hudSectorName = 'Ares City Park - Entrance';
-    } else {
-      if (pathname === '/neurodiversity/sensory-garden') {
-        bgImage = '/assets/images/backgrounds/sensory-garden.png';
-        hudSectorName = 'Ares City Park - Neurodiversity Lawn - Sensory Garden';
-      } else if (pathname === '/neurodiversity/comms-grove') {
-        bgImage = '/assets/images/backgrounds/communication-grove.png';
-        hudSectorName = 'Ares City Park - Neurodiversity Lawn - Dialogue Bridges';
-      } else if (pathname === '/neurodiversity/lexicon-pavilion') {
-        bgImage = '/assets/images/backgrounds/mars-dome-park.png';
-        hudSectorName = 'Ares City Park - Neurodiversity Lawn - Lexicon Pavilion';
-      } else if (pathname === '/neurodiversity/meetup-campfire') {
-        bgImage = '/assets/images/backgrounds/neurodiversity-meetup.png';
-        hudSectorName = 'Ares City Park - Neurodiversity Lawn - Community Hearth';
-      } else {
-        bgImage = '/assets/images/backgrounds/neurodiversity-meetup.png';
-        hudSectorName = 'Ares City Park - Neurodiversity Lawn - Welcome Plaza';
-      }
-    }
   }
-
 
   return (
     <>
@@ -69,13 +45,6 @@ export default function ClientLayoutWrapper({ children }) {
         <DynamicIsland pathname={pathname} sectorName={hudSectorName} />
 
         <div className="workspace-deck">
-          {/* Natural standing roomscale profile figure */}
-          {pathname !== '/portfolio' && pathname !== '/' && pathname !== '/park' && pathname !== '/neurodiversity' && pathname !== '/research' && pathname !== '/research/nanobot-pill' && pathname !== '/museum' && (
-            <div className={`roomscale-natural-body page-${currentTheme}`}>
-              <img src="/assets/images/profile.png" className="roomscale-natural-img" alt="Ephraim Becker" />
-            </div>
-          )}
-
           {children}
         </div>
       </div>

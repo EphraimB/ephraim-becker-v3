@@ -34,19 +34,13 @@ export default function NanobotPillDetails() {
   const [activeTab, setActiveTab] = useState('overview');
   
   // Interactive HUD States
-  const [hudFilterActive, setHudFilterActive] = useState(false);
-  const [thoughtSyncActive, setThoughtSyncActive] = useState(false);
-  const [typedText, setTypedText] = useState('');
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   
   // Active Scenario inside Phase 5
   const [activeScenario, setActiveScenario] = useState('overview');
   const [activeSuperhumanScenario, setActiveSuperhumanScenario] = useState('overview');
-  const [isPlayingMedia, setIsPlayingMedia] = useState(true);
-  const [timeString, setTimeString] = useState('');
   const [telepathicMsgIndex, setTelepathicMsgIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const [memoryViewMode, setMemoryViewMode] = useState('diary'); // 'diary' or 'summary'
   const [memoryShared, setMemoryShared] = useState(false);
   const [memoryPlaybackActive, setMemoryPlaybackActive] = useState(false);
 
@@ -75,17 +69,6 @@ export default function NanobotPillDetails() {
     }, 3500);
     return () => clearInterval(timer);
   }, [activeScenario]);
-
-  // Live ticking clock for spatial anchors
-  useEffect(() => {
-    const updateTime = () => {
-      const d = new Date();
-      setTimeString(d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
-    };
-    updateTime();
-    const timer = setInterval(updateTime, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   // Handle slide entrance transition
   useEffect(() => {
@@ -194,67 +177,6 @@ export default function NanobotPillDetails() {
   const handleMouseLeave = () => {
     setParallax({ x: 0, y: 0 });
   };
-
-  // Sub-Vocal Typewriter Simulation Loop
-  useEffect(() => {
-    if (!thoughtSyncActive) {
-      setTypedText('');
-      return;
-    }
-
-    const phrases = [
-      { text: '> [SYNAPSE LINK] USER INTENT: /query_colony_feed', delay: 1000 },
-      { text: '> [BCI OS] CONNECTING TO MESON NET...', delay: 800 },
-      { text: '> [DOWNLINK] QUANTUM RELAY SECTOR 02 SYNCED [0.4ms]', delay: 1200 },
-      { text: '> [SYNAPSE LINK] USER INTENT: /spawn_wall_clock', delay: 1400 },
-      { text: '> [BCI OS] SNAP LOG: Clock anchor locked on Living Room Wall', delay: 1000 },
-      { text: '> [SYNAPSE LINK] USER INTENT: /project_wristwatch', delay: 1500 },
-      { text: '> [BCI OS] HUD LOG: Arm wrist watch vector calibrated', delay: 1200 },
-      { text: '> [BCI OS] COGNITIVE BATTERY POWER DRAW: 0.35mg/min', delay: 600 }
-    ];
-
-    let currentPhraseIndex = 0;
-    let currentCharIndex = 0;
-    let isTyping = true;
-    let textBuffer = [''];
-    let timer;
-
-    const runTypewriter = () => {
-      if (!thoughtSyncActive) return;
-
-      const currentPhrase = phrases[currentPhraseIndex];
-      if (isTyping) {
-        if (currentCharIndex <= currentPhrase.text.length) {
-          setTypedText(() => {
-            const lines = [...textBuffer];
-            lines[lines.length - 1] = currentPhrase.text.slice(0, currentCharIndex);
-            return lines.join('\n');
-          });
-          currentCharIndex++;
-          timer = setTimeout(runTypewriter, 25);
-        } else {
-          isTyping = false;
-          timer = setTimeout(runTypewriter, currentPhrase.delay);
-        }
-      } else {
-        textBuffer.push(currentPhrase.text);
-        if (textBuffer.length > 4) {
-          textBuffer.shift();
-        }
-        currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
-        currentCharIndex = 0;
-        isTyping = true;
-        textBuffer.push('');
-        timer = setTimeout(runTypewriter, 150);
-      }
-    };
-
-    timer = setTimeout(runTypewriter, 100);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [thoughtSyncActive]);
 
   // Telemetry details based on activeTab
   const getBiophysicalStats = () => {
@@ -561,7 +483,7 @@ export default function NanobotPillDetails() {
                     activeMsgs.push({ ...TELEPATHIC_MESSAGES[telepathicMsgIndex - 1], isCurrent: false, msgIndex: telepathicMsgIndex - 1 });
                   }
 
-                  return activeMsgs.map((msg, idx) => {
+                  return activeMsgs.map((msg) => {
                     const isSelf = msg.sender === 'Ephraim';
                     const isSystem = msg.sender === 'RETINA_OS';
                     const opacity = msg.isCurrent ? 1 : 0.45;

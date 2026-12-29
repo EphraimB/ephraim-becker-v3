@@ -1,17 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { getMarsTime } from '../../lib/mars-time.mjs';
 
 export default function AresMuseum() {
-  const [transitState, setTransitState] = useState('slide-active');
   const [isMounted, setIsMounted] = useState(false);
 
   // Live Telemetry Clock States
   const [clockData, setClockData] = useState({
     utcTime: '',
-    elapsedMs: 0,
-    elapsedEarthDays: 0,
     totalSols: 0,
     marsYear: 38,
     currentSol: 0,
@@ -19,23 +16,8 @@ export default function AresMuseum() {
     solFraction: 0,
   });
 
-  // Handle slide entrance transition
   useEffect(() => {
     setIsMounted(true);
-    if (typeof window !== 'undefined') {
-      const walkDir = window.sessionStorage.getItem('walk-direction');
-      if (walkDir === 'left') {
-        setTransitState('slide-right');
-      } else if (walkDir === 'right') {
-        setTransitState('slide-left');
-      }
-      window.sessionStorage.removeItem('walk-direction');
-
-      const timer = setTimeout(() => {
-        setTransitState('slide-active');
-      }, 50);
-      return () => clearTimeout(timer);
-    }
   }, []);
 
   // Update Live Telemetry Clock
@@ -44,31 +26,15 @@ export default function AresMuseum() {
 
     function updateTelemetry() {
       const now = new Date();
-      
-      // Clancy Martian Year 38 Start Epoch: Nov 12, 2024
-      const my38StartUTC = Date.UTC(2024, 10, 12, 0, 0, 0);
-      const timeDeltaMs = now.getTime() - my38StartUTC;
-      
-      const deltaEarthDays = timeDeltaMs / (1000 * 60 * 60 * 24);
-      const totalSolsSinceMY38 = deltaEarthDays / 1.02749125;
-      
-      const solsElapsed = Math.max(0, totalSolsSinceMY38);
-      const my = 38 + Math.floor(solsElapsed / 668.6);
-      const currentSol = Math.floor(solsElapsed % 668.6);
-      
-      const solFraction = solsElapsed - Math.floor(solsElapsed);
-      const decimalVal = Math.floor(solFraction * 10000);
-      const decimalStr = String(decimalVal).padStart(4, '0');
+      const mars = getMarsTime(now.getTime());
 
       setClockData({
         utcTime: now.toUTCString(),
-        elapsedMs: timeDeltaMs,
-        elapsedEarthDays: deltaEarthDays,
-        totalSols: totalSolsSinceMY38,
-        marsYear: my,
-        currentSol: currentSol,
-        decimalStr: decimalStr,
-        solFraction: solFraction,
+        totalSols: mars.sols,
+        marsYear: mars.year,
+        currentSol: mars.sol,
+        decimalStr: mars.fractionDigits,
+        solFraction: mars.solFraction,
       });
     }
 

@@ -1,19 +1,4 @@
-@keyframes scanline-sweep {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
-}
-@keyframes rotate-reticle {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-@keyframes pulse-ring {
-  0% { transform: scale(0.6); opacity: 0.8; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-@keyframes alert-flash {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 0.6; }
-}
+
 @keyframes snap-scale {
   0% { transform: scale(0.7); opacity: 0; filter: blur(4px); }
   100% { transform: scale(1); opacity: 1; filter: blur(0); }
@@ -21,17 +6,6 @@
 @keyframes system-snap-scale {
   0% { transform: translateX(-50%) scale(0.7); opacity: 0; filter: blur(4px); }
   100% { transform: translateX(-50%) scale(1); opacity: 1; filter: blur(0); }
-}
-@keyframes wave-pulse {
-  0%, 100% { height: 10px; }
-  50% { height: 35px; }
-}
-.gaze-ring-overlay {
-  pointer-events: none;
-  position: absolute;
-  border: 1.5px solid var(--color-accent);
-  border-radius: 50%;
-  animation: pulse-ring 1.8s infinite linear;
 }
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
@@ -414,9 +388,6 @@
 .viewport-bg-opacity-55 {
   opacity: 0.55 !important;
 }
-.viewport-bg-opacity-85 {
-  opacity: 0.85 !important;
-}
 .viewport-svg-overlay-centered {
   position: absolute !important;
   top: 50% !important;
@@ -447,9 +418,6 @@
 }
 .text-accent-amber {
   color: #ffb300 !important;
-}
-.text-accent-cyan {
-  color: #00f0ff !important;
 }
 .text-pure-white {
   color: #ffffff !important;
@@ -635,16 +603,6 @@
   align-items: center !important;
   justify-content: center !important;
 }
-.viewport-superhuman-box {
-  width: 100% !important;
-  height: 100% !important;
-  position: relative !important;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  padding: 12px !important;
-}
 .biometrics-summary-row {
   display: flex !important;
   gap: 8px !important;
@@ -773,5 +731,3 @@
   background: rgba(var(--color-accent-rgb), 0.1) !important;
   color: var(--color-accent) !important;
 }
-
-

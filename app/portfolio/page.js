@@ -2,7 +2,6 @@
 
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
 
 import PROJECTS from '../../data/projects.json';
 import { filterProjects, interpretPortfolioQuery } from '../../lib/portfolio-search';

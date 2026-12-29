@@ -205,14 +205,6 @@
   overflow: hidden;
 }
 
-.research-telemetry-status {
-  font-size: 0.55rem;
-  color: #00ff88;
-  margin-top: 8px;
-  font-family: monospace;
-  letter-spacing: 1px;
-}
-
 .research-telemetry-title {
   font-size: 0.55rem;
   color: var(--color-accent);

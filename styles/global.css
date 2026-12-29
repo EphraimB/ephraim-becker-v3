@@ -873,7 +873,7 @@ body {
 
 .dashboard-left-col {
   width: 100%;
-  max-width: 800px;
+  max-width: 880px;
   background: rgba(10, 6, 6, 0.82);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -1265,21 +1265,18 @@ body {
 
 /* Tags */
 .bento-interest-tag {
-  font-size: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.6px;
-  color: rgba(255, 255, 255, 0.55);
-  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
   margin-top: auto;
   transition: color var(--transition-fast);
   position: relative;
   z-index: 2;
-  padding-right: 18px; /* Leave space to prevent collision with chevron */
+  padding-right: 14px; /* Leave space to prevent collision with chevron */
   box-sizing: border-box;
   width: 100%;
   display: block;
-  overflow-wrap: break-word;
-  word-break: break-word;
 }
 
 .bento-interest-card:hover .bento-interest-tag {
@@ -1302,6 +1299,12 @@ body {
   color: var(--interest-color, var(--color-accent));
   transform: translateX(3px);
   text-shadow: 0 0 6px var(--interest-color, var(--color-accent));
+}
+
+/* The narrowest tiles only have room for the label */
+@media (min-width: 901px) and (max-width: 980px), (max-width: 350px) {
+  .bento-chevron { display: none; }
+  .bento-interest-tag { padding-right: 0; font-size: 0.76rem; }
 }
 
 /* Interest Modal Overlay */

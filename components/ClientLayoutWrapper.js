@@ -14,14 +14,6 @@ export default function ClientLayoutWrapper({ children }) {
     bgImage = '/assets/images/backgrounds/metropolis-core.webp';
     currentTheme = 'metropolis';
     hudSectorName = 'Portfolio Archives';
-  } else if (pathname === '/research' || pathname === '/research/nanobot-pill') {
-    bgImage = '/assets/images/backgrounds/research-lab.webp';
-    currentTheme = 'quantum';
-    if (pathname === '/research/nanobot-pill') {
-      hudSectorName = 'Research Lab - BCI Pill';
-    } else {
-      hudSectorName = 'Research Lab';
-    }
   } else if (pathname === '/museum') {
     bgImage = '/assets/images/backgrounds/ares-city-museum.webp';
     currentTheme = 'quantum';

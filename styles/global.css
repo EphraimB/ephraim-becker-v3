@@ -449,6 +449,8 @@ body {
   cursor: pointer;
 }
 
+.island-shortcut:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 .island-shortcut[aria-current="page"] {
   border-color: #f0be9473;
   background: #f1b88e26;
@@ -691,14 +693,6 @@ body {
   background: rgba(var(--color-accent-rgb), 0.16);
   border-color: var(--color-accent);
   box-shadow: 0 0 12px rgba(var(--color-accent-rgb), 0.35);
-}
-
-.net-label {
-  font-family: var(--font-tech);
-  font-size: 0.65rem;
-  color: var(--color-accent);
-  letter-spacing: 1px;
-  text-transform: uppercase;
 }
 
 /* Horizontal slide walking motion flash overlay */
@@ -2562,19 +2556,7 @@ body {
   }
 }
 
-/* ================= RESEARCH LAB DECK ================= */
-.research-shell {
-  max-width: 1250px;
-  margin: 0 auto;
-}
-
 @media (max-width: 900px) {
-  .research-grid-deck {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 20px !important;
-  }
-
   .portfolio-grid-deck {
     padding-bottom: calc(30px + env(safe-area-inset-bottom)) !important;
   }

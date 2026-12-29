@@ -9,6 +9,28 @@ const MOTION_EASING = 'cubic-bezier(0.22, 0.75, 0.25, 1)';
 const EARTH_AT_REST = 'scale(1)';
 const EARTH_ENTERING = 'scale(0.9)';
 
+// Reads the city time every second and re-renders only when the clock face changes.
+export function useMarsTime() {
+  const [marsTime, setMarsTime] = useState(null);
+
+  useEffect(() => {
+    function update() {
+      const next = getMarsTime(Date.now());
+      setMarsTime((previous) => (
+        previous?.year === next.year &&
+        previous.sol === next.sol &&
+        previous.fractionTicks === next.fractionTicks ? previous : next
+      ));
+    }
+
+    update();
+    const interval = setInterval(update, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return marsTime;
+}
+
 function PlanetHeading({ children, expanded }) {
   const headingArc = useId();
   const Heading = expanded ? 'h2' : 'span';
@@ -28,11 +50,11 @@ function PlanetHeading({ children, expanded }) {
   );
 }
 
-function MarsFace({ time, expanded = false }) {
+export function MarsFace({ time, expanded = false }) {
   const Face = expanded ? 'div' : 'span';
 
   return (
-    <Face className={styles.face} aria-hidden={expanded ? undefined : true}>
+    <Face className={`${styles.face} ${expanded ? '' : styles.compact}`} aria-hidden={expanded ? undefined : true}>
       <PlanetHeading expanded={expanded}>Ares City Time</PlanetHeading>
       <span className={styles.date}>
         <span className={styles.field}>
@@ -97,7 +119,7 @@ function transformBetween(source, destination) {
 }
 
 export default function SolClock() {
-  const [marsTime, setMarsTime] = useState(null);
+  const marsTime = useMarsTime();
   const [earthTime, setEarthTime] = useState(null);
   const trigger = useRef(null);
   const dialog = useRef(null);
@@ -110,22 +132,13 @@ export default function SolClock() {
 
   useEffect(() => {
     function update() {
+      if (!dialog.current?.open) return;
       const now = Date.now();
-      const next = getMarsTime(now);
-      setMarsTime((previous) => (
-        previous?.year === next.year &&
-        previous.sol === next.sol &&
-        previous.fractionTicks === next.fractionTicks ? previous : next
+      setEarthTime((previous) => (
+        previous?.minute === Math.floor(now / 60_000) ? previous : readEarthTime(now)
       ));
-
-      if (dialog.current?.open) {
-        setEarthTime((previous) => (
-          previous?.minute === Math.floor(now / 60_000) ? previous : readEarthTime(now)
-        ));
-      }
     }
 
-    update();
     const interval = setInterval(update, 1000);
     return () => {
       clearInterval(interval);

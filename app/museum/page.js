@@ -1,49 +1,29 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import SectionHeader from '../../components/SectionHeader';
-import { getMarsTime } from '../../lib/mars-time.mjs';
+import { MarsFace, useMarsTime } from '../../components/SolClock';
 import './styles.css';
 
+const earthTimeFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  month: 'short',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZoneName: 'short',
+});
+
 export default function AresMuseum() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  // Live Telemetry Clock States
-  const [clockData, setClockData] = useState({
-    utcTime: '',
-    totalSols: 0,
-    marsYear: 38,
-    currentSol: 0,
-    decimalStr: '0000',
-    solFraction: 0,
-  });
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // Update Live Telemetry Clock
-  useEffect(() => {
-    if (!isMounted) return;
-
-    function updateTelemetry() {
-      const now = new Date();
-      const mars = getMarsTime(now.getTime());
-
-      setClockData({
-        utcTime: now.toUTCString(),
-        totalSols: mars.sols,
-        marsYear: mars.year,
-        currentSol: mars.sol,
-        decimalStr: mars.fractionDigits,
-        solFraction: mars.solFraction,
-      });
-    }
-
-    updateTelemetry();
-    const interval = setInterval(updateTelemetry, 100);
-    return () => clearInterval(interval);
-  }, [isMounted]);
+  const marsTime = useMarsTime();
+  const clockFacts = [
+    ['Mars year', marsTime?.year],
+    ['Sol', marsTime?.sol],
+    ['Sol fraction', marsTime && `0.${marsTime.fractionDigits}`],
+    ['Total sols', marsTime?.sols.toFixed(1)],
+    ['One sol', '1.0275 Earth days'],
+    ['Earth time', marsTime && earthTimeFormat.format(marsTime.timestamp)],
+  ];
 
   return (
     <div className="citizen-card-shell museum-shell custom-scroll">
@@ -103,43 +83,28 @@ export default function AresMuseum() {
           </div>
         </div>
 
-        {/* ROW 2 LEFT: PLAQUE 4 (SOLAR CLOCK & COMPACT WIDGET) */}
+        {/* ROW 2 LEFT: PLAQUE 4 (SOLAR CLOCK) */}
         <div className="plaque-card">
           <SectionHeader plain icon="clock" as="h3" eyebrow="Exhibit 4: Planetary timekeeping">
             Ares City Solar Clock
           </SectionHeader>
           <div className="plaque-body">
             <p>
-              Martian Sols last 24h 39m 35s. The clock tracks Clancy Martian Year 38 (epoch start Nov 12, 2024), formatted as: <span className="highlight-cyan">Mars Year / Sol / Decimal Sol fraction</span>.
+              Martian Sols last 24h 39m 35s. The clock tracks Clancy Martian Year 38 (epoch start Nov 12, 2024), showing the <span className="highlight-cyan">Mars year, sol and decimal sol fraction</span>.
             </p>
-            
-            {/* Compact Telemetry Clock Widget */}
-            <div className="clock-widget-container">
-              <div className="clock-readout-main">
-                {clockData.marsYear} / {clockData.currentSol} / {clockData.decimalStr}
+
+            <div className="museum-clock">
+              <div className="museum-clock-face">
+                <MarsFace time={marsTime} />
               </div>
-
-              <div className="telemetry-grid">
-                <div className="telemetry-row">
-                  <span className="telemetry-label">UTC Ref:</span>
-                  <span className="telemetry-value">{clockData.utcTime.substring(5, 22)}</span>
-                </div>
-
-                <div className="telemetry-row">
-                  <span className="telemetry-label">Total Sols:</span>
-                  <span className="telemetry-value">{clockData.totalSols.toFixed(3)}</span>
-                </div>
-
-                <div className="telemetry-row">
-                  <span className="telemetry-label">Ratio:</span>
-                  <span className="telemetry-constant">1.0275 Days/Sol</span>
-                </div>
-
-                <div className="telemetry-row">
-                  <span className="telemetry-label">Sol Fraction:</span>
-                  <span className="telemetry-value">{clockData.solFraction.toFixed(4)}</span>
-                </div>
-              </div>
+              <dl className="museum-clock-facts">
+                {clockFacts.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value ?? '––'}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>

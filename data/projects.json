@@ -10,7 +10,7 @@
     "started": "2023-02-20",
     "finished": "2024-12-24",
     "status": "Finished",
-    "image": "/projects/budgeting-screenshot.png",
+    "image": "/projects/budgeting-screenshot.webp",
     "links": [
       {
         "src": "https://github.com/EphraimB/budgeting",
@@ -30,7 +30,7 @@
     "started": "2016-10-26",
     "finished": "2016-11-26",
     "status": "Finished",
-    "image": "/projects/beaming-video-screenshot.png",
+    "image": "/projects/beaming-video-screenshot.webp",
     "video": "https://www.youtube.com/embed/6ktNUS7dt0M",
     "links": [
       {
@@ -51,7 +51,7 @@
     "started": null,
     "finished": "2024-04-08",
     "status": "Finished",
-    "image": "/projects/blob-man-video-screenshot.png",
+    "image": "/projects/blob-man-video-screenshot.webp",
     "video": "https://www.youtube.com/embed/G8un8IlF7_c",
     "links": [
       {
@@ -92,7 +92,7 @@
     "started": null,
     "finished": "2023-01-01",
     "status": "Finished",
-    "image": "/projects/beautiful-mind-vr-app.png",
+    "image": "/projects/beautiful-mind-vr-app.webp",
     "links": []
   },
   {
@@ -106,7 +106,7 @@
     "started": "2021-07-31",
     "finished": "2023-01-03",
     "status": "Finished",
-    "image": "/projects/mega-website-homepage.png",
+    "image": "/projects/mega-website-homepage.webp",
     "links": [
       {
         "src": "https://github.com/EphraimB/ephraim-becker",
@@ -126,7 +126,7 @@
     "started": "2019-07-16",
     "finished": "2019-07-19",
     "status": "Finished",
-    "images": ["/projects/custom-computer.jpg", "/projects/custom-computer-monitors.jpg"],
+    "images": ["/projects/custom-computer.webp", "/projects/custom-computer-monitors.webp"],
     "links": []
   },
   {
@@ -142,10 +142,10 @@
     "finished": "2026-04-12",
     "status": "Finished",
     "images": [
-      "/projects/galaxy-life-1.png",
-      "/projects/galaxy-life-2.png",
-      "/projects/galaxy-life-3.png",
-      "/projects/galaxy-life-4.png"
+      "/projects/galaxy-life-1.webp",
+      "/projects/galaxy-life-2.webp",
+      "/projects/galaxy-life-3.webp",
+      "/projects/galaxy-life-4.webp"
     ],
     "links": [
       {
@@ -166,7 +166,7 @@
     "started": "2026-05-20",
     "finished": "Concept Design",
     "status": "Concept",
-    "image": "/projects/biking-forecast-xr.png",
+    "image": "/projects/biking-forecast-xr.webp",
     "links": [
       {
         "src": "/projects/downloads/Biking Forecast & Planner XR.pptx",
@@ -193,18 +193,18 @@
     "finished": "2026-06-03",
     "status": "Finished",
     "images": [
-      "/projects/biking-forecast-1.png",
-      "/projects/biking-forecast-2.png",
-      "/projects/biking-forecast-3.png",
-      "/projects/biking-forecast-4.png",
-      "/projects/biking-forecast-5.png",
-      "/projects/biking-forecast-6.png",
-      "/projects/biking-forecast-7.png",
-      "/projects/biking-forecast-8.png",
-      "/projects/biking-forecast-9.png",
-      "/projects/biking-forecast-10.png",
-      "/projects/biking-forecast-11.png",
-      "/projects/biking-forecast-12.png"
+      "/projects/biking-forecast-1.webp",
+      "/projects/biking-forecast-2.webp",
+      "/projects/biking-forecast-3.webp",
+      "/projects/biking-forecast-4.webp",
+      "/projects/biking-forecast-5.webp",
+      "/projects/biking-forecast-6.webp",
+      "/projects/biking-forecast-7.webp",
+      "/projects/biking-forecast-8.webp",
+      "/projects/biking-forecast-9.webp",
+      "/projects/biking-forecast-10.webp",
+      "/projects/biking-forecast-11.webp",
+      "/projects/biking-forecast-12.webp"
     ],
     "links": [
       {
@@ -225,7 +225,7 @@
     "started": "2015-11-10",
     "finished": "2016-02-19",
     "status": "Finished",
-    "image": "/projects/virtual-friend-screenshot.png",
+    "image": "/projects/virtual-friend-screenshot.webp",
     "links": [
       {
         "src": "https://github.com/EphraimB/Virtual-Friend",

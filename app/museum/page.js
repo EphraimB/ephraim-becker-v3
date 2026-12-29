@@ -71,14 +71,14 @@ export default function AresMuseum() {
         {/* ROW 1 RIGHT: PLAQUE 3 (RESPONSIVE NAV) */}
         <div className="plaque-card">
           <SectionHeader plain icon="compass" as="h3" eyebrow="Exhibit 3: Spatial transit">
-            Responsive Tactical Navigation
+            Ares City Dynamic Island
           </SectionHeader>
           <div className="plaque-body">
             <p>
-              I wanted navigation that felt like a sci-fi console and still worked well on a phone. That was a major challenge.
+              I wanted navigation that felt like a sci-fi console and still worked well on a phone. My first plan was a full city map, like Google Maps, but it wouldn’t adapt well to different screens.
             </p>
             <p>
-              My first plan was a full city map, like Google Maps, but it wouldn’t adapt well to different screens. Now <span className="highlight-cyan">“Where to?”</span> opens a simple list of destinations and shows how long each one takes by bike.
+              Now the <span className="highlight-cyan">Dynamic Island</span> at the top shows where you are in the city. The directions sign beside it opens <span className="highlight-amber">“Where to?”</span>, which lists each destination with its biking time and distance.
             </p>
           </div>
         </div>

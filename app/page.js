@@ -255,9 +255,11 @@ export default function AresDashboard() {
                   <div className="interest-desc-text">
                      {activeInterest.slides && activeInterest.slides[activeSlide] ? (
                        <div>
-                         <span className="interest-slide-content">
-                           {activeInterest.slides[activeSlide].content}
-                         </span>
+                         <div className="interest-slide-content">
+                           {activeInterest.slides[activeSlide].content.split('\n\n').map((paragraph) => (
+                             <p key={paragraph}>{paragraph}</p>
+                           ))}
+                         </div>
                          
                          {/* Sub-slides back button */}
                          {activeSlide > 0 && (

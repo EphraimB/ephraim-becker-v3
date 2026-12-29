@@ -239,7 +239,7 @@ export default function PortfolioDome() {
         <div className="bubbly-panel portfolio-info-panel" tabIndex={-1}>
           <SectionHeader plain icon="archive">Holographic Project Archives</SectionHeader>
           <p className="portfolio-info-text">
-            Explore Ephraim Becker’s projects. Use the Dynamic Island to search and refine the archive.
+            Explore the projects I’ve made, from a calculator app in high school to a 3D space simulator. Use the search icon at the top to find one.
           </p>
         </div>
 
@@ -424,9 +424,9 @@ export default function PortfolioDome() {
 
                       <div>
                         <h4 className="modal-section-heading modal-section-heading--emerald">
-                          CORE RETROSPECTIVE TAKEAWAYS
+                          WHAT I TOOK AWAY
                         </h4>
-                        <p className="modal-section-text modal-section-text--secondary">
+                        <p className="modal-section-text">
                           {activeProject.takeaways}
                         </p>
                       </div>

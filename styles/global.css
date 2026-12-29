@@ -1212,8 +1212,8 @@ button.city-pill:focus-visible {
 }
 
 .dashboard-bio-text {
-  font-size: 0.78rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
   margin: 0;
   font-family: var(--font-sans);
@@ -1448,8 +1448,8 @@ button.city-pill:focus-visible {
 }
 
 .interest-desc-text {
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
   min-height: 80px;
@@ -1457,9 +1457,11 @@ button.city-pill:focus-visible {
 }
 
 .interest-slide-content {
-  display: block;
+  max-width: 36em;
   margin-bottom: 8px;
 }
+
+.interest-slide-content p + p { margin-top: 0.85em; }
 
 .interest-back-row {
   display: flex;
@@ -1729,9 +1731,9 @@ button.city-pill:focus-visible {
 
 .portfolio-info-text {
   margin-top: 8px;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
 }
 
 .portfolio-result-count {
@@ -1783,7 +1785,7 @@ button.city-pill:focus-visible {
 }
 
 .portfolio-empty-desc {
-  font-size: 0.78rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   max-width: 420px;
   margin: 0 auto;
@@ -1878,8 +1880,8 @@ button.city-pill:focus-visible {
 }
 
 .project-card-desc {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.45;
   text-align: left;
   display: -webkit-box;
@@ -2197,9 +2199,9 @@ button.city-pill:focus-visible {
 }
 
 .modal-desc-text {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -2224,15 +2226,10 @@ button.city-pill:focus-visible {
 }
 
 .modal-section-text {
-  font-size: 0.76rem;
+  font-size: 1rem;
   color: var(--text-primary);
-  line-height: 1.45;
+  line-height: 1.6;
   margin: 0;
-}
-
-.modal-section-text--secondary {
-  font-size: 0.74rem;
-  color: var(--text-secondary);
 }
 
 .modal-tech-row {

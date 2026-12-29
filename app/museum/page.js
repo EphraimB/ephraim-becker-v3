@@ -45,10 +45,10 @@ export default function AresMuseum() {
           </SectionHeader>
           <div className="plaque-body">
             <p>
-              The journey to building this digital outpost began with a lifelong <span className="highlight-cyan">passion for science fiction</span>. Sci-fi inspires me to push human potential and reimagine technology.
+              I’ve had a lifelong <span className="highlight-cyan">passion for science fiction</span>. It inspires me to push human potential and reimagine technology.
             </p>
             <p>
-              Choosing a Martian habitat theme for this website was a natural evolution of this passion, transforming a standard developer portfolio into an ambient simulation of <span className="highlight-amber">Ares City</span>.
+              So instead of a standard developer portfolio, I built a place you can explore: <span className="highlight-amber">Ares City</span>, a habitat on Mars.
             </p>
           </div>
         </div>
@@ -60,10 +60,10 @@ export default function AresMuseum() {
           </SectionHeader>
           <div className="plaque-body">
             <p>
-              Immersive spaces often suffer from a discoverability crisis since heavy 3D canvases are <span className="highlight-cyan">invisible to search engine crawlers (SEOs)</span>. To solve this, this site is a <span className="highlight-amber">native Next.js 2D HTML5 application</span>, allowing search spiders to index archives directly.
+              Search engines can’t see inside heavy 3D worlds, which makes those sites hard to find. That’s why Ares City is a <span className="highlight-cyan">2D website built with Next.js</span>, with pages that search engines can read.
             </p>
             <p>
-              Immersion is preserved through <span className="highlight-cyan">realistic background environments</span> and a location-shifting navigation system, making page transitions feel like traveling to <span className="highlight-amber">new physical sectors</span>.
+              The realistic backgrounds and the navigation keep it immersive. Moving between pages should feel like <span className="highlight-amber">traveling to another part of the city</span>.
             </p>
           </div>
         </div>
@@ -75,10 +75,10 @@ export default function AresMuseum() {
           </SectionHeader>
           <div className="plaque-body">
             <p>
-              Designing a navigation system that aligns with a sci-fi OS console theme while remaining responsive on mobile datapads was a major UX bottleneck.
+              I wanted navigation that felt like a sci-fi console and still worked well on a phone. That was a major challenge.
             </p>
             <p>
-              Initially, the plan was to build a fully responsive city map like Google Maps, but it wouldn't respond well. I found the perfect compromise with a <span className="highlight-cyan">locator tab and a slide-out, list-based map drawer</span> that kept the transit distance metrics intact.
+              My first plan was a full city map, like Google Maps, but it wouldn’t adapt well to different screens. Now <span className="highlight-cyan">“Where to?”</span> opens a simple list of destinations and shows how long each one takes by bike.
             </p>
           </div>
         </div>
@@ -90,7 +90,10 @@ export default function AresMuseum() {
           </SectionHeader>
           <div className="plaque-body">
             <p>
-              Martian Sols last 24h 39m 35s. The clock tracks Clancy Martian Year 38 (epoch start Nov 12, 2024), showing the <span className="highlight-cyan">Mars year, sol and decimal sol fraction</span>.
+              A day on Mars is called a sol. It lasts 24 hours, 39 minutes and 35 seconds.
+            </p>
+            <p>
+              This clock shows the <span className="highlight-cyan">Mars year, the sol and how much of the sol has passed</span>. It counts from the start of Mars Year 38, on November 12, 2024.
             </p>
 
             <div className="museum-clock">
@@ -116,10 +119,10 @@ export default function AresMuseum() {
           </SectionHeader>
           <div className="plaque-body">
             <p>
-              This interface is the result of human-directed, AI-accelerated vibe coding. AI generated the structural frameworks, calculated the Martian epoch Sol constant delta, and plotted the initial CSS layout tokens.
+              I <span className="highlight-cyan">vibe coded</span> Ares City with AI. I directed the work, and AI generated the structure, calculated Mars time and set up the first styles.
             </p>
             <p>
-              The citizen then audited the mathematical logic, refined the responsive map drawers, and customized the theme accents, preserving hand-crafted precision.
+              Then I checked the math, refined the navigation and customized the colors to keep a hand-crafted feel.
             </p>
           </div>
         </div>

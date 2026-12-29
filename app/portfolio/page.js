@@ -9,6 +9,7 @@ import { usePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import './styles.css';
 import ContextualBar from './ContextualBar';
 import ArchiveProject from './ArchiveProject';
+import FeaturedProjects from './FeaturedProjects';
 import SectionHeader from '../../components/SectionHeader';
 import useArchiveViewMotion from './useArchiveViewMotion';
 
@@ -136,7 +137,7 @@ export default function PortfolioDome() {
       const target = opener.current?.isConnected
         ? opener.current
         : document.querySelector(`[data-archive-project="${projectId}"] button`);
-      (target ?? document.querySelector('.portfolio-info-heading'))?.focus({ preventScroll: true });
+      (target ?? document.querySelector('.portfolio-info-panel'))?.focus({ preventScroll: true });
       opener.current = null;
     };
   }, [projectId]);
@@ -200,6 +201,8 @@ export default function PortfolioDome() {
   useArchiveViewMotion(grid, criteria.archiveView);
   const filterKey = JSON.stringify([criteria.facets, criteria.years, criteria.from, criteria.to]);
   const previousFilters = useRef(filterKey);
+  const refined = Boolean(criteria.query.trim() || criteria.facets.length || criteria.years.length ||
+    criteria.from || criteria.to);
 
   useEffect(() => {
     if (previousFilters.current === filterKey) return;
@@ -231,27 +234,30 @@ export default function PortfolioDome() {
       {/* Bubbly floating content area */}
       <div className={`walking-content-container ${transitState} portfolio-content-container`}>
 
-        {/* Upper Information Panel */}
-        <div className="bubbly-panel portfolio-info-panel">
-          <h3 className="portfolio-info-heading" tabIndex={-1}>
-            Holographic Project Archives
-          </h3>
-          <p className="portfolio-info-text">
-            Explore Ephraim Becker’s projects. Use the Dynamic Island to search and refine the archive.
-          </p>
-        </div>
-
-        {/* Scrollable Project Cards Grid */}
-        <p className="portfolio-result-count" role="status">
-          {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
-        </p>
+        {/* The header and featured projects scroll away with the project cards */}
         <div className="custom-scroll portfolio-scroll-area">
+
+          <div className="bubbly-panel portfolio-info-panel" tabIndex={-1}>
+            <SectionHeader plain icon="archive">Holographic Project Archives</SectionHeader>
+            <p className="portfolio-info-text">
+              Explore Ephraim Becker’s projects. Use the Dynamic Island to search and refine the archive.
+            </p>
+          </div>
+
+          {!refined && <FeaturedProjects onOpen={openProject} />}
+
+          <div className="portfolio-results-header">
+            <SectionHeader icon="projects">{refined ? 'Matching projects' : 'All projects'}</SectionHeader>
+            <p className="portfolio-result-count" role="status">
+              {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
+            </p>
+          </div>
 
           <div className="portfolio-grid-deck" data-archive-view={criteria.archiveView} ref={grid}>
             {sortedProjects.length === 0 ? (
               <div className="portfolio-empty-state">
                 <span className="portfolio-empty-icon">🛰️</span>
-                <h4 className="portfolio-empty-title">NO PROJECTS MATCHED SECTOR QUERY</h4>
+                <h3 className="portfolio-empty-title">No projects found</h3>
                 <p className="portfolio-empty-desc">
                   Try another search or choose Clear All under Filters.
                 </p>

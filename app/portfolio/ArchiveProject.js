@@ -42,10 +42,10 @@ export default function ArchiveProject({ entry, index, view, onOpen }) {
             {project.vibeCoded && <span className="badge-vibe-coded">🤖 VIBE CODED WITH AI</span>}
           </div>
         )}
-        <h4 className="project-card-title">
+        <h3 className="project-card-title">
           <button type="button" className="project-title-button" aria-haspopup="dialog"
             onClick={(event) => onOpen(project, event.currentTarget)}>{project.title}</button>
-        </h4>
+        </h3>
         {imageLed && <p className="project-card-desc">{project.description}</p>}
       </div>
       {titles ? (

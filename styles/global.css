@@ -1690,23 +1690,15 @@ body {
   margin-bottom: 20px;
 }
 
-.portfolio-info-heading {
-  font-family: var(--font-tech);
-  font-size: 0.85rem;
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 6px;
-}
-
 .portfolio-info-text {
-  font-size: 0.82rem;
+  margin-top: 8px;
+  font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .portfolio-result-count {
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--text-secondary);
   font-size: .85rem;
 }
@@ -1729,6 +1721,7 @@ body {
 }
 
 .portfolio-grid-deck {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;

@@ -10,7 +10,7 @@
     .rhythm-float { animation: rhythmOscillate 2s infinite ease-in-out; }
   </style>
   <rect x="0" y="0" width="320" height="15" fill="#001a08"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">ARES_OS // NEURODIVERSITY_CORE_OVERVIEW</text>
+  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">Neurodiversity overview</text>
   <g opacity="0.12">
     <line x1="0" y1="40" x2="320" y2="40" stroke="#00ff88" stroke-width="0.5"/>
     <line x1="160" y1="15" x2="160" y2="110" stroke="#00ff88" stroke-width="0.5"/>

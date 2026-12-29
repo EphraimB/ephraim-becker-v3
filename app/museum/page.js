@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import SectionHeader from '../../components/SectionHeader';
 import { getMarsTime } from '../../lib/mars-time.mjs';
 
 export default function AresMuseum() {
@@ -79,25 +80,7 @@ export default function AresMuseum() {
           WebkitBackdropFilter: blur(8px);
         }
         
-        .museum-header-title {
-          font-family: var(--font-tech), monospace;
-          font-size: 1.05rem;
-          color: #00f0ff;
-          margin: 0;
-          letter-spacing: 1.5px;
-          text-shadow: 0 0 6px rgba(0, 240, 255, 0.35);
-          line-height: 1.5; /* Explicit line-height to prevent vertical text clipping */
-          display: flex;
-          align-items: center;
-          gap: 6px;
-        }
 
-        .museum-header-desc {
-          font-size: 0.72rem;
-          color: rgba(255, 255, 255, 0.6);
-          margin: 0;
-          font-family: monospace;
-        }
 
         /* 3-Column by 2-Row Grid Layout on Desktop - all cards exactly equal size */
         .museum-grid-container {
@@ -131,41 +114,15 @@ export default function AresMuseum() {
                       0 0 20px rgba(0, 240, 255, 0.15);
         }
 
-        .plaque-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-          padding-bottom: 6px;
-          margin-bottom: 6px;
-          flex-shrink: 0;
-        }
 
-        .plaque-label {
-          font-family: var(--font-tech), monospace;
-          font-size: 0.68rem;
-          color: #ffb300;
-          letter-spacing: 1px;
-          font-weight: bold;
-        }
 
-        .plaque-status {
-          font-family: monospace;
-          font-size: 0.62rem;
-          color: rgba(255, 255, 255, 0.45);
-          white-space: nowrap;
-          flex-shrink: 0;
-        }
 
-        .plaque-title {
-          font-family: var(--font-tech), monospace;
-          font-size: 1.05rem;
-          color: #ffffff;
-          margin: 0 0 6px 0;
-          font-weight: bold;
+
+        .plaque-card .section-header {
           flex-shrink: 0;
-          line-height: 1.4; /* Explicit line-height to prevent vertical text clipping */
-          letter-spacing: 0.5px;
+          margin-bottom: 10px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid var(--city-hud-border);
         }
 
         .plaque-body {
@@ -291,26 +248,12 @@ export default function AresMuseum() {
             overflow: visible !important;
             font-size: 0.8rem !important;
           }
-          .plaque-title {
-            font-size: 0.88rem !important;
-          }
-          .plaque-label {
-            font-size: 0.6rem !important;
-          }
-          .plaque-status {
-            font-size: 0.55rem !important;
-          }
         }
       `}} />
 
       {/* Immersive Header Panel */}
       <div className="museum-header">
-        <h2 className="museum-header-title">
-          🏛️ Ares City Museum of Web Engineering
-        </h2>
-        <p className="museum-header-desc">
-          SYSTEM_SYNC // ARCHIVAL_EXHIBITION_DECK
-        </p>
+        <SectionHeader plain icon="museum">Ares City Museum of Web Engineering</SectionHeader>
       </div>
 
       {/* 3x2 Grid Container (Symmetrical 6-Card Layout) */}
@@ -318,11 +261,9 @@ export default function AresMuseum() {
         
         {/* ROW 1 LEFT: PLAQUE 1 (SCI-FI INSPIRATION) */}
         <div className="plaque-card">
-          <div className="plaque-header">
-            <span className="plaque-label">// EXHIBIT 01: THE SCI-FI INSPIRATION</span>
-            <span className="plaque-status">[ ONLINE // STABLE ]</span>
-          </div>
-          <h4 className="plaque-title">The Sci-Fi Passion & Ares Outpost</h4>
+          <SectionHeader plain icon="rocket" as="h3" eyebrow="Exhibit 1: The sci-fi inspiration">
+            The Sci-Fi Passion & Ares Outpost
+          </SectionHeader>
           <div className="plaque-body">
             <p>
               The journey to building this digital outpost began with a lifelong <span className="highlight-cyan">passion for science fiction</span>. Sci-fi inspires me to push human potential and reimagine technology.
@@ -335,11 +276,9 @@ export default function AresMuseum() {
 
         {/* ROW 1 CENTER: PLAQUE 2 (SEO & 2D WEB) */}
         <div className="plaque-card">
-          <div className="plaque-header">
-            <span className="plaque-label">// EXHIBIT 02: STRUCTURAL FOUNDATION</span>
-            <span className="plaque-status">[ ONLINE // STABLE ]</span>
-          </div>
-          <h4 className="plaque-title">Traditional 2D Web & SEO Pathways</h4>
+          <SectionHeader plain icon="search" as="h3" eyebrow="Exhibit 2: Structural foundation">
+            Traditional 2D Web & SEO Pathways
+          </SectionHeader>
           <div className="plaque-body">
             <p>
               Immersive spaces often suffer from a discoverability crisis since heavy 3D canvases are <span className="highlight-cyan">invisible to search engine crawlers (SEOs)</span>. To solve this, this site is a <span className="highlight-amber">native Next.js 2D HTML5 application</span>, allowing search spiders to index archives directly.
@@ -352,11 +291,9 @@ export default function AresMuseum() {
 
         {/* ROW 1 RIGHT: PLAQUE 3 (RESPONSIVE NAV) */}
         <div className="plaque-card">
-          <div className="plaque-header">
-            <span className="plaque-label">// EXHIBIT 03: SPATIAL TRANSIT</span>
-            <span className="plaque-status">[ ONLINE // STABLE ]</span>
-          </div>
-          <h4 className="plaque-title">Responsive Tactical Navigation</h4>
+          <SectionHeader plain icon="compass" as="h3" eyebrow="Exhibit 3: Spatial transit">
+            Responsive Tactical Navigation
+          </SectionHeader>
           <div className="plaque-body">
             <p>
               Designing a navigation system that aligns with a sci-fi OS console theme while remaining responsive on mobile datapads was a major UX bottleneck.
@@ -369,11 +306,9 @@ export default function AresMuseum() {
 
         {/* ROW 2 LEFT: PLAQUE 4 (SOLAR CLOCK & COMPACT WIDGET) */}
         <div className="plaque-card">
-          <div className="plaque-header">
-            <span className="plaque-label">// EXHIBIT 04: PLANETARY TIMEKEEPING</span>
-            <span className="plaque-status">[ LIVE_SYNC ]</span>
-          </div>
-          <h4 className="plaque-title">Ares City Solar Clock</h4>
+          <SectionHeader plain icon="clock" as="h3" eyebrow="Exhibit 4: Planetary timekeeping">
+            Ares City Solar Clock
+          </SectionHeader>
           <div className="plaque-body">
             <p>
               Martian Sols last 24h 39m 35s. The clock tracks Clancy Martian Year 38 (epoch start Nov 12, 2024), formatted as: <span className="highlight-cyan">Mars Year / Sol / Decimal Sol fraction</span>.
@@ -412,11 +347,9 @@ export default function AresMuseum() {
 
         {/* ROW 2 CENTER: PLAQUE 5 (AI PARTNERSHIP) */}
         <div className="plaque-card">
-          <div className="plaque-header">
-            <span className="plaque-label">// EXHIBIT 05: CO-CREATION PARADIGM</span>
-            <span className="plaque-status">[ ONLINE // STABLE ]</span>
-          </div>
-          <h4 className="plaque-title">AI Partnership & "Vibe Coding"</h4>
+          <SectionHeader plain icon="spark" as="h3" eyebrow="Exhibit 5: Co-creation">
+            AI Partnership & "Vibe Coding"
+          </SectionHeader>
           <div className="plaque-body">
             <p>
               This interface is the result of human-directed, AI-accelerated vibe coding. AI generated the structural frameworks, calculated the Martian epoch Sol constant delta, and plotted the initial CSS layout tokens.

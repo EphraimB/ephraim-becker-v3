@@ -1,7 +1,9 @@
 .portfolio-modal-title-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 6px 10px;
+  min-width: 0;
 }
 
 .badge-vibe-coded--aligned {

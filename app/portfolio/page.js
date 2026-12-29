@@ -9,6 +9,7 @@ import { usePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import './styles.css';
 import ContextualBar from './ContextualBar';
 import ArchiveProject from './ArchiveProject';
+import SectionHeader from '../../components/SectionHeader';
 import useArchiveViewMotion from './useArchiveViewMotion';
 
 
@@ -295,9 +296,7 @@ export default function PortfolioDome() {
             {/* Modal Header */}
             <div className="portfolio-modal-header">
               <div className="portfolio-modal-title-bar">
-                <span className="portfolio-modal-title">
-                  // HOLOGRAM_SECTOR: {activeProject.category.toUpperCase()}
-                </span>
+                <SectionHeader plain icon="archive" as="p">{activeProject.category}</SectionHeader>
                 {activeProject.vibeCoded && (
                   <span className="badge-vibe-coded badge-vibe-coded--aligned">
                     🤖 VIBE CODED WITH AI
@@ -403,9 +402,6 @@ export default function PortfolioDome() {
                     <h3 className="modal-project-title" id="archive-project-title">
                       {activeProject.title}
                     </h3>
-                    <span className="modal-project-category">
-                      CATEGORY // {activeProject.category.toUpperCase()}
-                    </span>
 
                     {/* Quick Tech Summary Panel */}
                     <div className="modal-desc-panel">
@@ -535,12 +531,7 @@ export default function PortfolioDome() {
               {/* Lightbox Controls HUD */}
               <div className="lightbox-hud">
                 <span className="lightbox-label" role="status" aria-atomic="true">
-                  <span className="archive-gallery-status">
-                    Screenshot {lightboxIndex + 1} of {lightboxImages.length}
-                  </span>
-                  <span aria-hidden="true">
-                    // UPLINK_SCREEN_VIEW: IMAGE {lightboxIndex + 1} / {lightboxImages.length}
-                  </span>
+                  Screenshot {lightboxIndex + 1} of {lightboxImages.length}
                 </span>
                 <button
                   onClick={closeLightbox}

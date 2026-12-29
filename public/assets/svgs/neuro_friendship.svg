@@ -3,7 +3,7 @@
   <rect width="1000" height="200" fill="#0b1016"/>
   
   <!-- Header -->
-  <text x="500" y="30" font-family="monospace" font-size="14" fill="#00ff41" text-anchor="middle" letter-spacing="1">ARES_OS // SOCIAL_BATTERY_HUD</text>
+  <text x="500" y="30" font-family="monospace" font-size="14" fill="#00ff41" text-anchor="middle" letter-spacing="1">Social battery</text>
 
   <!-- Social Battery Group -->
   <text x="70" y="70" font-family="monospace" font-size="12" fill="#aaaaaa">SOCIAL_BATTERY</text>

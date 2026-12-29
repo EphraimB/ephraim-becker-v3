@@ -4,7 +4,7 @@
   
   <!-- Header -->
   <rect x="275" y="10" width="450" height="30" fill="#200512"/>
-  <text x="500" y="32" font-family="monospace" font-size="12" fill="#888888" text-anchor="middle" letter-spacing="1">ARES_OS // GEOGRAPHIC_SURVEY_DECK</text>
+  <text x="500" y="32" font-family="monospace" font-size="12" fill="#888888" text-anchor="middle" letter-spacing="1">Geography</text>
 
   <!-- Topographic Scanner Graphic -->
   <path d="M 290 100 Q 320 80 350 100 T 410 100" fill="none" stroke="#d3307b" stroke-width="1.5"/>

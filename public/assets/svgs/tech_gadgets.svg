@@ -9,7 +9,7 @@
   <circle cx="10" cy="7.5" r="3" fill="#ea4335"/>
   <circle cx="20" cy="7.5" r="3" fill="#ffb300"/>
   <circle cx="30" cy="7.5" r="3" fill="#00ff88"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">ARES_OS // FUTURISTIC_GADGET_SCHEMATIC</text>
+  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">Futuristic gadgets</text>
   <g opacity="0.15">
     <line x1="0" y1="40" x2="320" y2="40" stroke="#00f0ff" stroke-width="0.5"/>
     <line x1="0" y1="70" x2="320" y2="70" stroke="#00f0ff" stroke-width="0.5"/>
@@ -33,5 +33,5 @@
     </g>
   </g>
   <text x="10" y="102" fill="rgba(255,255,255,0.4)" font-size="5.5" font-family="monospace" text-anchor="start">CORE: quantum_emitter_v4.2</text>
-  <text x="310" y="102" fill="#00ff88" font-size="5.5" font-family="monospace" text-anchor="end">STATUS: LATEST // ACTIVE</text>
+  <text x="310" y="102" fill="#00ff88" font-size="5.5" font-family="monospace" text-anchor="end">STATUS: LATEST · ACTIVE</text>
 </svg>

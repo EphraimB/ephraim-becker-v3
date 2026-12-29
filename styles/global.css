@@ -755,27 +755,6 @@ body {
   .walking-content-container {
     height: auto;
   }
-
-  /* Full-Screen Holographic Modal Mobile & Touch Viewport Clearances */
-  .interest-modal-overlay {
-    align-items: flex-start !important;
-    padding: var(--city-header-clearance) 10px calc(10px + env(safe-area-inset-bottom)) !important;
-    overflow: hidden !important;
-  }
-  .interest-modal-content {
-    max-height: calc(100dvh - var(--city-header-clearance) - 10px - env(safe-area-inset-bottom)) !important;
-    height: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-    border-radius: 16px !important;
-  }
-  .interest-modal-overlay .custom-scroll {
-    overflow-y: auto !important;
-    flex: 1 !important;
-    max-height: none !important;
-    height: auto !important;
-  }
 }
 
 /* Immersive roomscale deck layout (No frames, bubbles float dynamically) */
@@ -1643,19 +1622,34 @@ button.city-pill:focus-visible {
     transform: scale(1.1) !important;
   }
 
+  /* The panel is as tall as its content. Equal spacers center it on the screen;
+     their minimums keep a tall panel clear of the city header and home indicator. */
   .interest-modal-overlay {
-    align-items: flex-start !important;
-    padding: var(--city-header-clearance) 10px calc(10px + env(safe-area-inset-bottom)) !important;
-    overflow: hidden !important;
+    flex-direction: column;
+    padding-block: 0;
+  }
+
+  .interest-modal-overlay::before,
+  .interest-modal-overlay::after {
+    content: '';
+    flex: 1 1 0;
+    min-height: var(--city-header-clearance);
+  }
+
+  .interest-modal-overlay::after {
+    min-height: calc(10px + env(safe-area-inset-bottom));
   }
 
   .interest-modal-content {
-    max-height: calc(100dvh - var(--city-header-clearance) - 10px - env(safe-area-inset-bottom)) !important;
-    height: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-    border-radius: 16px !important;
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  /* Scrolls only once the panel has run out of screen */
+  .interest-modal-overlay .custom-scroll {
+    flex: 0 1 auto !important;
+    overflow-y: auto !important;
   }
 }
 

@@ -897,6 +897,37 @@ body {
   outline-offset: 3px;
 }
 
+/* ================= CITY PILL (small actions, with components/ActionIcon.js) ================= */
+
+.city-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border: 1px solid var(--city-hud-border);
+  border-radius: 999px;
+  background: var(--city-hud-bg);
+  color: var(--city-hud-text);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: filter var(--transition-fast);
+}
+
+button.city-pill { cursor: pointer; }
+button.city-pill:hover,
+.project-card:hover .city-pill,
+.interest-photo-frame:hover .city-pill { filter: brightness(1.18); }
+
+button.city-pill:focus-visible {
+  outline: 2px solid var(--city-hud-focus);
+  outline-offset: 2px;
+}
+
+.action-icon { flex: none; width: 16px; height: 16px; }
+
 /* ================= DASHBOARD (app/page.js) ================= */
 
 /* Desktop Dashboard Centered Grid System */
@@ -1436,17 +1467,7 @@ body {
   margin-top: 12px;
 }
 
-.interest-back-btn {
-  border-color: rgba(255, 255, 255, 0.25);
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.62rem;
-  padding: 6px 16px;
-  transition: all 0.2s ease;
-  outline: none;
-}
+.interest-back-btn { min-height: 40px; padding-inline: 14px; }
 
 .interest-youtube-card {
   margin-top: 5px;
@@ -1513,21 +1534,7 @@ body {
   position: absolute;
   bottom: 8px;
   right: 8px;
-  background: rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(0, 210, 255, 0.5);
-  backdrop-filter: blur(5px);
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-family: monospace, var(--font-tech);
-  font-size: 0.55rem;
-  color: #00d2ff;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.interest-photo-frame:hover .interest-photo-zoom-hint {
-  background: rgba(0, 210, 255, 0.2);
-  color: #fff;
 }
 
 .interest-photo-caption {
@@ -1911,13 +1918,6 @@ body {
   font-family: var(--font-tech);
 }
 
-.project-card-cta {
-  font-size: 0.58rem;
-  color: var(--color-accent);
-  font-family: var(--font-tech);
-  font-weight: 700;
-}
-
 /* Portfolio modal */
 .portfolio-modal-overlay {
   position: fixed;
@@ -2098,11 +2098,16 @@ body {
 }
 
 .gallery-thumb-label {
-  font-size: 0.52rem;
-  color: rgba(255, 255, 255, 0.4);
-  margin-top: 4px;
-  text-align: center;
-  font-family: var(--font-tech);
+  position: relative;
+  z-index: 1; /* Above the "more screenshots" overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: var(--city-hud-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
 }
 
 .modal-media-placeholder {

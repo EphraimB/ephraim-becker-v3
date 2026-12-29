@@ -15,7 +15,6 @@
 }
 
 .modal-gallery-grid .gallery-thumbnail { min-width: 0; font: inherit; color: inherit; }
-.modal-gallery-grid .gallery-thumb-label { display: block; }
 .modal-gallery-grid .gallery-thumbnail:focus-visible { outline: 2px solid #ffdcbb; outline-offset: 2px; }
 .lightbox-overlay button:focus-visible { outline: 2px solid #ffdcbb !important; outline-offset: 3px; }
 

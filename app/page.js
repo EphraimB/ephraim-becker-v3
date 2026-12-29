@@ -10,6 +10,7 @@ import InterestIconSvg from '../components/InterestIconSvg';
 import SocialIconSvg from '../components/SocialIconSvg';
 import SectionHeader from '../components/SectionHeader';
 import CloseButton from '../components/CloseButton';
+import ActionIcon from '../components/ActionIcon';
 
 const getBrandColor = (name) => {
   switch (name.toLowerCase()) {
@@ -262,11 +263,8 @@ export default function AresDashboard() {
                          {activeSlide > 0 && (
 
                            <div className="interest-back-row">
-                             <button
-                               onClick={() => setActiveSlide(0)}
-                               className="hud-btn interest-back-btn"
-                             >
-                               [ ↩ BACK TO OVERVIEW ]
+                             <button type="button" className="city-pill interest-back-btn" onClick={() => setActiveSlide(0)}>
+                               <ActionIcon name="back" /> Back to overview
                              </button>
                            </div>
                          )}
@@ -328,9 +326,9 @@ export default function AresDashboard() {
                         alt={activeInterest.slides[activeSlide].imageCaption || 'Interest Photo'} 
                         className="interest-photo-img"
                       />
-                      <div className="interest-photo-zoom-hint" style={{ borderColor: activeInterest.themeColor || '#00d2ff', color: activeInterest.themeColor || '#00d2ff' }}>
-                        <span>🔍 CLICK TO EXPAND</span>
-                      </div>
+                      <span className="city-pill interest-photo-zoom-hint">
+                        <ActionIcon name="expand" /> Enlarge
+                      </span>
                     </div>
                     {activeInterest.slides[activeSlide].imageCaption && (
                       <div className="interest-photo-caption">

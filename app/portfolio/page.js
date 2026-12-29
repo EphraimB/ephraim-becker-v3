@@ -12,6 +12,7 @@ import ArchiveProject from './ArchiveProject';
 import FeaturedProjects from './FeaturedProjects';
 import SectionHeader from '../../components/SectionHeader';
 import CloseButton from '../../components/CloseButton';
+import ActionIcon from '../../components/ActionIcon';
 import useArchiveViewMotion from './useArchiveViewMotion';
 
 
@@ -362,8 +363,8 @@ export default function PortfolioDome() {
                                   </span>
                                 )}
                                 <span className="gallery-thumb-label">
-                                  {showAll ? '[ VIEW ALL SCREENSHOTS 🔍 ]' : single
-                                    ? '[ EXPAND SCREENSHOT 🔍 ]' : `[ EXPAND SCREENSHOT ${idx + 1} 🔍 ]`}
+                                  <ActionIcon name="expand" />
+                                  {showAll ? 'View all' : single ? 'Enlarge' : `Screenshot ${idx + 1}`}
                                 </span>
                               </button>
                             );

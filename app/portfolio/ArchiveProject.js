@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import ActionIcon from '../../components/ActionIcon';
 
 function ProjectCover({ source, eager }) {
   const [failed, setFailed] = useState(false);
@@ -62,7 +63,9 @@ export default function ArchiveProject({ entry, index, view, onOpen }) {
           )}
           <div className="project-card-meta">
             <span className="project-card-date">{project.finished || project.status}</span>
-            {view === 'cards' && <span className="project-card-cta">[ ACTIVATE HOLOGRAM ⚡ ]</span>}
+            {view === 'cards' && (
+              <span className="city-pill"><ActionIcon name="hologram" /> Activate hologram</span>
+            )}
           </div>
         </div>
       )}

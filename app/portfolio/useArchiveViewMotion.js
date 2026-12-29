@@ -1,16 +1,13 @@
 import { useLayoutEffect, useRef } from 'react';
 
 function measure(deck, view) {
-  const scrollArea = deck.parentElement;
-  const innerScroll = getComputedStyle(scrollArea).overflowY === 'auto';
-  const scroller = innerScroll ? scrollArea : document.scrollingElement;
   const box = deck.getBoundingClientRect();
-  const visible = innerScroll ? scrollArea.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+  const visible = { top: 0, bottom: innerHeight };
   const cards = new Map(Array.from(deck.querySelectorAll('[data-archive-project]'), (node) => [
     node.dataset.archiveProject,
     { node, x: node.offsetLeft, y: node.offsetTop, width: node.offsetWidth, height: node.offsetHeight },
   ]));
-  return { view, cards, box, scroller, visible, top: scroller.scrollTop };
+  return { view, cards, box, visible, top: window.scrollY };
 }
 
 export default function useArchiveViewMotion(grid, view) {
@@ -19,23 +16,19 @@ export default function useArchiveViewMotion(grid, view) {
 
   useLayoutEffect(() => {
     const deck = grid.current;
-    const scrollArea = deck.parentElement;
     const refresh = () => {
       const snapshot = previous.current;
       if (!snapshot) return;
-      snapshot.top = snapshot.scroller.scrollTop;
+      snapshot.top = window.scrollY;
       snapshot.box = deck.getBoundingClientRect();
-      if (snapshot.scroller === scrollArea) snapshot.visible = scrollArea.getBoundingClientRect();
     };
     const resize = () => {
       if (previous.current) previous.current = measure(deck, previous.current.view);
     };
     window.addEventListener('scroll', refresh, { passive: true });
-    scrollArea.addEventListener('scroll', refresh, { passive: true });
     window.addEventListener('resize', resize);
     return () => {
       window.removeEventListener('scroll', refresh);
-      scrollArea.removeEventListener('scroll', refresh);
       window.removeEventListener('resize', resize);
       running.current.forEach((animation) => animation.cancel());
     };
@@ -51,7 +44,7 @@ export default function useArchiveViewMotion(grid, view) {
     running.current.forEach((animation) => animation.cancel());
     running.current = [];
 
-    if (before.scroller === after.scroller && before.top > 0) {
+    if (before.top > 0) {
       const anchor = [...before.cards].find(([, card]) =>
         before.box.top + card.y + card.height > before.visible.top &&
         before.box.top + card.y < before.visible.bottom);
@@ -61,7 +54,7 @@ export default function useArchiveViewMotion(grid, view) {
         const hidden = Math.max(0, before.visible.top - oldTop);
         const nextHidden = Math.min(hidden * next.height / anchor[1].height, Math.max(0, next.height - 32));
         const targetTop = hidden > 0 ? after.visible.top - nextHidden : oldTop;
-        after.scroller.scrollTop += after.box.top + next.y - targetTop;
+        window.scrollBy(0, after.box.top + next.y - targetTop);
         after = measure(deck, view);
         previous.current = after;
       }

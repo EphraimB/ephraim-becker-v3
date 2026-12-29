@@ -152,6 +152,27 @@ body {
   min-height: 0;
 }
 
+/* Pages marked page-scroll scroll as a whole, from anywhere, under the fixed Dynamic Island */
+@media (min-width: 901px) {
+  body:has(.page-scroll) {
+    width: 100%;
+    height: auto;
+    overflow: hidden auto;
+  }
+  .os-workspace:has(.page-scroll) {
+    height: auto;
+    min-height: 100dvh;
+    padding-top: calc(var(--city-hud-size) + 36px);
+  }
+  .os-workspace:has(.page-scroll) .city-header {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    width: min(468px, calc(100% - 40px));
+  }
+}
+
 /* Shared city controls */
 .city-header {
   --city-hud-gap: clamp(6px, 2vw, 10px);
@@ -1713,15 +1734,7 @@ body {
   cursor: pointer;
 }
 
-.portfolio-scroll-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
 .portfolio-grid-deck {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;

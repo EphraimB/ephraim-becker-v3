@@ -26,7 +26,7 @@ export default function AresMuseum() {
   ];
 
   return (
-    <div className="citizen-card-shell museum-shell custom-scroll">
+    <div className="citizen-card-shell museum-shell page-scroll">
       {/* Walking Transit Sweeper Overlays */}
       <div className="walking-motion-overlay museum-walking-overlay"></div>
 

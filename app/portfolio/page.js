@@ -224,7 +224,7 @@ export default function PortfolioDome() {
   }
 
   return (
-    <div className="citizen-card-shell portfolio-shell">
+    <div className="citizen-card-shell portfolio-shell page-scroll">
       <Suspense fallback={null}>
         <LinkedProject onSelect={setActiveProject} />
       </Suspense>
@@ -234,42 +234,37 @@ export default function PortfolioDome() {
       {/* Bubbly floating content area */}
       <div className={`walking-content-container ${transitState} portfolio-content-container`}>
 
-        {/* The header and featured projects scroll away with the project cards */}
-        <div className="custom-scroll portfolio-scroll-area">
+        <div className="bubbly-panel portfolio-info-panel" tabIndex={-1}>
+          <SectionHeader plain icon="archive">Holographic Project Archives</SectionHeader>
+          <p className="portfolio-info-text">
+            Explore Ephraim Becker’s projects. Use the Dynamic Island to search and refine the archive.
+          </p>
+        </div>
 
-          <div className="bubbly-panel portfolio-info-panel" tabIndex={-1}>
-            <SectionHeader plain icon="archive">Holographic Project Archives</SectionHeader>
-            <p className="portfolio-info-text">
-              Explore Ephraim Becker’s projects. Use the Dynamic Island to search and refine the archive.
-            </p>
-          </div>
+        {!refined && <FeaturedProjects onOpen={openProject} />}
 
-          {!refined && <FeaturedProjects onOpen={openProject} />}
+        <div className="portfolio-results-header">
+          <SectionHeader icon="projects">{refined ? 'Matching projects' : 'All projects'}</SectionHeader>
+          <p className="portfolio-result-count" role="status">
+            {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
+          </p>
+        </div>
 
-          <div className="portfolio-results-header">
-            <SectionHeader icon="projects">{refined ? 'Matching projects' : 'All projects'}</SectionHeader>
-            <p className="portfolio-result-count" role="status">
-              {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
-            </p>
-          </div>
-
-          <div className="portfolio-grid-deck" data-archive-view={criteria.archiveView} ref={grid}>
-            {sortedProjects.length === 0 ? (
-              <div className="portfolio-empty-state">
-                <span className="portfolio-empty-icon">🛰️</span>
-                <h3 className="portfolio-empty-title">No projects found</h3>
-                <p className="portfolio-empty-desc">
-                  Try another search or choose Clear All under Filters.
-                </p>
-              </div>
-            ) : (
-              sortedProjects.map((entry, index) => (
-                <ArchiveProject key={entry.project.id} entry={entry} index={index}
-                  view={criteria.archiveView} onOpen={openProject} />
-              ))
-            )}
-          </div>
-
+        <div className="portfolio-grid-deck" data-archive-view={criteria.archiveView} ref={grid}>
+          {sortedProjects.length === 0 ? (
+            <div className="portfolio-empty-state">
+              <span className="portfolio-empty-icon">🛰️</span>
+              <h3 className="portfolio-empty-title">No projects found</h3>
+              <p className="portfolio-empty-desc">
+                Try another search or choose Clear All under Filters.
+              </p>
+            </div>
+          ) : (
+            sortedProjects.map((entry, index) => (
+              <ArchiveProject key={entry.project.id} entry={entry} index={index}
+                view={criteria.archiveView} onOpen={openProject} />
+            ))
+          )}
         </div>
 
       </div>

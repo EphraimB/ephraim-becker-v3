@@ -1,41 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110" width="100%" height="110px" style="background:#0a0d17;border-radius:8px;border:1px solid rgba(0,255,136,0.22);box-shadow:inset 0 0 10px rgba(0,255,255,0.1)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <style>
-    @keyframes gearRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes pulseCore { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
-    @keyframes rhythmOscillate { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-    @keyframes dashflow { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
-    .core-rotate { animation: gearRotate 15s linear infinite; transform-origin: 40px 35px; }
-    .core-pulse { animation: pulseCore 2.5s infinite ease-in-out; transform-origin: 40px 35px; }
-    .synapse-dash { animation: dashflow 1.5s linear infinite; }
-    .rhythm-float { animation: rhythmOscillate 2s infinite ease-in-out; }
+    .spark { stroke-dasharray: 26 300; animation: trace 5s linear infinite; }
+    @keyframes trace { from { stroke-dashoffset: 326; } to { stroke-dashoffset: 0; } }
+    .idea { animation: idea 5s ease-in-out infinite both; }
+    .i0 { animation-delay: -5.0s; }
+    .i1 { animation-delay: -4.5s; }
+    .i2 { animation-delay: -4.0s; }
+    .i3 { animation-delay: -3.5s; }
+    .i4 { animation-delay: -3.0s; }
+    .i5 { animation-delay: -2.5s; }
+    @keyframes idea { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
-  <rect x="0" y="0" width="320" height="15" fill="#001a08"/>
-  <text x="160" y="10.5" fill="rgba(255,255,255,0.4)" font-size="6" font-family="monospace" text-anchor="middle">Neurodiversity overview</text>
-  <g opacity="0.12">
-    <line x1="0" y1="40" x2="320" y2="40" stroke="#00ff88" stroke-width="0.5"/>
-    <line x1="160" y1="15" x2="160" y2="110" stroke="#00ff88" stroke-width="0.5"/>
-  </g>
-  <g transform="translate(15, 20)">
-    <g class="core-rotate">
-      <circle cx="40" cy="35" r="20" fill="none" stroke="#00ff88" stroke-width="1.2" stroke-dasharray="4 2"/>
-    </g>
-    <g class="core-pulse">
-      <circle cx="40" cy="35" r="12" fill="none" stroke="#00f0ff" stroke-width="0.8"/>
-      <circle cx="40" cy="35" r="4" fill="#00ff88" filter="drop-shadow(0 0 3px #00ff88)"/>
-    </g>
-    <text x="40" y="65" fill="rgba(255,255,255,0.6)" font-size="5.5" font-family="monospace" text-anchor="middle">AUTISTIC CORE</text>
-  </g>
-  <g transform="translate(110, 45)">
-    <path d="M 10,0 Q 50,-10 90,0" fill="none" stroke="rgba(0,255,136,0.3)" stroke-width="1" stroke-dasharray="6 3" class="synapse-dash"/>
-    <text x="50" y="4" fill="#00ff88" font-size="5" font-family="monospace" text-anchor="middle" font-weight="bold">SYNAPSE</text>
-  </g>
-  <g transform="translate(210, 20)">
-    <g class="rhythm-float">
-      <path d="M 10,55 Q 30,20 50,55" fill="none" stroke="#00f0ff" stroke-width="1.5"/>
-      <path d="M 20,55 Q 40,10 60,55" fill="none" stroke="#00ff88" stroke-width="1" stroke-dasharray="2 1" opacity="0.6" class="synapse-dash"/>
-    </g>
-    <text x="35" y="68" fill="rgba(255,255,255,0.6)" font-size="5.5" font-family="monospace" text-anchor="middle">ADHD RHYTHM</text>
-  </g>
-  <text x="10" y="102" fill="rgba(255,255,255,0.4)" font-size="5.5" font-family="monospace" text-anchor="start">MODEL: neurodiversity_core_v1.0</text>
-  <text x="310" y="102" fill="#00ff88" font-size="5.5" font-family="monospace" text-anchor="end">INTEGRATION: ACTIVE</text>
+  <rect width="640" height="240" fill="#0a0f1e"/>
+  <g transform="translate(320 128)"><defs><linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="60" y2="0"><stop offset="0%" stop-color="#ff5d73"/><stop offset="20%" stop-color="#ff9f43"/><stop offset="40%" stop-color="#ffd166"/><stop offset="60%" stop-color="#00ff88"/><stop offset="80%" stop-color="#00d2ff"/><stop offset="100%" stop-color="#c259ff"/></linearGradient></defs><path d="M-34 104V70C-78 48 -92 6 -80 -34C-66 -80 -18 -98 24 -88C68 -78 88 -42 84 -8L100 26Q102 34 92 36L84 38V58Q82 74 62 74H42V104" fill="#16203a" stroke="#e6edf7" stroke-width="5"/><g transform="translate(0 -20)"><path d="M0 0C16 -26 60 -30 60 0C60 30 16 26 0 0C-16 -26 -60 -30 -60 0C-60 30 -16 26 0 0Z" stroke="url(#spectrum)" stroke-width="12"/><path d="M0 0C16 -26 60 -30 60 0C60 30 16 26 0 0C-16 -26 -60 -30 -60 0C-60 30 -16 26 0 0Z" stroke="#e6edf7" stroke-width="5" class="spark" pathLength="326"/></g></g>
+  <g transform="translate(176 176)"><g class="idea i0"><circle cx="0" cy="0" r="9" fill="#ff5d73"/></g></g>
+  <g transform="translate(140 112)"><g class="idea i1"><circle cx="0" cy="0" r="13" fill="#ff9f43"/></g></g>
+  <g transform="translate(186 52)"><g class="idea i2"><circle cx="0" cy="0" r="9" fill="#ffd166"/></g></g>
+  <g transform="translate(456 46)"><g class="idea i3"><circle cx="0" cy="0" r="9" fill="#00ff88"/></g></g>
+  <g transform="translate(502 104)"><g class="idea i4"><circle cx="0" cy="0" r="13" fill="#00d2ff"/></g></g>
+  <g transform="translate(464 170)"><g class="idea i5"><circle cx="0" cy="0" r="9" fill="#c259ff"/></g></g>
 </svg>

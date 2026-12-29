@@ -1,34 +1,12 @@
-<svg width="1000" height="200" viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="1000" height="200" fill="#0b0b10"/>
-  
-  <!-- Header -->
-  <rect x="275" y="10" width="450" height="30" fill="#200512"/>
-  <text x="500" y="32" font-family="monospace" font-size="12" fill="#888888" text-anchor="middle" letter-spacing="1">Geography</text>
-
-  <!-- Topographic Scanner Graphic -->
-  <path d="M 290 100 Q 320 80 350 100 T 410 100" fill="none" stroke="#d3307b" stroke-width="1.5"/>
-  <path d="M 290 120 Q 320 100 350 120 T 410 120" fill="none" stroke="#d3307b" stroke-width="1.5"/>
-  <path d="M 290 140 Q 320 120 350 140 T 410 140" fill="none" stroke="#d3307b" stroke-width="1.5"/>
-  <text x="350" y="165" font-family="monospace" font-size="10" fill="#888888" text-anchor="middle">TOPOGRAPHIC SCANNER</text>
-
-  <!-- Compass -->
-  <g stroke="#d3307b" fill="none" stroke-width="1">
-    <circle cx="450" cy="115" r="25"/>
-    <line x1="450" y1="90" x2="450" y2="140"/>
-    <line x1="425" y1="115" x2="475" y2="115"/>
-    <polygon points="450,95 455,110 445,110" fill="#d3307b"/>
-    <text x="450" y="85" font-family="monospace" font-size="10" fill="#d3307b" text-anchor="middle">N</text>
-  </g>
-
-  <!-- Status Panel -->
-  <rect x="530" y="60" width="280" height="100" rx="6" ry="6" fill="none" stroke="#d3307b" stroke-width="1"/>
-  <text x="550" y="85" font-family="monospace" font-size="12" fill="#d3307b">EXPLORATION: ACTIVE</text>
-  <text x="550" y="105" font-family="monospace" font-size="12" fill="white">GEOGRAPHY SCAN: ON</text>
-  <text x="550" y="125" font-family="monospace" font-size="12" fill="#888888">CULTURAL PROFILE: READY</text>
-  <text x="550" y="145" font-family="monospace" font-size="12" fill="#00d59d">BUDGET RATIO: ASPIRATIONAL</text>
-
-  <!-- Footer Info -->
-  <text x="290" y="185" font-family="monospace" font-size="10" fill="#d3307b">SECTOR: BEYOND_NYC_METRO</text>
-  <text x="710" y="185" font-family="monospace" font-size="10" fill="#d3307b">TERRAIN_SURVEY: 100%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .world { animation: roll 60s linear infinite; }
+    @keyframes roll { to { transform: rotate(-360deg); } }
+    .cloud { animation: drift 9s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translateX(36px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="640" height="240" fill="#0a0f1e"/>
+  <g opacity=".8"><g class="cloud" ><path d="M70 62h46a11 11 0 0 0 -4 -21a17 17 0 0 0 -32 -2a12 12 0 0 0 -10 23Z" stroke="#3d4d6b" stroke-width="4"/></g><g class="cloud" ><path d="M510 50h46a11 11 0 0 0 -4 -21a17 17 0 0 0 -32 -2a12 12 0 0 0 -10 23Z" stroke="#3d4d6b" stroke-width="4"/></g></g>
+  <g transform="translate(320 372)"><g class="world"><circle cx="0" cy="0" r="250" fill="#16203a" stroke="#ff007f" stroke-width="5"/><path d="M-150 -160Q-90 -210 -40 -170T60 -190Q110 -160 70 -120T-60 -100T-150 -160ZM150 -120Q200 -100 200 -20T140 40T110 -60ZM-220 -20Q-160 -40 -130 20T-170 100ZM-60 120Q20 90 90 140T0 220T-60 120Z" fill="#ff007f" opacity="0.28"/><g transform="rotate(0) translate(0 -252)"><path d="M-44 0L-12 -52L6 -26L20 -44L46 0Z" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><path d="M-22 -36L-12 -52L-2 -37" stroke="#e6edf7" stroke-width="4"/></g><g transform="rotate(30) translate(0 -252)"><path d="M-20 0V-16H20V0M-15 -24V-34H15V-24M-10 -42V-50H10V-42" fill="#16203a" stroke="#ffd166" stroke-width="4"/><path d="M-32 -16Q0 -24 32 -16L20 -26H-20ZM-26 -34Q0 -42 26 -34L15 -44H-15ZM-18 -50Q0 -58 18 -50L0 -66Z" fill="#ff007f" stroke="#ffd166" stroke-width="3"/></g><g transform="rotate(60) translate(0 -252)"><path d="M0 0Q8 -28 0 -52" stroke="#ffd166" stroke-width="5"/><path d="M0 -52Q-18 -66 -30 -48M0 -52Q18 -66 30 -48M0 -52Q-10 -40 -20 -32M0 -52Q12 -40 20 -32M0 -52V-68" stroke="#00ff88" stroke-width="5"/></g><g transform="rotate(90) translate(0 -252)"><path d="M-34 0L-4 -46L30 0ZM-4 -46L6 0" fill="#16203a" stroke="#ffd166" stroke-width="4"/></g><g transform="rotate(120) translate(0 -252)"><path d="M-12 0L-8 -50H8L12 0ZM-11 -16H11M-10 -32H10" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><path d="M-9 -50V-62H9V-50Z" fill="#ffd166" stroke="#ffd166" stroke-width="4"/></g><g transform="rotate(150) translate(0 -252)"><path d="M-36 0V-34Q-36 -56 0 -56Q36 -56 36 -34V0H20V-26Q20 -40 0 -40Q-20 -40 -20 -26V0Z" fill="#16203a" stroke="#ff5722" stroke-width="4"/></g><g transform="rotate(180) translate(0 -252)"><path d="M-14 0L-9 -40H9L14 0Z" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><path d="M0 -40L-24 -60M0 -40L24 -60M0 -40L-24 -20M0 -40L24 -20" stroke="#ff007f" stroke-width="5"/></g><g transform="rotate(210) translate(0 -252)"><path d="M-26 0V-24H26V0ZM-26 -24Q-26 -52 0 -56Q26 -52 26 -24M0 -56V-68" fill="#16203a" stroke="#00f0ff" stroke-width="4"/></g><g transform="rotate(240) translate(0 -252)"><path d="M-34 0L-4 -46L30 0ZM-4 -46L6 0" fill="#16203a" stroke="#ffd166" stroke-width="4"/></g><g transform="rotate(270) translate(0 -252)"><path d="M-12 0L-8 -50H8L12 0ZM-11 -16H11M-10 -32H10" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><path d="M-9 -50V-62H9V-50Z" fill="#ffd166" stroke="#ffd166" stroke-width="4"/></g><g transform="rotate(300) translate(0 -252)"><path d="M-36 0V-34Q-36 -56 0 -56Q36 -56 36 -34V0H20V-26Q20 -40 0 -40Q-20 -40 -20 -26V0Z" fill="#16203a" stroke="#ff5722" stroke-width="4"/></g><g transform="rotate(330) translate(0 -252)"><path d="M-14 0L-9 -40H9L14 0Z" fill="#16203a" stroke="#e6edf7" stroke-width="4"/><path d="M0 -40L-24 -60M0 -40L24 -60M0 -40L-24 -20M0 -40L24 -20" stroke="#ff007f" stroke-width="5"/></g></g></g>
 </svg>

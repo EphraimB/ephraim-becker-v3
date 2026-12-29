@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { getMarsTime } from '../lib/mars-time.mjs';
+import CloseButton from './CloseButton';
 import styles from './SolClock.module.css';
 
 const MOTION_DURATION = 420;
@@ -251,17 +252,7 @@ export default function SolClock() {
         }}
       >
         <div ref={scrim} className={styles.scrim} aria-hidden="true" />
-        <button
-          ref={closeButton}
-          type="button"
-          className={styles.close}
-          aria-label="Close planetary clocks"
-          onClick={closeClock}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
+        <CloseButton label="Close planetary clocks" className={styles.close} onClick={closeClock} ref={closeButton} />
         <div className={styles.layout}>
           <div className={styles.panel}>
             <div ref={mars} className={styles.globe}>

@@ -33,11 +33,6 @@
   outline-offset: -3px;
 }
 
-.close:focus-visible {
-  outline: 2px solid #86e7f5;
-  outline-offset: 4px;
-}
-
 .clock:has(.dialog[open]) .trigger .face {
   opacity: 0;
 }
@@ -284,25 +279,6 @@
   z-index: 1;
   top: max(14px, env(safe-area-inset-top));
   right: max(14px, env(safe-area-inset-right));
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid #f3f4ff2b;
-  border-radius: 50%;
-  background: #eef3ff18;
-  color: #f3f4ff;
-  cursor: pointer;
-}
-
-.close:hover {
-  background: #eef3ff32;
-}
-
-.close svg {
-  width: 20px;
-  height: 20px;
 }
 
 @media (max-width: 640px) {

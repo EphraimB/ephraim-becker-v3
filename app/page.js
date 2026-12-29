@@ -9,6 +9,7 @@ import InterestVisuals from '../components/InterestVisuals';
 import InterestIconSvg from '../components/InterestIconSvg';
 import SocialIconSvg from '../components/SocialIconSvg';
 import SectionHeader from '../components/SectionHeader';
+import CloseButton from '../components/CloseButton';
 
 const getBrandColor = (name) => {
   switch (name.toLowerCase()) {
@@ -215,12 +216,7 @@ export default function AresDashboard() {
               <SectionHeader plain icon={<InterestIconSvg type={activeInterest.id} />}>
                 {activeInterest.title}
               </SectionHeader>
-              <button 
-                onClick={() => setActiveInterest(null)}
-                className="hud-btn custom-close-btn interest-modal-close"
-              >
-                [ ✕ CLOSE DECK ]
-              </button>
+              <CloseButton label="Close interest" onClick={() => setActiveInterest(null)} />
             </div>
 
             {/* Modal Scrollable Body */}
@@ -358,9 +354,7 @@ export default function AresDashboard() {
             <div className="lightbox-label" style={{ color: activeInterest?.themeColor || '#00d2ff' }}>
               {interestLightboxImg.label || 'Photo'}
             </div>
-            <button className="hud-btn lightbox-close-btn" onClick={() => setInterestLightboxImg(null)}>
-              [ CLOSE ]
-            </button>
+            <CloseButton label="Close photo" onClick={() => setInterestLightboxImg(null)} />
           </div>
           <div className="lightbox-stage" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox-image-box" style={{ borderColor: activeInterest?.themeColor || '#00d2ff' }}>

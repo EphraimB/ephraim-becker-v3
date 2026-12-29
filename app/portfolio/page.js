@@ -11,6 +11,7 @@ import ContextualBar from './ContextualBar';
 import ArchiveProject from './ArchiveProject';
 import FeaturedProjects from './FeaturedProjects';
 import SectionHeader from '../../components/SectionHeader';
+import CloseButton from '../../components/CloseButton';
 import useArchiveViewMotion from './useArchiveViewMotion';
 
 
@@ -304,12 +305,7 @@ export default function PortfolioDome() {
                   </span>
                 )}
               </div>
-              <button
-                onClick={closeProject}
-                className="hud-btn portfolio-modal-close" ref={dialogClose}
-              >
-                [ ✕ CLOSE ARCHIVE ]
-              </button>
+              <CloseButton label="Close project" onClick={closeProject} ref={dialogClose} />
             </div>
 
             {/* Modal Scrollable Body */}
@@ -534,12 +530,7 @@ export default function PortfolioDome() {
                 <span className="lightbox-label" role="status" aria-atomic="true">
                   Screenshot {lightboxIndex + 1} of {lightboxImages.length}
                 </span>
-                <button
-                  onClick={closeLightbox}
-                  className="hud-btn lightbox-close-btn" ref={lightboxClose}
-                >
-                  [ ✕ CLOSE SCREEN ]
-                </button>
+                <CloseButton label="Close screenshot" onClick={closeLightbox} ref={lightboxClose} />
               </div>
 
               {/* Lightbox Stage (Image & Slide Arrows) */}

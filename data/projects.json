@@ -11,6 +11,7 @@
     "finished": "2024-12-24",
     "status": "Finished",
     "image": "/projects/budgeting-screenshot.webp",
+    "featured": { "order": 3, "image": "/projects/budgeting-screenshot.webp" },
     "links": [
       {
         "src": "https://github.com/EphraimB/budgeting",
@@ -147,6 +148,7 @@
       "/projects/galaxy-life-3.webp",
       "/projects/galaxy-life-4.webp"
     ],
+    "featured": { "order": 1, "image": "/projects/galaxy-life-4.webp", "award": "1st Place for UI Design" },
     "links": [
       {
         "src": "https://github.com/EphraimB/galaxy-life",
@@ -206,6 +208,7 @@
       "/projects/biking-forecast-11.webp",
       "/projects/biking-forecast-12.webp"
     ],
+    "featured": { "order": 2, "image": "/projects/biking-forecast-3.webp" },
     "links": [
       {
         "src": "https://github.com/EphraimB/biking-forecast",

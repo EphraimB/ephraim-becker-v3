@@ -11,7 +11,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "Technology is my ultimate sandbox! I am deeply fascinated by the design of graphical user interfaces (GUIs) that bring code to life visually, and I am equally passionate about looking forward to futuristic gadgets and the latest consumer tech. Explore each detailed section in the other slides using the buttons.",
+        "content": "I love designing the part of software people actually see and use. I also love imagining the gadgets we'll be using next.",
         "svgType": "tech_overview",
         "ctaButtons": [
           {
@@ -26,12 +26,12 @@
       },
       {
         "label": "GUI",
-        "content": "I got into technology because graphical user interfaces (GUIs) completely fascinated me! The idea of designing responsive, visual operating decks led me directly into coding. It's an amazing feeling to build entirely new digital environments and interactive software from scratch. Now, I apply that same design passion to building custom frontend decks like the Ares City OS!",
+        "content": "Graphical interfaces are the reason I started coding. They completely fascinated me, and I wanted to design my own.\n\nIt's an amazing feeling to build a whole digital environment from scratch. Ares City OS, the city you're exploring right now, is one of mine.",
         "svgType": "tech_gui"
       },
       {
         "label": "Gadgets",
-        "content": "Beyond software interfaces, I am deeply passionate about futuristic hardware and pioneering gadgets! I always look forward to exploring the latest and greatest consumer tech, next-generation mobile devices, holographic displays, and experimental wearables. Keeping pace with cutting-edge tech innovations inspires me to think about what is possible tomorrow and fuels my drive to incorporate forward-looking concepts directly into my computer science work.",
+        "content": "Holographic displays, experimental wearables, the next generation of phones: I always want to see what's coming.\n\nNew gadgets get me thinking about what could be possible tomorrow, and I like working those ideas into my own computer science projects.",
         "svgType": "tech_gadgets"
       }
     ]
@@ -48,7 +48,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "I am deeply inspired by the boundless imagination of science fiction and fantasy cinematic universes! For me, sci-fi is a gateway to imagining the next big thing—where high-tech gadgets and advanced user interfaces on screen directly fuel my passion for coding real-world systems. Meanwhile, fantasy worlds capture my heart with their magic, rich storytelling, and legendary journeys. A masterpiece like Back to the Future perfectly bridges both worlds, combining time-traveling science fiction gadgetry with the whimsical magic of timeline shifts and destiny! Explore each detailed realm in the other slides using the buttons.",
+        "content": "Sci-fi gets me imagining the next big thing, and fantasy pulls me in with magic and great stories. Back to the Future gives me both.",
         "svgType": "scifi_overview",
         "ctaButtons": [
           {
@@ -63,12 +63,12 @@
       },
       {
         "label": "Sci-fi",
-        "content": "Sci-Fi is where my tech and design interest runs wild! I love watching legendary space operas and futuristic movies to imagine the next generation of user interfaces and hardware. From the iconic, highly structured LCARS terminal screens in Star Trek, to the floating blue holograms, lightsabers, and stormtrooper lasers in Star Wars, and even the sleek, talking J.A.R.V.I.S. holographic system in Iron Man, these cinematic creations inspire me. Similarly, Back to the Future's customized time-traveling DeLorean, Doc Brown's legendary Flux Capacitor, and the wild mechanics of temporal displacement fuel my love for futuristic hardware!",
+        "content": "When I watch sci-fi, I pay attention to the screens. The LCARS panels in Star Trek, the blue holograms in Star Wars and J.A.R.V.I.S. in Iron Man all make me imagine what real interfaces could become.\n\nI love the hardware too: lightsabers, the time-traveling DeLorean and, of course, Doc Brown's Flux Capacitor.",
         "svgType": "scifi_detailed"
       },
       {
         "label": "Fantasy",
-        "content": "While sci-fi is driven by high-tech logic, fantasy captured my imagination through pure wonder and rich storytelling! Masterpieces like Harry Potter and The Lord of the Rings depict detailed worlds filled with deep history, magic, and legendary quests of self-discovery. These cinematic masterpieces tell exceptionally good stories, reminding me of the importance of narrative. Even Back to the Future functions as a beautiful storybook adventure—where the 'magic' of changing history, family destiny, and Doc Brown's whimsical inventions remind us of the emotional resonance in building premium user experiences.",
+        "content": "Harry Potter and The Lord of the Rings take me into worlds full of history, magic and quests. They also tell exceptionally good stories.\n\nEven Back to the Future feels like a storybook adventure to me, with a family's destiny at stake. It reminds me that the things I build should make people feel something too.",
         "svgType": "fantasy_detailed"
       }
     ]
@@ -85,7 +85,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "Music is the emotional pulse of my life! My musical journey truly began with my transition to Reform Judaism, where the powerful tradition of singing prayers aloud first captured my heart. This spiritual path introduced me to the majestic, professional sound of the pipe organ, and ignited my love for rich pop storytelling like Taylor Swift and Noah Kahan. Beyond listening, music is interactive—fueling my passion for performing karaoke and singing in choirs. Explore each dimension in the other slides using the buttons.",
+        "content": "My love of music began with Reform Judaism, where prayers are sung out loud. Now I sing too, at karaoke and in choirs.",
         "svgType": "music_overview",
         "ctaButtons": [
           {
@@ -100,12 +100,12 @@
       },
       {
         "label": "Organs & artists",
-        "content": "My transition to Reform Judaism opened my eyes to music's power. Unlike the quiet prayers of Orthodox traditions, Reform temples sing everything, introducing me to the grand pipe organ for the very first time with its exceptionally professional sound, mechanical complexity, and rich, hall-filling acoustics! Later, I fell in love with Taylor Swift for her dramatic, emotionally raw pop storytelling. Looking for more relatable music, I asked ChatGPT for recommendations and fell in love with Noah Kahan, particularly the song \"Someone Like You\" on his \"I Was / I Am\" album, which speaks deeply to my own journey.",
+        "content": "The first time I heard a pipe organ was at a Reform temple. Unlike the quiet prayers of Orthodox tradition, everything there was sung, and the organ filled the hall.\n\nLater, I fell for Taylor Swift's dramatic, emotional storytelling. Then I asked ChatGPT for music I could relate to more and found Noah Kahan. His song \"Someone Like You\" speaks deeply to my own journey.",
         "svgType": "music_artists"
       },
       {
         "label": "Vocal & choir",
-        "content": "I decided to take my love for music further and make it active! After a temple friend invited me to a local karaoke group, I discovered the sheer joy of vocal performance, singing along to my favorite pop and folk tracks. This passion led me directly into choir singing, where blending voices in harmony creates a powerful communal bond. I even challenged myself by taking a chorale class at Adelphi University to refine my vocal technique, learn structured sight-reading, and perform classical choral literature!",
+        "content": "A friend from temple invited me to a karaoke group, and I discovered how much I love to sing.\n\nThat led me to choir, where everyone's voices blend in harmony. I even took a chorale class at Adelphi University to refine my technique, learn sight-reading and perform classical choral pieces.",
         "svgType": "music_vocals",
         "embed": "youtube_playlist"
       }
@@ -123,7 +123,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "Biking represents the ultimate power of self-reliance and daily challenge in my life! While it's not simply my favorite leisure activity, it is far more fun and engaging than sitting in public transit or having someone drive me. Biking puts me in full, independent control of my journey. What started as a quest on Google Maps for a faster commute to Adelphi University transformed into a daily, all-weather test of endurance and distance. Explore each dimension of my cycling journey in the other slides using the buttons.",
+        "content": "Biking puts me in control of my own journey. It started as a faster way to get to Adelphi University and became a daily challenge.",
         "svgType": "biking_overview",
         "ctaButtons": [
           {
@@ -138,12 +138,12 @@
       },
       {
         "label": "Time & routing",
-        "content": "The core of biking for me is absolute independence and time-efficiency! It began when I was mapping out public transportation routes to Adelphi University on Google Maps. I was astonished to see that cycling there would save me a full half hour over public transit, completing the trip in just 45 minutes! Biking liberates me from rigid transit schedules and relying on others to drive me. Being in full control of my speed and navigation is incredibly empowering—especially when catching a fast, exhilarating tailwind!",
+        "content": "Biking to Adelphi University takes 45 minutes, a full half hour less than public transit. I found that out while planning transit routes on Google Maps, and I was astonished.\n\nNow I don't have to follow a transit schedule or rely on someone to drive me. I set my own speed and route, and catching a fast tailwind feels amazing.",
         "svgType": "biking_routing"
       },
       {
         "label": "Endurance",
-        "content": "At first, I didn't think I could manage to bike to campus every single weekday. But a friend inspired me to push past my self-imposed limits and commit to it every day—no matter what. Since then, I've embraced the challenge, riding consistently even in the pouring rain and slogging against powerful headwind currents. Over time, this daily discipline expanded my limits, inspiring me to tackle much longer distances. I even tested myself by biking over 2 hours one way to see if I could get to Manhattan, and I did it a few times with no problem round trip, proving that any weather or mileage barrier can be conquered!",
+        "content": "I've biked to Manhattan and back a few times. It's more than two hours each way.\n\nAt first, I didn't think I could even bike to campus every weekday. Then a friend inspired me to commit to it, no matter what. Now I ride through pouring rain and strong headwinds.",
         "svgType": "biking_endurance"
       }
     ]
@@ -160,7 +160,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "Flag football represents a thrilling intersection of team strategy, structured play, and social inclusion! I first got into the sport by watching YouTube videos showing how much fun people have playing it. Every single position and action makes a difference on the field. Because the game has highly structured rules and clear social scripts, it provides an environment where I can easily follow, understand, and connect with others. Explore the strategic and playmaker dimensions of my flag football journey in the other slides using the buttons.",
+        "content": "I got into flag football by watching YouTube videos of people having fun with it. The rules are clear, and everyone on the field makes a difference.",
         "svgType": "football_overview",
         "ctaButtons": [
           {
@@ -175,12 +175,12 @@
       },
       {
         "label": "Playmaker & thrills",
-        "content": "There is a unique thrill in executing plays and making an impact! I feel a huge rush making a nice catch and having my teammates get excited and celebrate with me. On defense, intercepting a pass brings an incredible thrill. It is a highly structured sport where everyone makes a difference, and we can directly help teammates out—whether by running route scripts or blocking for them on the field. Flag football provides clear rules and social scripts that allow me to communicate and fit in very well without social struggles.",
+        "content": "I make a nice catch, and my teammates get excited and celebrate with me. It's a huge rush. So is intercepting a pass on defense.\n\nI can also help by running a route or blocking for a teammate. The rules and social scripts are clear, so I can communicate and fit in without social struggles.",
         "svgType": "football_playmaker"
       },
       {
         "label": "Huddles & team strategy",
-        "content": "The ultimate power of flag football lies in team unity! Strategizing in huddles and being \"all in it together as a team\" makes me feel deeply included and valued. We operate in sync, discussing tactics, calling play scripts, and working as one cohesive unit to execute. Everyone has a specific role, yet we succeed only when we support one another, turning the playbook into a powerful platform for active collaboration and shared success.",
+        "content": "In the huddle, I feel included and valued. We talk through tactics, call the play and work as one team to make it happen.\n\nEveryone has a specific role, but we only succeed when we support one another. Being \"all in it together as a team\" is what makes flag football so powerful for me.",
         "svgType": "football_huddles"
       }
     ]
@@ -197,7 +197,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "Exploring the unknown and seeking cultural discovery defines my travel aspirations! I love traveling because I want to explore new places that I have never seen before, discovering what their geography and culture are like. I want to break free from being stuck in the busy New York City area all the time. While I can't afford to travel right now, the dream of discovery fuels my forward momentum. Discover my travel aspirations and future relocation plans in the other slides using the buttons.",
+        "content": "I want to explore places I've never seen and discover what they're like. I can't afford to travel right now, but the dream keeps me moving forward.",
         "svgType": "traveling_overview",
         "ctaButtons": [
           {
@@ -212,12 +212,12 @@
       },
       {
         "label": "Geography & culture",
-        "content": "For me, traveling is about expanding horizons! I want to explore entirely new environments, understanding their unique local geography, physical landscapes, and rich cultural stories. Being stuck in the NYC area all the time feels limiting, and I yearn to discover new cities and scenery first-hand. Even though I cannot afford to travel right now due to financial constraints, my passion for mapping out new geographical locations and imagining their culture remains a powerful inspiration.",
+        "content": "I want to see new cities and scenery for myself, and learn about the landscapes and cultures that make each place different.\n\nBeing in the New York City area all the time feels limiting. I can't afford to travel right now, so I map out new places and imagine what life is like there.",
         "svgType": "traveling_geography"
       },
       {
         "label": "Relocation plans",
-        "content": "My long-term goal is to establish a home in a more peaceful environment! I don't like NYC so much because of how incredibly busy, crowded, and fast-paced it is. Once I graduate from college and secure a job in my computer science field, I hope to relocate permanently to a less busy, more serene place where I can enjoy spatial independence and a calmer way of life.",
+        "content": "I want to make my home somewhere peaceful. New York City is too busy, crowded and fast-paced for me.\n\nOnce I graduate and get a job in computer science, I hope to move away for good. I'm looking forward to more space, more quiet and a calmer way of life.",
         "svgType": "traveling_relocation"
       }
     ]
@@ -234,7 +234,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "Embracing neurodiversity has transformed my understanding of my cognitive wiring. Throughout my life, I wondered why I felt so different and misunderstood, but learning about cognitive variations has unlocked a journey of self-discovery and acceptance. Explore the core dimensions of my neurodiversity journey in the other slides using the buttons.",
+        "content": "Throughout my life, I wondered why I felt so different and misunderstood. Learning about neurodiversity helped me understand how my mind works and accept myself.",
         "svgType": "neuro_overview",
         "ctaButtons": [
           {
@@ -253,17 +253,17 @@
       },
       {
         "label": "Friendship & energy",
-        "content": "For neurotypicals looking at this: autistic people do not \"not care about other people\"—we simply socialize and form friendships differently! Our energy levels fluctuate and are not the same every single day. Socializing drains our social battery heavily. When we withdraw or need space, it is not due to a lack of interest or care, but is instead about managing intense sensory input, coping with a fully drained battery, or needing quiet rest to recover.",
+        "content": "For neurotypicals reading this: autistic people do care about other people. We simply socialize and form friendships differently.\n\nOur energy isn't the same every day, and socializing drains our social battery heavily. When we withdraw or need space, it isn't from a lack of interest or care. We may be managing intense sensory input or need quiet rest to recover.",
         "svgType": "neuro_friendship"
       },
       {
         "label": "Double empathy & stigma",
-        "content": "A major key to self-acceptance is double empathy—the reality that autistic individuals communicate and empathize very easily and naturally with other autistic peers, just as allistic (non-autistic) individuals do with their own allistic peers. Growing up in old-school traditional values that had no room for neurodiversity, my perception was temporarily skewed, making me view other autistic people as less socially capable when that is not the case. Unlearning these stigmas has taught me we are fully capable of rich socialization on our own terms.",
+        "content": "Autistic people communicate and empathize easily with other autistic people, just as allistic (non-autistic) people do with each other. Understanding this idea, called double empathy, has been key to accepting myself.\n\nI grew up with old-school traditional values that had no room for neurodiversity. For a time, I saw other autistic people as less socially capable. That isn't true. Unlearning that stigma taught me that we can socialize fully on our own terms.",
         "svgType": "neuro_empathy"
       },
       {
         "label": "Burnout & learning",
-        "content": "Discovering concepts like autistic burnout (severe physical and mental exhaustion caused by masking and sensory overload) and unique learning differences has been life-changing. I now recognize that autism is a natural cognitive variation (neurotype) rather than a pathology or disability. Embracing these insights allows me to honor my specific learning style and prioritize authentic recovery and rest.",
+        "content": "Learning about autistic burnout was life-changing. It's severe physical and mental exhaustion caused by masking and sensory overload.\n\nI've also discovered learning differences, and I now see autism as a natural cognitive variation rather than a pathology or disability. That helps me honor the way I learn and prioritize real rest and recovery.",
         "svgType": "neuro_burnout"
       }
     ]
@@ -280,7 +280,7 @@
     "slides": [
       {
         "label": "Overview",
-        "content": "Trains are a massive passion of mine! I love the mechanical engineering, rich history, and intricate operations of passenger rail systems. From the vast underground grid of the New York City Subway to the high-speed regional lines of the LIRR and the long-distance adventures of Amtrak, rail transit represents the ultimate system in motion. Explore the specific dimensions of my railfanning passion and passenger journeys in the other slides!",
+        "content": "I love everything about trains: the engineering, the history and the way the whole system moves. That goes for the NYC Subway, the LIRR and Amtrak.",
         "svgType": "trains_overview",
         "ctaButtons": [
           {
@@ -295,14 +295,14 @@
       },
       {
         "label": "MTA & LIRR",
-        "content": "I know the NYC Subway and LIRR systems like the back of my hand! I have memorized almost every single stop across all three MTA connection systems that feed into NYC. I can easily identify the structural and electrical differences between train models like the R160, R211, M7, M9, and others. The automated station announcements are incredibly satisfying, and the unique alternating-current propulsion sounds from the traction motors are absolutely addicting to listen to!",
+        "content": "I've memorized almost every stop on all three MTA systems that feed into New York City. I can also easily tell train models apart, including the R160, R211, M7 and M9.\n\nThen there are the sounds. The automated announcements are incredibly satisfying, and the hum of the traction motors is absolutely addicting.",
         "svgType": "trains_mta",
         "embed": "youtube_playlist",
         "embedUrl": "https://www.youtube.com/embed/videoseries?list=PL3IqUVH23uWyjWCg3D4dGSE_HmH0gx-2i"
       },
       {
         "label": "Amtrak adventure",
-        "content": "For me, the journey itself is the destination! To prove it, I chose to take a long-distance Amtrak train ride all the way from NY Penn Station to Deerfield Beach, Florida instead of taking a quick commercial flight—simply for the pure thrill and relaxation of watching the eastern seaboard scenery roll past. Traveling by rail let me experience the unique sights, sounds, and spatial geography of the country first-hand!",
+        "content": "I took Amtrak all the way from New York Penn Station to Deerfield Beach, Florida. A flight would have been quicker, but I wanted the train ride.\n\nI relaxed and watched the East Coast roll past, taking in the sights and sounds of the country. For me, the journey itself is the destination.",
         "svgType": "trains_amtrak",
         "image": "/assets/images/amtrak-deerfield-beach.jpg",
         "imageLabel": "Amtrak terminal at Deerfield Beach",

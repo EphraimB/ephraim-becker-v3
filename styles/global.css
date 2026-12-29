@@ -1448,8 +1448,8 @@ button.city-pill:focus-visible {
 }
 
 .interest-desc-text {
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
   min-height: 80px;
@@ -1457,9 +1457,11 @@ button.city-pill:focus-visible {
 }
 
 .interest-slide-content {
-  display: block;
+  max-width: 36em;
   margin-bottom: 8px;
 }
+
+.interest-slide-content p + p { margin-top: 0.85em; }
 
 .interest-back-row {
   display: flex;

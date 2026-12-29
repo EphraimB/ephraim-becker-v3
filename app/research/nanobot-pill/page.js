@@ -365,7 +365,7 @@ export default function NanobotPillDetails() {
         return (
           <div className="viewport-relative-wrapper">
             <img 
-              src="/assets/images/bci/bci_ingestion.png" 
+              src="/assets/images/bci/bci_ingestion.webp" 
               alt="BCI Ingestion Background" 
               className="viewport-overlay-bg viewport-bg-opacity-60"
             />
@@ -384,7 +384,7 @@ export default function NanobotPillDetails() {
         return (
           <div className="viewport-relative-wrapper">
             <img 
-              src="/assets/images/bci/bci_uptake.png" 
+              src="/assets/images/bci/bci_uptake.webp" 
               alt="BCI Uptake Background" 
               className="viewport-overlay-bg viewport-bg-opacity-60"
             />
@@ -403,7 +403,7 @@ export default function NanobotPillDetails() {
         return (
           <div className="viewport-relative-wrapper">
             <img 
-              src="/assets/images/bci/bci_adaptation.png" 
+              src="/assets/images/bci/bci_adaptation.webp" 
               alt="BCI Adaptation Background" 
               className="viewport-overlay-bg viewport-bg-opacity-55"
             />
@@ -426,7 +426,7 @@ export default function NanobotPillDetails() {
         return (
           <div className="viewport-relative-wrapper">
             <img 
-              src="/assets/images/bci/bci_assembly.png" 
+              src="/assets/images/bci/bci_assembly.webp" 
               alt="BCI Assembly Background" 
               className="viewport-overlay-bg viewport-bg-opacity-60"
             />
@@ -453,14 +453,14 @@ export default function NanobotPillDetails() {
               <img 
                 src={
                   activeScenario === 'productivity' 
-                    ? '/assets/images/bci/bci_productivity.png' 
+                    ? '/assets/images/bci/bci_productivity.webp' 
                     : activeScenario === 'entertainment' 
-                    ? '/assets/images/bci/bci_entertainment.png' 
+                    ? '/assets/images/bci/bci_entertainment.webp' 
                     : activeScenario === 'telepathy'
-                    ? '/assets/images/bci/bci_telepathy.png'
+                    ? '/assets/images/bci/bci_telepathy.webp'
                     : activeScenario === 'memories'
-                    ? '/assets/images/bci/bci_memories.png'
-                    : '/assets/images/bci/bci_traverse.png'
+                    ? '/assets/images/bci/bci_memories.webp'
+                    : '/assets/images/bci/bci_traverse.webp'
                 } 
                 alt={`Martian BCI OS - ${activeScenario}`} 
                 className="viewport-parallax-bg"
@@ -615,12 +615,12 @@ export default function NanobotPillDetails() {
               <img 
                 src={
                   activeSuperhumanScenario === 'autoRaze' 
-                    ? '/assets/images/bci/bci_autoraze.png' 
+                    ? '/assets/images/bci/bci_autoraze.webp' 
                     : activeSuperhumanScenario === 'antiAging' 
-                    ? '/assets/images/bci/bci_antiaging.png' 
+                    ? '/assets/images/bci/bci_antiaging.webp' 
                     : activeSuperhumanScenario === 'pharmacy'
-                    ? '/assets/images/bci/bci_pharmacy.png'
-                    : '/assets/images/bci/bci_adaptation.png'
+                    ? '/assets/images/bci/bci_pharmacy.webp'
+                    : '/assets/images/bci/bci_adaptation.webp'
                 } 
                 alt={`Martian BCI OS - ${activeSuperhumanScenario}`} 
                 className="viewport-parallax-bg"

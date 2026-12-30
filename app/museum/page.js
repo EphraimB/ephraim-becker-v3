@@ -127,6 +127,9 @@ export default function AresMuseum() {
             <p>
               Then I checked the math, refined the navigation and customized the colors to keep a hand-crafted feel.
             </p>
+            <p>
+              The slates in the Portfolio Archives show how I made each project: a <span className="highlight-amber">hand</span> means I made it by hand, and a <span className="highlight-cyan">spark</span> means I made it with AI.
+            </p>
           </div>
         </div>
 

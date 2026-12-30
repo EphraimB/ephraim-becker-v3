@@ -4,16 +4,14 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import PROJECTS from '../../data/projects.json';
-import { filterProjects, interpretPortfolioQuery } from '../../lib/portfolio-search';
-import { usePortfolioCriteria } from '../../lib/use-portfolio-criteria';
+import { filterProjects, marks } from '../../lib/portfolio-search';
+import { updatePortfolioCriteria, usePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import './styles.css';
-import ContextualBar from './ContextualBar';
-import ArchiveProject from './ArchiveProject';
-import FeaturedProjects from './FeaturedProjects';
+import MakersMark from './MakersMark';
+import SlateRack from './SlateRack';
 import SectionHeader from '../../components/SectionHeader';
 import CloseButton from '../../components/CloseButton';
 import ActionIcon from '../../components/ActionIcon';
-import useArchiveViewMotion from './useArchiveViewMotion';
 
 
 function LinkedProject({ onSelect }) {
@@ -28,35 +26,6 @@ function LinkedProject({ onSelect }) {
   }, [projectId, onSelect]);
 
   return null;
-}
-
-function useArchiveSortMotion(sort, view) {
-  const grid = useRef(null);
-  const previous = useRef(null);
-
-  useLayoutEffect(() => {
-    const width = grid.current.clientWidth;
-    const cards = new Map([...grid.current.querySelectorAll('[data-archive-project]')].map((card) =>
-      [card.dataset.archiveProject, { card, x: card.offsetLeft, y: card.offsetTop }]
-    ));
-    const before = previous.current;
-    previous.current = { sort, view, width, cards };
-    if (!before || before.sort === sort || before.view !== view || before.width !== width ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const animations = [];
-    for (const [id, { card, x, y }] of cards) {
-      const start = before.cards.get(id);
-      if (!start || (start.x === x && start.y === y)) continue;
-      animations.push(card.animate(
-        [{ translate: `${start.x - x}px ${start.y - y}px` }, { translate: '0 0' }],
-        { duration: 240, easing: 'cubic-bezier(.22,.75,.28,1)' },
-      ));
-    }
-    return () => animations.forEach((animation) => animation.cancel());
-  });
-
-  return grid;
 }
 
 export default function PortfolioDome() {
@@ -196,26 +165,8 @@ export default function PortfolioDome() {
   }
 
   const criteria = usePortfolioCriteria();
-  const interpreted = interpretPortfolioQuery(criteria.query);
-  const sortedProjects = filterProjects(criteria, interpreted);
-  const activeSort = criteria.archiveSort ?? interpreted.sort ?? criteria.sort;
-  const grid = useArchiveSortMotion(activeSort, criteria.archiveView);
-  useArchiveViewMotion(grid, criteria.archiveView);
-  const filterKey = JSON.stringify([criteria.facets, criteria.years, criteria.from, criteria.to]);
-  const previousFilters = useRef(filterKey);
-  const refined = Boolean(criteria.query.trim() || criteria.facets.length || criteria.years.length ||
-    criteria.from || criteria.to);
-
-  useEffect(() => {
-    if (previousFilters.current === filterKey) return;
-    previousFilters.current = filterKey;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const animation = grid.current.animate([{ opacity: .72 }, { opacity: 1 }], {
-      duration: 180,
-      easing: 'ease-out',
-    });
-    return () => animation.cancel();
-  }, [filterKey, grid]);
+  const entries = filterProjects(criteria);
+  const query = criteria.query.trim();
 
   function openProject(project, trigger) {
     opener.current = trigger;
@@ -236,43 +187,31 @@ export default function PortfolioDome() {
       {/* Bubbly floating content area */}
       <div className={`walking-content-container ${transitState} portfolio-content-container`}>
 
-        <div className="bubbly-panel portfolio-info-panel" tabIndex={-1}>
-          <SectionHeader plain icon="archive">Holographic Project Archives</SectionHeader>
-          <p className="portfolio-info-text">
-            Explore the projects I’ve made, from a calculator app in high school to a 3D space simulator. Use the search icon at the top to find one.
-          </p>
+        <div className="portfolio-info-panel" tabIndex={-1}>
+          <SectionHeader plain icon="archive">Project slates</SectionHeader>
+          <p className="portfolio-info-text">Pull a slate out of the rack for a peek.</p>
+          <ul className="mark-legend" aria-label="Maker’s marks">
+            <li><MakersMark made="hand" /> By hand</li>
+            <li><MakersMark made="ai" /> With AI</li>
+          </ul>
         </div>
 
-        {!refined && <FeaturedProjects onOpen={openProject} />}
+        <p className={`portfolio-result-count ${query ? '' : 'portfolio-result-count--quiet'}`} role="status">
+          {entries.length} {entries.length === 1 ? 'project' : 'projects'}{query && ` matching “${query}”`}
+        </p>
 
-        <div className="portfolio-results-header">
-          <SectionHeader icon="projects">{refined ? 'Matching projects' : 'All projects'}</SectionHeader>
-          <p className="portfolio-result-count" role="status">
-            {sortedProjects.length} {sortedProjects.length === 1 ? 'project' : 'projects'}{criteria.query.trim() && ` matching “${criteria.query.trim()}”`}
-          </p>
-        </div>
+        <SlateRack criteria={criteria} entries={entries} onOpen={openProject} />
 
-        <div className="portfolio-grid-deck" data-archive-view={criteria.archiveView} ref={grid}>
-          {sortedProjects.length === 0 ? (
-            <div className="portfolio-empty-state">
-              <span className="portfolio-empty-icon">🛰️</span>
-              <h3 className="portfolio-empty-title">No projects found</h3>
-              <p className="portfolio-empty-desc">
-                Try another search or choose Clear All under Filters.
-              </p>
-            </div>
-          ) : (
-            sortedProjects.map((entry, index) => (
-              <ArchiveProject key={entry.project.id} entry={entry} index={index}
-                view={criteria.archiveView} onOpen={openProject} />
-            ))
-          )}
-        </div>
+        {entries.length === 0 && (
+          <div className="portfolio-empty-state">
+            <span className="portfolio-empty-icon">🛰️</span>
+            <h3 className="portfolio-empty-title">No slates found</h3>
+            <p className="portfolio-empty-desc">I don’t have a slate for that. Try another search, or look through the whole rack.</p>
+            <button type="button" className="slate-action" onClick={() => updatePortfolioCriteria({})}>Show every slate</button>
+          </div>
+        )}
 
       </div>
-
-      <ContextualBar criteria={criteria} activeSort={activeSort} resultCount={sortedProjects.length}
-        disabled={Boolean(activeProject)} />
 
       {/* FULL-SCREEN IMMERSIVE HOLOGRAPHIC MODAL OVERLAY */}
       {activeProject && (
@@ -300,9 +239,9 @@ export default function PortfolioDome() {
             <div className="portfolio-modal-header">
               <div className="portfolio-modal-title-bar">
                 <SectionHeader plain icon="archive" as="p">{activeProject.category}</SectionHeader>
-                {activeProject.vibeCoded && (
-                  <span className="badge-vibe-coded badge-vibe-coded--aligned">
-                    🤖 VIBE CODED WITH AI
+                {marks[activeProject.made] && (
+                  <span className="modal-mark">
+                    <MakersMark made={activeProject.made} /> {marks[activeProject.made].label}
                   </span>
                 )}
               </div>

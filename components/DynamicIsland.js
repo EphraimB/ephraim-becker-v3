@@ -12,11 +12,12 @@ import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfo
 const tipKey = 'ares-destination-tip-dismissed';
 const searchPlaceholder = 'Search projects...';
 
-function DirectionsIcon() {
+function SignpostIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55"
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M11 2.8a1.4 1.4 0 0 1 2 0l8.2 8.2a1.4 1.4 0 0 1 0 2L13 21.2a1.4 1.4 0 0 1-2 0L2.8 13a1.4 1.4 0 0 1 0-2L11 2.8Z M8 16v-5h8m-3-3 3 3-3 3" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.4v21.2M8.7 22.6h6.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M5.2 2.9h13.3L21.6 5l-3.1 2.1H5.2ZM18.8 8.8H5.5L2.4 10.9 5.5 13h13.3ZM5.2 14.7h13.3l3.1 2.1-3.1 2.1H5.2Z"
+        fill="currentColor" stroke="var(--city-hud-bg)" strokeWidth="1.1" strokeLinejoin="round" paintOrder="stroke" />
     </svg>
   );
 }
@@ -329,8 +330,9 @@ export default function DynamicIsland({ pathname, sectorName }) {
       </div>
       <div ref={directions} className="island-directions">
         <button ref={directionsTrigger} type="button" className="island-directions-button"
-          aria-label="Choose destination" title="Where to?" aria-expanded={pickerOpen} aria-controls={pickerId} onClick={togglePicker}>
-          <DirectionsIcon />
+          aria-expanded={pickerOpen} aria-controls={pickerId} onClick={togglePicker}>
+          <SignpostIcon />
+          <span>Where to?</span>
         </button>
         <nav ref={picker} className="island-picker" id={pickerId} aria-label="Choose a destination"
           data-open={pickerOpen || undefined} inert={!pickerOpen}>
@@ -366,7 +368,7 @@ export default function DynamicIsland({ pathname, sectorName }) {
         </nav>
         {tipVisible && (
           <aside className="island-tip" aria-label="Navigation tip">
-            <span>Use the directions icon to choose a destination.</span>
+            <span>Follow the signpost to explore Ares City.</span>
             <button type="button" className="island-picker-close" aria-label="Dismiss navigation tip" onClick={() => {
               dismissTip();
               directionsTrigger.current?.focus({ preventScroll: true });

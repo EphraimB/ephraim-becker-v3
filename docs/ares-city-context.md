@@ -24,7 +24,7 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 
 - **Citizen Suite** (`/`): Ephraim's home and personal profile, with his biography, social links and interests.
 - **Portfolio Archives** (`/portfolio`): Ephraim's nameplate above a rack of slates, one for each project, cut from the same smoked glass as the control room behind them. The glass is flat, without shine or glow, and cream marks whatever is active. Pulling one out gives a peek, and "See the full project" projects it as a hologram with everything in one view. Shelves group the slates, and maker's marks show whether a project was made by hand, with AI or both.
-- **Ares City Museum** (`/museum`): How the website was designed and built.
+- **Ares City Museum** (`/museum`): Five exhibits, in this order: how the website works, its easter eggs, experiments that didn't stay, its history, and what came before Ares City, going back in time to the first website. Scrolling moves from stop to stop, and the website itself changes to show what each label explains: the real Dynamic Island grows, the signpost opens into a city map, in History one part at a time goes back to its old look, and in Before Ares City the older websites cover the whole page. Nothing points at the background artwork, so it can be replaced.
 
 ---
 
@@ -40,7 +40,7 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 
 - **Pristine & Elegant**: Avoids grungy, industrial, or decaying "low-life cyberpunk" aesthetics. Ares City is a clean, bright, highly successful Martian civilization.
 - **Glassmorphism & Holographics**: Floating translucent panels with subtle backdrops, crisp borders, and soft cyber-luminescent glow lines.
-- **Modern Typography**: High-readability technical fonts (e.g., Outfit, Inter, or Orbitron) that look sleek and futuristic.
+- **Modern Typography**: High-readability technical fonts (e.g., Outfit, Inter, or Orbitron) that look sleek and futuristic. Pages made of longer text, such as the museum, use Atkinson Hyperlegible Next (`--font-reading`).
 - **Layered UI**: Dashboards float above the environment, preserving a beautiful depth-of-field between the UI and the high-fidelity cityscape.
 
 ---

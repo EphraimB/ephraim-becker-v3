@@ -32,7 +32,7 @@ function Leg({ far = false }) {
   );
 }
 
-function Cyclist() {
+export function Cyclist() {
   return (
     <svg className={styles.cyclist} viewBox="0 0 62 58" fill="none" strokeLinecap="round" strokeLinejoin="round">
       <g className={styles.bob}>
@@ -61,7 +61,7 @@ function Cyclist() {
 }
 
 // Both layers of scenery repeat every 240 units, so they can loop without a seam.
-function Skyline() {
+export function Skyline() {
   return (
     <svg className={styles.skyline} width="960" height="64" viewBox="0 0 960 64" fill="none">
       <defs>
@@ -81,7 +81,7 @@ function Skyline() {
   );
 }
 
-function Lane() {
+export function Lane() {
   return (
     <svg className={styles.lane} width="960" height="34" viewBox="0 0 960 34" fill="none">
       <defs>

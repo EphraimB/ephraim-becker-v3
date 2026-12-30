@@ -24,8 +24,10 @@ Write site text in plain, first-person sentences.
 
 ## Things that are easy to miss
 
-- **Adding a sector** takes four changes: the page in `app/`, an entry in `lib/city-navigation.js`, its background, theme and name in `components/ClientLayoutWrapper.js`, and `public/assets/svgs/nav_<icon>.svg`.
-- **The museum describes the site.** When navigation, the clock or the way the site is built changes, update the matching exhibit in `app/museum/page.js`.
+- **Adding a sector** takes five changes: the page in `app/`, an entry with its name and background in `lib/city-navigation.js`, its theme in `components/ClientLayoutWrapper.js`, `public/assets/svgs/nav_<icon>.svg`, and its spot on the museum's map (`mapSpots` in `app/museum/HowItWorks.js`).
+- **The museum describes the site.** When navigation, the clock or the way the site is built changes, update the matching stop in `app/museum/stops.js`. Its How it works and Easter eggs scenes use the site's real header, clock, ride and project data. If the slates' look changes, restyle the copy in `app/museum/how-it-works.css` too. Experiments, History and Before Ares City show old versions, so leave them as they are.
+- **How it works says what something does now.** Why something was replaced belongs in the museum's History, and ideas that were dropped belong in Experiments.
+- **The first website was very personal.** The museum names its topics but never shows its entries, and the budget scenes use made-up amounts. Keep it that way.
 - **Pages are prerendered at build time.** Anything based on the current time or the browser must be set in an effect, as `useMarsTime` does, or it will be stale or cause a hydration mismatch.
 - **Portfolio search and the open shelf live in the URL.** Read them with `usePortfolioCriteria` and change them through the URL, not separate React state, so links and the back button keep working.
 - **Adding a project** only takes an entry in `data/projects.json`; the README lists its slate fields. Set `made` only when it's known how the project was made.

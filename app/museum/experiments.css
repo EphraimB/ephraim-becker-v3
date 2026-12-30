@@ -1,0 +1,220 @@
+/* ================= EXHIBIT 3 (Experiments.js) =================
+   Ideas that didn't stay. Their colors are written out because the current site doesn't use them. */
+
+/* The conversation view */
+[data-scene="ask"] .museum-view[data-here] { filter: brightness(.7); }
+.tried-ask { display: grid; width: min(640px, 92vw); scale: .85; }
+[data-scene="ask"] .tried-ask { opacity: 1; scale: 1; }
+.tried-ask > div {
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: 18px 22px;
+  border: 2.5px solid #c259ff;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .96);
+  color: #080b13;
+  box-shadow: 0 12px 36px #0008, 0 0 25px rgba(194, 89, 255, .25);
+  font: 500 16px/1.5 var(--font-sans);
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity .3s, transform .45s var(--ease-out);
+}
+.tried-ask > [data-past] { transform: translateX(-60px); }
+.tried-ask > [data-now] { opacity: 1; transform: none; }
+.tried-ask b {
+  display: block;
+  margin-bottom: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #0001;
+  font: 700 13px/1.4 var(--font-tech);
+  letter-spacing: .5px;
+}
+.tried-ask ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 0 0;
+  border-top: 1px solid #0001;
+  list-style: none;
+}
+.tried-ask li {
+  padding: 7px 15px;
+  border: 1px solid #c259ff;
+  border-radius: 20px;
+  background: rgba(194, 89, 255, .12);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+[data-scene="ask"] .tried-ask [data-now] li:first-child { animation: tried-pick 1s 1.7s both; }
+@keyframes tried-pick {
+  40% { scale: 1.12; background: #c259ff; color: #fff; }
+  60% { scale: .94; }
+  100% { background: #c259ff; color: #fff; }
+}
+
+/* The neurodiversity park */
+[data-scene="park"] .museum-view[data-here] { filter: none; animation: museum-breathe 6s ease-in-out infinite; }
+
+/* The Research Lab's pill */
+.tried-lab {
+  width: min(720px, 94vw);
+  height: min(47vh, 430px);
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 240, 255, .45);
+  border-radius: 14px;
+  background: #04060c;
+  box-shadow: 0 18px 60px #000b, 0 0 30px rgba(0, 240, 255, .16);
+  scale: .8;
+}
+[data-scene="lab"] .tried-lab { opacity: 1; scale: 1; }
+.tried-lab figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s; }
+.tried-lab figure[data-now] { opacity: 1; }
+.tried-lab img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transition: scale 5s linear; }
+.tried-lab [data-now] img { scale: 1.1; }
+.tried-lab figcaption {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(4, 6, 12, .8);
+  color: #00f0ff;
+  font: 700 14px/1.4 monospace;
+}
+.tried-lab ul {
+  position: absolute;
+  inset: auto 0 9%;
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 24px);
+  padding: 0;
+  list-style: none;
+}
+.tried-lab li {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  background: rgba(4, 6, 12, .8);
+  opacity: 0;
+}
+.tried-lab li svg {
+  width: 42px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-stage="free"] .tried-lab li { animation: tried-dissolve 2s .7s both; }
+[data-stage="free"] .tried-lab li:nth-child(2) { animation-delay: 1.25s; }
+[data-stage="free"] .tried-lab li:nth-child(3) { animation-delay: 1.8s; }
+@keyframes tried-dissolve {
+  0% { opacity: 1; }
+  35% { opacity: 1; scale: 1.12; filter: none; }
+  100% { opacity: 0; scale: 1.5; filter: blur(9px); }
+}
+
+/* The homepage that noticed you. The glow is where the mouse would be. */
+.tried-noticing {
+  width: min(740px, 94vw);
+  border: 1px solid rgba(0, 240, 255, .25);
+  border-radius: 14px;
+  background: rgba(6, 10, 20, .9);
+  font: 14px/1.5 var(--font-sans);
+  scale: .85;
+}
+[data-scene="noticing"] .tried-noticing { opacity: 1; scale: 1; }
+.tried-noticing > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 14px 18px;
+  padding: 20px;
+}
+.tried-noticing [data-part] {
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 10px;
+  background: #04060c;
+  transition: scale .45s var(--ease-out), opacity .45s, border-color .45s, box-shadow .45s, background .45s;
+}
+.tried-noticing[data-noticing] [data-part] { opacity: .55; }
+.tried-noticing [data-part][data-noticed] {
+  z-index: 1;
+  border-color: #00f0ff;
+  background: #0a2029;
+  box-shadow: 0 8px 26px rgba(0, 240, 255, .28);
+  opacity: 1;
+  scale: 1.09;
+}
+.tried-citizen {
+  grid-row: span 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 14px 10px;
+  color: #fff;
+  font: 13px/1.5 monospace;
+  text-align: center;
+}
+.tried-citizen img { width: 104px; height: 104px; border-radius: 8px; object-fit: cover; }
+.tried-citizen em { color: #00f0ff; font-style: normal; }
+.tried-biography { padding: 12px 15px; color: #dfe8f2; }
+.tried-biography h3 { color: #00f0ff; font: 700 12.5px/1.6 var(--font-tech); }
+.tried-interests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tried-interests div { display: grid; align-content: end; height: 84px; padding: 9px; font-size: 13.5px; line-height: 1.2; }
+.tried-noticing > i {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 18%, rgba(0, 240, 255, .55) 35%, transparent 72%);
+  translate: var(--look-x, 300px) var(--look-y, 150px);
+  transition: translate .75s cubic-bezier(.5, 0, .2, 1);
+}
+.tried-noticing[data-by-hand] > i { opacity: 0; }
+
+@media (max-width: 900px) {
+  /* These pictures sit above the label, so all of each one can be seen */
+  .museum-view:is([data-view="old-park"], [data-view="old-sensory-garden"], [data-view="old-campfire"]) {
+    bottom: 33svh;
+    -webkit-mask-image: linear-gradient(#000 86%, transparent);
+    mask-image: linear-gradient(#000 86%, transparent);
+  }
+
+  .tried-ask > div { padding: 14px 15px; font-size: 15px; }
+  .tried-ask ul { gap: 6px; margin-top: 9px; padding-top: 9px; }
+  .tried-ask li { padding: 6px 11px; font-size: 13.5px; }
+
+  .tried-lab { height: 41svh; }
+  .tried-lab li { width: 62px; height: 62px; }
+
+  /* The page scrolls inside its frame, and the part in the middle comes forward */
+  .tried-noticing { width: min(330px, 88vw); height: 40svh; overflow: hidden; }
+  .tried-noticing > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px;
+    translate: 0 calc(var(--scrolled, 0px) * -1);
+    transition: translate .95s cubic-bezier(.4, 0, .2, 1);
+  }
+  .tried-noticing > i { display: none; }
+  .tried-citizen { grid-row: auto; }
+  .tried-biography { font-size: 15px; }
+  .tried-interests { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tried-interests div { height: 96px; font-size: 15px; }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .tried-ask li:nth-child(n+3) { display: none; }
+  .tried-lab, .tried-noticing { height: 33svh; }
+}

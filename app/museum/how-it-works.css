@@ -1,0 +1,417 @@
+/* ================= EXHIBIT 1 (HowItWorks.js) ================= */
+
+/* The clock. It grows out of the header, and its ring fills with the part of the sol that has passed. */
+.museum-dial {
+  --size: min(44vw, 37vh, 26rem);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle, #170b09b8 30%, transparent 82%),
+    url('/assets/images/mars-viking-pia00407.webp') center / cover;
+  box-shadow: inset -9px -10px 30px #0009, 0 18px 50px #0009;
+  container-type: inline-size;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-shadow: 0 1px 6px #000c;
+  transform: translate(var(--to-clock), var(--to-header)) scale(.22);
+}
+.museum-dial svg { position: absolute; inset: -4.5%; width: 109%; height: 109%; rotate: -90deg; fill: none; stroke-width: 1.8; }
+.museum-dial circle { stroke: #ffffff2e; }
+.museum-dial .museum-dial-day {
+  stroke: var(--cream);
+  stroke-dasharray: 0 100;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1.6s .7s var(--ease-out);
+}
+.museum-dial div { position: absolute; line-height: 1; transition: opacity .5s, scale .7s var(--ease-out), filter .5s; }
+.museum-dial b { display: block; font-size: 17cqi; font-weight: 650; }
+.museum-dial small { margin-top: 1.4cqi; font-size: max(13px, 4.3cqi); font-weight: 500; line-height: 1.15; }
+.museum-dial-year { left: 15%; top: 22%; width: 35%; }
+.museum-dial-sol { left: 50%; top: 22%; width: 35%; }
+.museum-dial-part { inset: 52% 10% auto; }
+.museum-dial-part b { font-size: 20cqi; }
+.museum-dial-hours { inset: 52% 4% auto; opacity: 0; }
+.museum-dial-hours b { font-size: 18cqi; }
+
+:is([data-scene="clock"], [data-scene="clock-idea"]) .museum-dial {
+  opacity: 1;
+  transform: none;
+  transition: opacity .15s, transform 1s var(--ease-spring);
+}
+:is([data-scene="clock"], [data-stage="part"]) .museum-dial-day { stroke-dasharray: var(--day) 100; }
+[data-scene="clock"] .museum-dial div { animation: museum-read 7.5s 1.2s infinite; }
+[data-scene="clock"] .museum-dial .museum-dial-sol { animation-delay: 3.7s; }
+[data-scene="clock"] .museum-dial .museum-dial-part { animation-delay: 6.2s; }
+@keyframes museum-read {
+  0%, 36%, 100% { scale: 1; color: #fff; }
+  8%, 28% { scale: 1.22; color: var(--cream); }
+}
+
+[data-scene="clock-idea"] :is(.museum-dial-year, .museum-dial-sol) { opacity: .35; }
+[data-stage="hours"] .museum-dial-part { opacity: 0; scale: .7; }
+[data-stage="hours"] .museum-dial-hours { opacity: 1; }
+[data-stage="part"] .museum-dial-hours { opacity: 0; scale: 1.3; filter: blur(8px); }
+[data-stage="part"] .museum-dial-part { scale: 1.16; color: var(--cream); }
+
+/* The signpost's list */
+.museum-destinations {
+  width: min(430px, 94vw);
+  padding: 14px 12px 12px;
+  border: 1px solid #e1a47d66;
+  border-radius: 26px;
+  background: #42241ff5;
+  box-shadow: 0 18px 60px #000a;
+  color: var(--city-hud-text);
+  font: 500 1.06rem/1.2 system-ui, sans-serif;
+  transform: translate(var(--to-signpost), var(--to-header)) scale(.12);
+}
+.museum-destinations strong { display: block; padding: 0 10px 12px; font-size: 1.3rem; font-weight: 650; }
+.museum-destinations > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.museum-destinations > div > div {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-height: 108px;
+  padding: 10px 13px;
+  border: 1px solid #f2c2a329;
+  border-radius: 15px;
+  background: #f5cfb013;
+  font-weight: 620;
+}
+.museum-destinations > div > :last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 88px; }
+.museum-destinations [data-here] { border-color: #f0be9473; background: #f1b88e26; }
+.museum-destination-icon { width: 22px; height: 22px; color: var(--city-hud-muted); }
+.museum-destination-icon svg { display: block; width: 100%; height: 100%; }
+.museum-destinations small { display: flex; align-items: center; gap: 6px; color: var(--city-hud-muted); font-size: .88rem; font-weight: 500; }
+.museum-destinations small svg { flex: none; width: 18px; }
+.museum-destinations [data-here] small { color: var(--cream); }
+[data-stage="list"] .museum-destinations {
+  opacity: 1;
+  transform: none;
+  transition: opacity .2s .15s, transform .9s .15s var(--ease-spring);
+}
+
+/* The city map opens from the signpost */
+.museum-map {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#070c16 12%, #2a0f08 60%, #1b0906);
+  clip-path: circle(0 at calc(50vw + var(--to-signpost)) var(--header-center));
+  pointer-events: none;
+  transition: clip-path .8s cubic-bezier(.6, 0, .4, 1);
+}
+[data-stage="map"] .museum-map {
+  clip-path: circle(150vmax at calc(50vw + var(--to-signpost)) var(--header-center));
+  transition: clip-path 1.3s .2s cubic-bezier(.5, 0, .25, 1);
+}
+.museum-map-land {
+  --land: max(100vw, 100vh);
+  position: absolute;
+  left: 50%;
+  top: calc(var(--middle) + 2vh);
+  width: var(--land);
+  height: var(--land);
+  translate: -50% -48%;
+  scale: 1.5;
+  transform-origin: 50% 48%;
+  transition: scale 1.9s .2s var(--ease-out);
+}
+[data-stage="map"] .museum-map-land { scale: 1; }
+.museum-map-land::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent);
+}
+/* Loads once someone starts looking around */
+.museum[data-moved] .museum-map-land::before { background: url('/assets/images/museum/city-map.webp') center / cover; }
+.museum-map-land svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--cream);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px #ffb072);
+}
+.museum-map-land path { stroke-width: 4.5; stroke-dasharray: 1 11; }
+[data-stage="map"] .museum-map-land path { animation: museum-route 1s linear infinite; }
+@keyframes museum-route { to { stroke-dashoffset: -12; } }
+.museum-pin {
+  position: absolute;
+  padding: 8px 15px;
+  border: 1px solid var(--city-hud-border);
+  border-radius: 22px;
+  background: var(--city-hud-bg);
+  box-shadow: 0 8px 20px #000a;
+  color: var(--city-hud-text);
+  font: 650 1rem/1.2 system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% -100%;
+  scale: .3;
+  transform-origin: 50% 100%;
+  transition: opacity .3s, scale .5s var(--ease-spring);
+}
+.museum-pin small { display: block; color: var(--city-hud-muted); font-size: .81rem; font-weight: 400; }
+.museum-pin[data-here] { background: var(--cream); color: var(--ink); }
+.museum-pin[data-here] small { color: #5b3327; }
+[data-stage="map"] .museum-pin { opacity: 1; scale: 1; transition-delay: calc(1s + var(--order) * .18s); }
+
+/* The bike ride: the header's capsule, grown into the middle of the page */
+.museum-ride {
+  --ride-scale: 2.6;
+  position: fixed;
+  z-index: 24;
+  left: 50%;
+  top: calc(var(--header-center) - 38px);
+  width: var(--header-width);
+  height: 76px;
+  overflow: hidden;
+  translate: -50%;
+  border: 1px solid var(--city-hud-border);
+  border-radius: 38px;
+  background: var(--city-hud-bg);
+  box-shadow: 0 18px 60px #0009;
+  color: var(--city-hud-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, width .9s .1s var(--ease-out), height .9s .1s var(--ease-out),
+    top .9s .1s var(--ease-out), border-radius .9s;
+}
+[data-scene="ride"] .museum-ride {
+  top: calc(var(--middle) - 125px);
+  width: min(940px, 100vw - 20px);
+  height: 250px;
+  border-radius: 60px;
+  opacity: 1;
+}
+.museum-ride-city { position: absolute; left: 0; bottom: 0; transform: scale(var(--ride-scale)); transform-origin: 0 100%; }
+.museum-ride-bike { position: absolute; left: 50%; bottom: 6px; translate: -50%; transform: scale(var(--ride-scale)); transform-origin: 50% 100%; }
+.museum-ride p {
+  position: absolute;
+  top: 14%;
+  right: 7%;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: #2b1512b0;
+  font: 600 1.06rem/1.25 system-ui, sans-serif;
+  text-align: right;
+}
+.museum-ride small { display: block; color: var(--city-hud-muted); font-size: .81rem; font-weight: 400; }
+.museum:not([data-scene="ride"]) .museum-ride * { animation-play-state: paused; }
+[data-scene="ride"] .museum-view[data-here] {
+  filter: brightness(.6) blur(2px);
+  scale: 1.25;
+  animation: museum-pass 9s linear infinite alternate;
+}
+@keyframes museum-pass { from { transform: translateX(9%); } to { transform: translateX(-9%); } }
+
+/* The page as plain text */
+.museum-plain {
+  position: fixed;
+  z-index: 35;
+  inset: 0;
+  padding: 28px max(24px, 50vw - 500px);
+  overflow: hidden;
+  background: #fff;
+  clip-path: inset(0 100% 0 0);
+  color: #000;
+  font: 1.06rem/1.45 'Times New Roman', Times, serif;
+  pointer-events: none;
+  transition: clip-path .7s ease-in;
+}
+[data-scene="plain-text"] .museum-plain { clip-path: inset(0); transition: clip-path 1.5s .2s cubic-bezier(.5, 0, .3, 1); }
+.museum-plain h2 { margin: .5em 0 .4em; font-size: 2em; }
+.museum-plain h3 { margin: .9em 0 .3em; font-size: 1.25em; }
+.museum-plain li { margin-left: 1.6em; }
+.museum-plain u { color: #00e; }
+
+/* The Portfolio Archives' rack (Rack.js). The first slate slides out for a peek. */
+.museum-rack {
+  --step: 54px;
+  width: min(940px, 94vw);
+  color: var(--city-hud-text);
+  font-family: var(--font-sans);
+  transform: translateY(24px);
+}
+.museum-shelves { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.museum-shelves span {
+  padding: 9px 16px;
+  border-radius: 22px;
+  background: rgba(10, 28, 35, .9);
+  color: #dcecef;
+  font-size: .97rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.museum-shelves span:first-child { background: var(--cream); color: var(--ink); font-weight: 600; }
+.museum-slates { position: relative; }
+.museum-slates ul {
+  position: relative;
+  z-index: 1;
+  width: 45%;
+  list-style: none;
+  transform: translateX(61.1%);
+  transition: transform .8s var(--ease-out);
+}
+.museum-slates li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: calc(var(--step) + 9px);
+  margin-bottom: -9px;
+  padding: 3px 14px 11px 92px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 16px 16px 0 0;
+  background: #0b2029;
+  box-shadow: 0 -8px 18px rgba(1, 9, 13, .28);
+  transition: background .5s, color .5s, border-radius .5s, box-shadow .5s;
+}
+.museum-slates li:last-child { margin-bottom: 0; border-radius: 16px; }
+.museum-slates li img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 104px;
+  height: 100%;
+  object-fit: cover;
+  opacity: .72;
+  -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent);
+  mask-image: linear-gradient(90deg, #000 35%, transparent);
+  transition: opacity .5s;
+}
+.museum-slate-name { flex: 1; min-width: 0; font-size: 1.06rem; font-weight: 500; line-height: 1.2; }
+.museum-slate-name,
+.museum-slate-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.museum-slate-name small { font-size: .88rem; font-weight: 400; }
+.museum-slates :is(small, time) { color: #dcecef; transition: color .5s; }
+.museum-slates time { font-size: .88rem; }
+.museum-peek {
+  position: absolute;
+  inset: 0 0 0 45%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 224, 194, .5);
+  border-radius: 0 18px 18px;
+  background: #0a1c23;
+  opacity: 0;
+  transform: translateX(-45%) scaleX(.6);
+  transition: opacity .3s, transform .8s var(--ease-out);
+}
+.museum-peek img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.museum-peek b {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 2px 11px;
+  border-radius: 6px;
+  background: var(--neon-amber);
+  color: #2a1204;
+  font-size: .94rem;
+}
+.museum-peek span {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 17px;
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+:is([data-scene="archives"], [data-scene="old-slates"], [data-scene="old-cards"][data-stage="rack"]) .museum-rack { opacity: 1; transform: none; }
+:is([data-stage="peek"], [data-stage="flat"]) .museum-slates li:first-child { background: #ffe0c2; color: var(--ink); }
+:is([data-stage="peek"], [data-stage="flat"]) .museum-slates li:first-child :is(small, time) { color: #5b3327; }
+[data-stage="peek"] .museum-slates ul { transform: none; }
+[data-stage="peek"] .museum-slates li:first-child { border-radius: 16px 0 0; }
+[data-stage="peek"] .museum-peek { opacity: 1; transform: none; }
+
+/* A few slates in a row, for the maker's marks and the search results */
+.museum-list { display: grid; width: min(600px, 94vw); }
+.museum-list > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 70px;
+  margin-top: -8px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 14px;
+  background: rgba(10, 28, 35, .93);
+  box-shadow: 0 -8px 18px #01090d47;
+  font: 600 1.19rem/1.2 var(--font-sans);
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity .4s, transform .6s var(--ease-out);
+}
+.museum-list span { flex: 1; }
+.museum-list small { color: #c9d6dc; font-size: .94rem; font-weight: 400; }
+.museum-list time { font-size: 1rem; font-weight: 400; }
+.museum-made > div { height: 88px; }
+.museum-made .makers-mark { width: 26px; height: 26px; }
+[data-scene="marks"] .museum-made { opacity: 1; }
+[data-scene="marks"] .museum-made > div { opacity: 1; transform: none; transition-delay: calc(var(--order) * .14s); }
+[data-scene="marks"] .museum-made .makers-mark { animation: museum-mark 3.6s calc(.9s + var(--order) * 1.2s) infinite; }
+@keyframes museum-mark {
+  0%, 34%, 100% { scale: 1; color: #fff; }
+  12%, 22% { scale: 1.85; color: var(--cream); }
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .museum-rack { --step: 47px; }
+}
+
+@media (max-width: 900px) {
+  .museum-dial { --size: min(72vw, 31svh); }
+
+  .museum-destinations { padding-top: 11px; font-size: 1rem; }
+  .museum-destinations strong { padding-bottom: 9px; }
+  .museum-destinations > div > div { min-height: 88px; }
+  .museum-destinations > div > :last-child:nth-child(odd) { min-height: 66px; }
+  .museum-destinations small { font-size: .82rem; }
+
+  .museum-map-land { --land: max(150vw, 60vh); }
+  .museum-pin { padding: 6px 11px; font-size: .88rem; translate: var(--phone-shift, -50%) -100%; }
+  .museum-pin small { font-size: .75rem; }
+
+  .museum-ride { --ride-scale: 2.05; }
+  [data-scene="ride"] .museum-ride { top: calc(var(--middle) - 100px); height: 200px; border-radius: 44px; }
+  .museum-ride p { top: 9%; right: 5%; font-size: .94rem; }
+  .museum-ride-bike { left: 34%; }
+
+  .museum-plain { padding: 18px 20px; font-size: .94rem; }
+
+  /* The peek opens under its slate, as it does in the Portfolio Archives */
+  .museum-rack { --step: 56px; }
+  .museum-shelves span { padding: 8px 12px; font-size: .9rem; }
+  .museum-slates ul { width: 100%; transform: none; }
+  .museum-slates li:nth-child(n + 5) { display: none; }
+  .museum-slates li:nth-child(4) { margin-bottom: 0; border-radius: 16px; }
+  .museum-peek {
+    z-index: 3;
+    inset: var(--step) 0 0;
+    border-radius: 0 0 18px 18px;
+    transform: scaleY(.3);
+    transform-origin: 50% 0;
+  }
+
+  .museum-list > div { height: 66px; padding: 0 16px; font-size: 1.06rem; }
+  .museum-list small { font-size: .88rem; }
+  .museum-made > div { height: 78px; }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .museum-rack { --step: 52px; }
+  .museum-shelves { display: none; }
+  .museum-made > div { height: 70px; }
+}

@@ -12,11 +12,11 @@ My personal website, set in a city on Mars. Instead of scrolling through a stand
 | --- | --- | --- |
 | Citizen Suite | `/` | My bio, social links and interests |
 | Portfolio Archives | `/portfolio` | My projects, on a rack of glass slates you can pull out for a peek |
-| Ares City Museum | `/museum` | How and why I built the site |
+| Ares City Museum | `/museum` | How the site works, its easter eggs, experiments and history, and the websites before it |
 
 ![The Portfolio Archives, with a rack of glass project slates and one pulled out for a peek](docs/images/portfolio-archives.webp)
 
-![The Ares City Museum, with five exhibits about how the site was made](docs/images/museum.webp)
+![The Ares City Museum, with the Dynamic Island enlarged above a label that explains it](docs/images/museum.webp)
 
 ## Highlights
 
@@ -30,7 +30,7 @@ My personal website, set in a city on Mars. Instead of scrolling through a stand
 
 Next.js 16 (App Router), React 19 and plain CSS, with no other runtime dependencies. The site is exported as static files and hosted on Cloudflare Pages.
 
-I vibe coded Ares City with AI: I directed the work, checked the math, and refined the navigation and colors. The museum's fifth exhibit covers how that went.
+I vibe coded Ares City with AI: I directed the work, checked the math, and refined the navigation and colors. The museum covers how it works, how it changed along the way and what I made before it.
 
 ## Running it locally
 
@@ -60,7 +60,7 @@ Most of the text lives in `data/`, so it can change without touching any compone
 | `data/interests.json` | Interests and their slides |
 | `data/projects.json` | Projects and what their slates show |
 
-The museum exhibits are written directly in `app/museum/page.js`.
+The museum's labels are in `app/museum/stops.js`, in the order visitors see them. Each exhibit has its own component and stylesheet beside it.
 
 ### Adding a project
 

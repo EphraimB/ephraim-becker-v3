@@ -7,6 +7,7 @@ import IslandRide from './IslandRide';
 import NavIconSvg from './NavIconSvg';
 import SolClock from './SolClock';
 import { citySectors, cyclingEstimate } from '../lib/city-navigation';
+import { useIslandPreview } from '../lib/island-preview';
 import { getFacet, interpretPortfolioQuery } from '../lib/portfolio-search';
 import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfolio-criteria';
 
@@ -41,7 +42,7 @@ function SearchIcon() {
   );
 }
 
-function BicycleIcon({ animated = false }) {
+export function BicycleIcon({ animated = false }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" aria-hidden="true">
       <g className={animated ? "island-bike-wheel" : undefined}>
@@ -73,7 +74,7 @@ function SearchField({ input, value, onChange }) {
       <SearchIcon />
       <div className="island-search-entry">
         <input ref={input} type="search" aria-label="Search Portfolio Archives"
-          placeholder={searchPlaceholder} value={value} onChange={onChange} />
+          placeholder={searchPlaceholder} value={value} onChange={onChange} readOnly={!onChange} />
         <span className="island-search-placeholder" aria-hidden="true">{searchPlaceholder}</span>
       </div>
     </div>
@@ -92,7 +93,7 @@ function summarizeSearch({ facets, unfinished, years, sort, text }) {
   return labels;
 }
 
-function bikingTrip(origin, destination) {
+export function bikingTrip(origin, destination) {
   const estimate = cyclingEstimate(origin, destination);
   return estimate && {
     distance: estimate.distance,
@@ -113,6 +114,7 @@ export default function DynamicIsland({ pathname, sectorName }) {
   const pickerId = useId();
   const onPortfolio = pathname === '/portfolio';
   const criteria = usePortfolioCriteria();
+  const preview = useIslandPreview();
   const [searchOpen, setSearchOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [tipVisible, setTipVisible] = useState(false);
@@ -347,6 +349,10 @@ export default function DynamicIsland({ pathname, sectorName }) {
               </div>
             )}
           </div>
+        ) : preview?.search !== undefined ? (
+          <div className="island-navigation" inert>
+            <div className="island-search-row"><SearchField value={preview.search} /></div>
+          </div>
         ) : (
           <div className="city-island-top">
             <span className="city-island-icon" aria-hidden="true">
@@ -354,7 +360,7 @@ export default function DynamicIsland({ pathname, sectorName }) {
             </span>
             <span className="city-island-location">
               <span className="city-island-sector" data-cycling={cycling || undefined}>
-                {cycling ? target.title : sectorName}
+                {cycling ? target.title : preview?.title ?? sectorName}
               </span>
               <small>{cycling ? 'Cycling to' : 'Current location'}</small>
             </span>

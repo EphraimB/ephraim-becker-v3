@@ -7,7 +7,7 @@ import IslandRide from './IslandRide';
 import NavIconSvg from './NavIconSvg';
 import SolClock from './SolClock';
 import { citySectors, cyclingEstimate } from '../lib/city-navigation';
-import { emptyCriteria, getFacet, interpretPortfolioQuery } from '../lib/portfolio-search';
+import { getFacet, interpretPortfolioQuery } from '../lib/portfolio-search';
 import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfolio-criteria';
 
 const tipKey = 'ares-destination-tip-dismissed';
@@ -80,18 +80,14 @@ function SearchField({ input, value, onChange }) {
   );
 }
 
-function summarizeSearch(criteria, interpreted) {
-  const { facets, unfinished, years, sort, text } = interpreted;
-  const labels = [...new Set([...criteria.facets, ...facets])].map((id) => {
+function summarizeSearch({ facets, unfinished, years, sort, text }) {
+  const labels = facets.map((id) => {
     const { type, label } = getFacet(id);
-    return `${type}: ${label}`;
+    return type === 'Development' ? label : `${type}: ${label}`;
   });
   if (unfinished) labels.push('Status: Unfinished');
   for (const [from, to] of years) labels.push(from === to ? `Year: ${from}` : `Years: ${from}–${to}`);
-  if (criteria.from) labels.push(`From ${criteria.from}`);
-  if (criteria.to) labels.push(`Through ${criteria.to}`);
-  const order = sort ?? (criteria.sort === 'oldest' ? 'oldest' : null);
-  if (order) labels.push(order === 'oldest' ? 'Oldest first' : 'Newest first');
+  if (sort) labels.push(sort === 'oldest' ? 'Oldest first' : 'Newest first');
   if (labels.length && text) labels.push(`Text: “${text}”`);
   return labels;
 }
@@ -144,9 +140,8 @@ export default function DynamicIsland({ pathname, sectorName }) {
   const locationName = cycling ? `Cycling to ${target.title}` : sectorName;
   const searchVisible = onPortfolio && searchOpen;
   const interpreted = searchVisible ? interpretPortfolioQuery(criteria.query) : null;
-  const queryLabels = interpreted ? summarizeSearch(criteria, interpreted) : [];
+  const queryLabels = interpreted ? summarizeSearch(interpreted) : [];
   const searchFeedback = queryLabels.join(' · ') || (interpreted?.text ? `Text: “${interpreted.text}”` : '');
-  const canClear = Boolean(criteria.query || criteria.facets.length || criteria.from || criteria.to || criteria.sort === 'oldest');
 
   useEffect(() => {
     try {
@@ -333,18 +328,19 @@ export default function DynamicIsland({ pathname, sectorName }) {
             <div className="island-search-row">
               <SearchField input={input} value={criteria.query}
                 onChange={(event) => {
-                  updatePortfolioCriteria({ ...criteria, query: event.target.value }, typing.current);
+                  // A new search looks through the whole rack, not only the open shelf.
+                  updatePortfolioCriteria({ query: event.target.value }, typing.current);
                   typing.current = true;
                 }} />
               <button type="button" aria-label="Close search" className="island-close" onClick={() => closeSearch(true)}>×</button>
             </div>
-            {canClear && (
+            {criteria.query && (
               <div className="island-query-feedback">
                 <div className="island-query-summary">
                   {searchFeedback && <span role="status">{searchFeedback}</span>}
                 </div>
-                <button type="button" aria-label="Clear search and filters" onClick={() => {
-                  updatePortfolioCriteria(emptyCriteria);
+                <button type="button" aria-label="Clear search" onClick={() => {
+                  updatePortfolioCriteria({});
                   typing.current = false;
                   input.current?.focus({ preventScroll: true });
                 }}>Clear</button>

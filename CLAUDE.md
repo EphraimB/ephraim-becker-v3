@@ -27,7 +27,8 @@ Write site text in plain, first-person sentences.
 - **Adding a sector** takes four changes: the page in `app/`, an entry in `lib/city-navigation.js`, its background, theme and name in `components/ClientLayoutWrapper.js`, and `public/assets/svgs/nav_<icon>.svg`.
 - **The museum describes the site.** When navigation, the clock or the way the site is built changes, update the matching exhibit in `app/museum/page.js`.
 - **Pages are prerendered at build time.** Anything based on the current time or the browser must be set in an effect, as `useMarsTime` does, or it will be stale or cause a hydration mismatch.
-- **Portfolio search, filters, sort and view live in the URL.** Read them with `usePortfolioCriteria` and change them through the URL, not separate React state, so links and the back button keep working.
+- **Portfolio search and the open shelf live in the URL.** Read them with `usePortfolioCriteria` and change them through the URL, not separate React state, so links and the back button keep working.
+- **Adding a project** only takes an entry in `data/projects.json`; the README lists its slate fields. Set `made` only when it's known how the project was made.
 - **Interest artwork is cached by version.** After editing an interest slide's SVG, raise the `?v=` number in `components/InterestVisuals.js`.
 - **Motion** needs a `prefers-reduced-motion` fallback, in both CSS and JavaScript animations.
 - **Page images** should be WebP, sized for how large they display.

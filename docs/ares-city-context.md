@@ -31,6 +31,7 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 ## 🧭 Navigation Concept
 
 - The **Dynamic Island** shows the current sector, and its "Where to?" picker lists destinations with biking estimates.
+- During a trip, the clock, island and signpost merge into one capsule that shows the bike ride (`IslandRide.js`). The new page never waits for the ride.
 - Sector transitions should feel smooth, avoiding harsh traditional web-page reloads.
 
 ---

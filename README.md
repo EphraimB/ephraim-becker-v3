@@ -20,7 +20,7 @@ My personal website, set in a city on Mars. Instead of scrolling through a stand
 
 ## Highlights
 
-- **Dynamic Island navigation.** The bar at the top shows where you are. Its "Where to?" signpost lists each destination with its biking time and distance.
+- **Dynamic Island navigation.** The bar at the top shows where you are. Its "Where to?" signpost lists each destination with its biking time and distance. Between pages, the bar merges into one piece and shows me biking there, while the new page loads right away.
 - **A working Mars clock.** It shows the Mars year, the sol (a day on Mars) and how much of the sol has passed. Open it to compare Mars and Earth time.
 - **Search that understands phrases.** Try "projects using Blender" or "projects between 2014 and 2016" in the archives.
 - **Shareable views.** Archive searches, filters and open projects are saved in the URL, so you can link straight to them.

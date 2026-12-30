@@ -20,6 +20,18 @@
   transition: filter 180ms ease;
 }
 
+/* During a ride the clock merges into the Dynamic Island. */
+:global(.city-header[data-ride]) .trigger {
+  transform: translateX(var(--island-shift, 0px));
+  opacity: var(--island-content, 1);
+}
+
+:global(.city-header[data-ride="merge"]) .trigger {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
 .trigger:hover {
   filter: brightness(1.12);
 }

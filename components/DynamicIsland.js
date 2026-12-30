@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useTransition } from 'react';
 import { flushSync } from 'react-dom';
 import { useRouter } from 'next/navigation';
+import IslandRide from './IslandRide';
 import NavIconSvg from './NavIconSvg';
 import SolClock from './SolClock';
 import { citySectors, cyclingEstimate } from '../lib/city-navigation';
@@ -12,11 +13,12 @@ import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfo
 const tipKey = 'ares-destination-tip-dismissed';
 const searchPlaceholder = 'Search projects...';
 
-function DirectionsIcon() {
+function SignpostIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55"
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M11 2.8a1.4 1.4 0 0 1 2 0l8.2 8.2a1.4 1.4 0 0 1 0 2L13 21.2a1.4 1.4 0 0 1-2 0L2.8 13a1.4 1.4 0 0 1 0-2L11 2.8Z M8 16v-5h8m-3-3 3 3-3 3" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.4v21.2M8.7 22.6h6.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M5.2 2.9h13.3L21.6 5l-3.1 2.1H5.2ZM18.8 8.8H5.5L2.4 10.9 5.5 13h13.3ZM5.2 14.7h13.3l3.1 2.1-3.1 2.1H5.2Z"
+        fill="currentColor" stroke="var(--city-hud-bg)" strokeWidth="1.1" strokeLinejoin="round" paintOrder="stroke" />
     </svg>
   );
 }
@@ -94,6 +96,22 @@ function summarizeSearch(criteria, interpreted) {
   return labels;
 }
 
+function bikingTrip(origin, destination) {
+  const estimate = cyclingEstimate(origin, destination);
+  return estimate && {
+    distance: estimate.distance,
+    duration: estimate.duration.replace(/(\d+)m\b/g, '$1 min').replace(/(\d+)s\b/g, '$1 sec'),
+  };
+}
+
+function planRide(origin, destination) {
+  return {
+    destination,
+    trip: bikingTrip(origin, destination.route),
+    still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  };
+}
+
 export default function DynamicIsland({ pathname, sectorName }) {
   const router = useRouter();
   const pickerId = useId();
@@ -103,6 +121,7 @@ export default function DynamicIsland({ pathname, sectorName }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [tipVisible, setTipVisible] = useState(false);
   const [target, setTarget] = useState(null);
+  const [ride, setRide] = useState(null);
   const [pending, startTransition] = useTransition();
 
   const island = useRef(null);
@@ -114,9 +133,14 @@ export default function DynamicIsland({ pathname, sectorName }) {
   const safeArea = useRef(null);
   const typing = useRef(false);
   const restoreSearchFocus = useRef(false);
+  const lastPathname = useRef(pathname);
+  const plannedRoute = useRef(null);
+  const skipRide = useRef(false);
 
-  const cycling = pending && target && target.route !== pathname;
-  const trip = cycling ? cyclingEstimate(pathname, target.route) : null;
+  // The island itself shows the trip only if the ride was ended before the page arrived.
+  const cycling = pending && target && !ride && target.route !== pathname;
+  const travelingTo = ride?.destination ?? (cycling ? target : null);
+  const trip = ride ? ride.trip : cycling ? bikingTrip(pathname, target.route) : null;
   const locationName = cycling ? `Cycling to ${target.title}` : sectorName;
   const searchVisible = onPortfolio && searchOpen;
   const interpreted = searchVisible ? interpretPortfolioQuery(criteria.query) : null;
@@ -139,6 +163,18 @@ export default function DynamicIsland({ pathname, sectorName }) {
     setSearchOpen(false);
     setPickerOpen(false);
     typing.current = false;
+
+    const origin = lastPathname.current;
+    const planned = plannedRoute.current === pathname;
+    lastPathname.current = pathname;
+    plannedRoute.current = null;
+    if (origin === pathname || planned) return;
+
+    // The browser's Back and Forward buttons change sectors without going through navigate().
+    const destination = citySectors.find(({ route }) => route === pathname);
+    if (!destination) return;
+    skipRide.current = false;
+    setRide(planRide(origin, destination));
   }, [pathname]);
 
   useLayoutEffect(() => {
@@ -161,7 +197,8 @@ export default function DynamicIsland({ pathname, sectorName }) {
       if (overlayVisible) {
         const minLeft = viewportLeft + parseFloat(inset.paddingLeft);
         const maxRight = viewportLeft + viewportWidth - parseFloat(inset.paddingRight);
-        const anchor = directionsTrigger.current.getBoundingClientRect();
+        // The button moves during a ride, but the space it sits in doesn't.
+        const anchor = directions.current.getBoundingClientRect();
         const center = anchor.left + anchor.width / 2;
         const centeredWidth = 2 * Math.min(center - minLeft, maxRight - center);
         const width = Math.min(246, maxRight - minLeft, Math.max(204, centeredWidth));
@@ -258,10 +295,20 @@ export default function DynamicIsland({ pathname, sectorName }) {
       // Reselecting the current sector can also supersede a pending route.
       if (pending) startTransition(() => router.replace(pathname + window.location.search));
       setTarget(null);
+      plannedRoute.current = null;
       return;
     }
     setTarget(destination);
+    plannedRoute.current = destination.route;
+    skipRide.current = false;
+    setRide(planRide(pathname, destination));
     startTransition(() => router.push(destination.route));
+  }
+
+  // Using anything in the header ends the ride and brings the controls back.
+  // This runs before the button's own handler, so choosing a destination can still start a new ride.
+  function endRide() {
+    skipRide.current = true;
   }
 
   function handleEscape(event) {
@@ -277,7 +324,8 @@ export default function DynamicIsland({ pathname, sectorName }) {
   }
 
   return (
-    <header className="city-header" onKeyDown={handleEscape}>
+    <header className="city-header" data-ride={ride ? (ride.still ? 'still' : 'merge') : undefined}
+      onClickCapture={endRide} onKeyDownCapture={endRide} onKeyDown={handleEscape}>
       <SolClock />
       <div ref={island} className="city-island" data-expanded={searchVisible}>
         {searchVisible ? (
@@ -324,13 +372,14 @@ export default function DynamicIsland({ pathname, sectorName }) {
           </div>
         )}
         <span className="island-visually-hidden" role="status">
-          {cycling ? `${locationName}${trip ? `, estimated ${trip.duration}, ${trip.distance}` : ''}` : ''}
+          {travelingTo ? `Cycling to ${travelingTo.title}${trip ? `, estimated ${trip.duration}, ${trip.distance}` : ''}` : ''}
         </span>
       </div>
       <div ref={directions} className="island-directions">
         <button ref={directionsTrigger} type="button" className="island-directions-button"
-          aria-label="Choose destination" title="Where to?" aria-expanded={pickerOpen} aria-controls={pickerId} onClick={togglePicker}>
-          <DirectionsIcon />
+          aria-expanded={pickerOpen} aria-controls={pickerId} onClick={togglePicker}>
+          <SignpostIcon />
+          <span>Where to?</span>
         </button>
         <nav ref={picker} className="island-picker" id={pickerId} aria-label="Choose a destination"
           data-open={pickerOpen || undefined} inert={!pickerOpen}>
@@ -344,19 +393,18 @@ export default function DynamicIsland({ pathname, sectorName }) {
             {citySectors.map((destination) => {
               const { route, title, icon } = destination;
               const current = route === pathname;
-              const estimate = cyclingEstimate(pathname, route);
-              const duration = estimate?.duration.replace(/(\d+)m\b/g, '$1 min').replace(/(\d+)s\b/g, '$1 sec');
+              const estimate = bikingTrip(pathname, route);
               return (
                 <button key={route} type="button" className="island-shortcut" aria-label={title}
                   aria-current={current ? 'page' : undefined}
-                  aria-description={current ? 'Current location' : estimate ? `Biking estimate: ${duration}, ${estimate.distance}` : undefined}
+                  aria-description={current ? 'Current location' : estimate ? `Biking estimate: ${estimate.duration}, ${estimate.distance}` : undefined}
                   onClick={() => navigate(destination)}>
                   <span className="city-island-icon"><NavIconSvg type={icon} /></span>
                   <span>{title}</span>
                   {current ? <small className="island-current">Current location</small> : estimate && (
                     <small className="island-estimate">
                       <span><BicycleIcon />Biking</span>
-                      <span>{duration} · {estimate.distance}</span>
+                      <span>{estimate.duration} · {estimate.distance}</span>
                     </small>
                   )}
                 </button>
@@ -366,7 +414,7 @@ export default function DynamicIsland({ pathname, sectorName }) {
         </nav>
         {tipVisible && (
           <aside className="island-tip" aria-label="Navigation tip">
-            <span>Use the directions icon to choose a destination.</span>
+            <span>Follow the signpost to explore Ares City.</span>
             <button type="button" className="island-picker-close" aria-label="Dismiss navigation tip" onClick={() => {
               dismissTip();
               directionsTrigger.current?.focus({ preventScroll: true });
@@ -376,6 +424,10 @@ export default function DynamicIsland({ pathname, sectorName }) {
           </aside>
         )}
       </div>
+      {ride && (
+        <IslandRide ride={ride} arrived={!pending && ride.destination.route === pathname}
+          skip={skipRide} onEnd={() => setRide(null)} />
+      )}
       <span ref={safeArea} className="island-safe-area" aria-hidden="true" />
     </header>
   );

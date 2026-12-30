@@ -78,7 +78,10 @@ export default function AresMuseum() {
               I wanted navigation that felt like a sci-fi console and still worked well on a phone. My first plan was a full city map, like Google Maps, but it wouldn’t adapt well to different screens.
             </p>
             <p>
-              Now the <span className="highlight-cyan">Dynamic Island</span> at the top shows where you are in the city. The directions sign beside it opens <span className="highlight-amber">“Where to?”</span>, which lists each destination with its biking time and distance.
+              Now the <span className="highlight-cyan">Dynamic Island</span> at the top shows where you are in the city. The <span className="highlight-amber">“Where to?”</span> signpost beside it lists each destination with its biking time and distance.
+            </p>
+            <p>
+              When I travel, the clock, island and signpost <span className="highlight-cyan">merge into one</span> and I bike across the city inside. The next page opens right away, so the ride never slows it down.
             </p>
           </div>
         </div>

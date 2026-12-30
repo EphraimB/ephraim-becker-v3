@@ -205,6 +205,16 @@ body {
   transition: border-radius var(--city-hud-motion);
 }
 
+/* During a ride, IslandRide draws one shape behind all three pieces and sets these variables. */
+.city-header[data-ride="merge"] :is(.city-island, .island-directions-button) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.city-header[data-ride] :is(.city-island, .island-directions-button) { opacity: var(--island-content, 1); }
+.city-header[data-ride] .island-directions-button { transform: translateX(calc(-1 * var(--island-shift, 0px))); }
+
 .city-island[data-expanded="true"] {
   max-height: var(--island-available-height, calc(100dvh - var(--city-header-top) - 10px));
   overflow-y: auto;
@@ -373,13 +383,18 @@ body {
 .island-directions-button {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 3px;
   width: var(--city-hud-size);
   height: var(--city-hud-size);
+  padding: 0;
   border-radius: 50%;
+  font: 650 .68rem/1 system-ui, sans-serif;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.island-directions-button svg { width: 28px; height: 28px; }
+.island-directions-button svg { width: 34px; height: 34px; }
 
 .island-directions-button:hover,
 .island-directions-button[aria-expanded="true"] { filter: brightness(1.12); }

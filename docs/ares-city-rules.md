@@ -19,7 +19,7 @@ The site is a Next.js App Router project, exported as static files. These top-le
 - `/public` ➔ Files the live site serves. Only put a file here if a page uses it
 - `/assets/images` ➔ Source artwork that no page currently uses
 - `/assets/ai-prompts` ➔ Prompt library for generating Ares City artwork
-- `/docs` ➔ Core system documentation only
+- `/docs` ➔ Core system documentation, with the README's screenshots in `/docs/images`
 
 ---
 

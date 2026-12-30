@@ -1735,7 +1735,7 @@ button.city-pill:focus-visible {
 /* Empty state */
 .portfolio-empty-state {
   padding: 48px 24px;
-  background: #1c0b06;
+  background: var(--slate-face);
   border: 1px dashed var(--city-hud-border);
   border-radius: 14px;
   text-align: center;

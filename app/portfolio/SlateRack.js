@@ -195,7 +195,7 @@ export default function SlateRack({ criteria, entries, onOpen }) {
       {entries.length > 0 && (
         <ol className="slate-rack" ref={rack} data-measured={wide !== null || undefined}
           data-used={pulledId !== null || undefined}
-          style={{ '--rack-rows': visible.length + Number(shortened) }}>
+          style={{ '--rack-slates': visible.length, '--rack-rows': visible.length + Number(shortened) }}>
           {visible.map((entry, index) => (
             <Slate key={entry.project.id} entry={entry} depth={(visible.length - 1 - index) / visible.length}
               pulled={entry.project.id === openId} onPull={pull} onStep={step} onOpen={onOpen} onMark={openMark} />

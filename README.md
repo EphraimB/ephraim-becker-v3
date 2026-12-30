@@ -11,10 +11,10 @@ My personal website, set in a city on Mars. Instead of scrolling through a stand
 | Sector | Page | What's there |
 | --- | --- | --- |
 | Citizen Suite | `/` | My bio, social links and interests |
-| Portfolio Archives | `/portfolio` | My projects, on a rack of slates you can pull out for a peek |
+| Portfolio Archives | `/portfolio` | My projects, on a rack of glass slates you can pull out for a peek |
 | Ares City Museum | `/museum` | How and why I built the site |
 
-![The Portfolio Archives, with a rack of project slates and one pulled out for a peek](docs/images/portfolio-archives.webp)
+![The Portfolio Archives, with a rack of glass project slates and one pulled out for a peek](docs/images/portfolio-archives.webp)
 
 ![The Ares City Museum, with five exhibits about how the site was made](docs/images/museum.webp)
 

@@ -23,7 +23,7 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 ## 🏙 Current Sectors
 
 - **Citizen Suite** (`/`): Ephraim's home and personal profile, with his biography, social links and interests.
-- **Portfolio Archives** (`/portfolio`): Ephraim's nameplate above a rack of glass slates, one for each project. Pulling one out gives a peek, and "See the full project" projects it as a hologram with everything in one view. Shelves group the slates, and maker's marks show whether a project was made by hand, with AI or both.
+- **Portfolio Archives** (`/portfolio`): Ephraim's nameplate above a rack of slates, one for each project, cut from the same smoked glass as the control room behind them. Copper marks whatever is active. Pulling one out gives a peek, and "See the full project" projects it as a hologram with everything in one view. Shelves group the slates, and maker's marks show whether a project was made by hand, with AI or both.
 - **Ares City Museum** (`/museum`): How the website was designed and built.
 
 ---

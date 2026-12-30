@@ -1,5 +1,5 @@
 /* ================= PROJECT HOLOGRAM (ProjectHologram.js) ================= */
-/* Made of the same slate as the rack. The cool light belongs only to the picture being projected. */
+/* A larger pane of the rack's glass, under the same copper as a slate that is pulled out. */
 
 .hologram-dialog {
   position: fixed;
@@ -14,7 +14,7 @@
   color: var(--city-hud-text);
 }
 .hologram-dialog[open] { display: grid; place-items: center; }
-.hologram-dialog::backdrop { background: rgba(10, 4, 2, .76); }
+.hologram-dialog::backdrop { background: rgba(3, 11, 15, .5); }
 
 .hologram {
   display: flex;
@@ -24,7 +24,9 @@
   overflow: hidden;
   border: 1px solid var(--city-hud-focus);
   border-radius: 18px;
-  background: var(--slate-face);
+  background: rgba(8, 23, 29, .86);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   box-shadow: 0 24px 70px #000d;
   animation: hologram-open .3s var(--slate-motion);
 }
@@ -94,7 +96,7 @@ button.hologram-stage { cursor: zoom-in; }
   gap: 6px;
   padding: 5px 12px 5px 9px;
   border-radius: 14px;
-  background: #1c0b06e6;
+  background: #081a21e6;
   color: var(--city-hud-text);
   font: 500 .88rem var(--font-sans);
   white-space: pre;
@@ -118,7 +120,7 @@ button.hologram-stage { cursor: zoom-in; }
   overflow: hidden;
   border: 1px solid var(--city-hud-border);
   border-radius: 8px;
-  background: #0b0402;
+  background: #030b0f;
   cursor: pointer;
 }
 .hologram-strip button:hover { border-color: var(--city-hud-focus); }
@@ -142,9 +144,9 @@ button.hologram-stage { cursor: zoom-in; }
 }
 
 /* The picture viewer shares its frame with the Citizen Suite's, in this sector's slate */
-.hologram-dialog .lightbox-overlay { background: #0b0402f7; backdrop-filter: none; }
+.hologram-dialog .lightbox-overlay { background: #030b0ff7; backdrop-filter: none; }
 .hologram-dialog .lightbox-label { color: var(--city-hud-text); font: 500 1rem var(--font-sans); letter-spacing: 0; }
-.hologram-dialog .lightbox-image-box { border: 1px solid var(--city-hud-border); background: var(--slate-face); box-shadow: none; }
+.hologram-dialog .lightbox-image-box { border: 1px solid var(--city-hud-border); background: var(--slate-solid); box-shadow: none; }
 
 .lightbox-arrow {
   position: absolute;
@@ -197,7 +199,7 @@ button.hologram-stage { cursor: zoom-in; }
 /* Phones: the hologram fills the screen as one short scroll, with its links always in reach */
 @media (max-width: 900px) {
   .hologram-dialog[open] { display: block; }
-  .hologram { width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; }
+  .hologram { width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; background: var(--slate-solid); }
   .hologram-head { padding: calc(9px + env(safe-area-inset-top)) 10px 9px 16px; }
   .hologram-name h2 { font-size: 1.25rem; }
   .hologram-facts { gap: 3px 12px; font-size: .9rem; }
@@ -211,9 +213,13 @@ button.hologram-stage { cursor: zoom-in; }
     flex: none;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--city-hud-border);
-    background: #2a1613;
+    background: #0d2a33;
   }
   .hologram-actions .slate-action { flex: 1; justify-content: center; padding: 0 10px; white-space: nowrap; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .hologram { background: var(--slate-solid); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,10 +11,10 @@ My personal website, set in a city on Mars. Instead of scrolling through a stand
 | Sector | Page | What's there |
 | --- | --- | --- |
 | Citizen Suite | `/` | My bio, social links and interests |
-| Portfolio Archives | `/portfolio` | My projects, with search, filters and featured work |
+| Portfolio Archives | `/portfolio` | My projects, on a rack of glass slates you can pull out for a peek |
 | Ares City Museum | `/museum` | How and why I built the site |
 
-![The Portfolio Archives, with featured projects above the full list](docs/images/portfolio-archives.webp)
+![The Portfolio Archives, with a rack of glass project slates and one pulled out for a peek](docs/images/portfolio-archives.webp)
 
 ![The Ares City Museum, with five exhibits about how the site was made](docs/images/museum.webp)
 
@@ -23,7 +23,7 @@ My personal website, set in a city on Mars. Instead of scrolling through a stand
 - **Dynamic Island navigation.** The bar at the top shows where you are. Its "Where to?" signpost lists each destination with its biking time and distance. Between pages, the bar merges into one piece and shows me biking there, while the new page loads right away.
 - **A working Mars clock.** It shows the Mars year, the sol (a day on Mars) and how much of the sol has passed. Open it to compare Mars and Earth time.
 - **Search that understands phrases.** Try "projects using Blender" or "projects between 2014 and 2016" in the archives.
-- **Shareable views.** Archive searches, filters and open projects are saved in the URL, so you can link straight to them.
+- **Shareable views.** Archive searches, shelves and open projects are saved in the URL, so you can link straight to them.
 - **Reduced motion support.** Animations are cut back for visitors who ask their device for less motion.
 
 ## Built with
@@ -56,11 +56,28 @@ Most of the text lives in `data/`, so it can change without touching any compone
 
 | File | What it holds |
 | --- | --- |
-| `data/personal.json` | Name, bio, birth date, profile photo and social links |
+| `data/personal.json` | Name, studies, bio, birth date, profile photo and social links |
 | `data/interests.json` | Interests and their slides |
-| `data/projects.json` | Projects, including which ones are featured |
+| `data/projects.json` | Projects and what their slates show |
 
 The museum exhibits are written directly in `app/museum/page.js`.
+
+### Adding a project
+
+Add an entry to `data/projects.json`. These fields control its slate in the rack:
+
+| Field | What it does |
+| --- | --- |
+| `shelf` | The shelf it sits on. A new name adds a new shelf |
+| `made` | Its maker's mark: `"hand"`, `"ai"`, or `["hand", "ai"]` for both. Leave it out for no mark |
+| `hook` | The few words on the slate's edge. About 36 characters fit on a phone |
+| `story` | What I did, shown in the peek |
+| `front` | Its place at the front of the rack. Slates without a number follow, newest first |
+| `award` | Optional. Adds a star and a label |
+| `cover` | Optional. The peek's picture, if it isn't `image` or the first of `images` |
+| `thumb` | Optional. A 192 × 128 WebP for the slate's edge, in `public/projects/thumbs/` |
+
+The rack shows 10 slates at a time once a shelf has more than 12.
 
 ## Project structure
 

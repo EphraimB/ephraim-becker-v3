@@ -1,5 +1,7 @@
 {
   "name": "Ephraim Becker",
+  "studies": "Computer science student",
+  "school": "Adelphi University",
   "birthDate": "1996-07-19",
   "avatar": "/assets/images/profile.webp",
   "bio": "I'm a computer science student at Adelphi University. I got into coding because graphical interfaces fascinated me, and I still love building them, including this city on Mars.",

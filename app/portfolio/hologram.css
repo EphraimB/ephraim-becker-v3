@@ -1,5 +1,5 @@
 /* ================= PROJECT HOLOGRAM (ProjectHologram.js) ================= */
-/* A larger pane of the rack's glass, under the same copper as a slate that is pulled out. */
+/* A larger pane of the rack's glass. */
 
 .hologram-dialog {
   position: fixed;
@@ -22,7 +22,7 @@
   width: min(1210px, 100% - 40px);
   max-height: calc(100dvh - 32px);
   overflow: hidden;
-  border: 1px solid var(--city-hud-focus);
+  border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 18px;
   background: rgba(8, 23, 29, .86);
   -webkit-backdrop-filter: blur(16px);
@@ -38,8 +38,7 @@
   gap: 14px;
   flex: none;
   padding: 10px 12px 10px 18px;
-  border-bottom: 1px solid var(--city-hud-border);
-  background: var(--slate-lit);
+  background: rgba(74, 116, 126, .5);
 }
 .hologram-name { flex: 1; min-width: 0; }
 .hologram-name h2 { font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
@@ -136,7 +135,6 @@ button.hologram-stage { cursor: zoom-in; }
 .hologram-tools strong { color: var(--city-hud-text); font-weight: 600; }
 
 .hologram-actions { display: flex; flex-wrap: wrap; align-self: end; gap: 8px; padding: 0 20px 18px 22px; }
-.hologram-actions .slate-action:first-child { border-color: var(--city-hud-focus); background: var(--city-hud-bg); }
 
 .hologram-dialog :is(.hologram-stage, .hologram-strip button, .lightbox-arrow, .lightbox-dot):focus-visible {
   outline: 2px solid var(--city-hud-focus);

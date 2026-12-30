@@ -69,7 +69,7 @@ function Slate({ entry, depth, pulled, onPull, onStep, onOpen, onMark }) {
             onStep(project.id, step);
           }}>
           {cover
-            ? <img className="slate-thumb" src={project.thumb || cover} alt="" width="64" height="42" />
+            ? <img className="slate-thumb" src={project.thumb || cover} alt="" width="104" height="69" />
             : <span className="slate-thumb slate-thumb--blank"><ActionIcon name="hologram" /></span>}
           <span className="slate-name">
             <span className="slate-title">

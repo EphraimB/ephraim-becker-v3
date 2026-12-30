@@ -1,0 +1,119 @@
+import CloseButton from '../../components/CloseButton';
+import { useMarsTime } from '../../components/SolClock';
+
+// Earlier versions of the site's parts, with the words and colors they had in its git history.
+// Nothing here follows the current site. The rack's older style is in history.css, on top of Rack.js.
+
+function OldClock() {
+  const time = useMarsTime();
+  return (
+    <div className="museum-prop old-clock">
+      ARES CITY TIME: {time?.year ?? '––'} / {time?.sol ?? '––'} / {time?.fractionDigits ?? '––––'}
+    </div>
+  );
+}
+
+function TacticalMap() {
+  return (
+    <>
+      <div className="old-tab"><i />ARES CITY MUSEUM <span>➔</span></div>
+      <div className="old-drawer">
+        <b className="old-drawer-close">[ ✕ CLOSE TACTICAL MAP ]</b>
+        <div className="old-drawer-bar"><span>NAV_CONSOLE</span><span>[ TARGET: ARES_SYSTEM ]</span></div>
+        <section>
+          <em>ACTIVE NEXUS // CITIZEN SUITE</em>
+          <strong>CITIZEN SUITE<em>[➔ CYCLE]</em></strong>
+          2km cycle from ARES CITY MUSEUM (6m 34s bike lane transit)
+        </section>
+        <section>
+          <em>SECTOR 01 // PORTFOLIO</em>
+          <strong>PORTFOLIO ARCHIVES<em>[➔ CYCLE]</em></strong>
+          6.4km cycle from ARES CITY MUSEUM (21m 18s bike lane transit)
+        </section>
+        <section data-here="">
+          <em>COLONY HISTORY // MUSEUM</em>
+          <strong>ARES CITY MUSEUM<em>[📍 CURRENT LOCATION]</em></strong>
+          CURRENT SECTOR / ACTIVE NEXUS
+        </section>
+      </div>
+    </>
+  );
+}
+
+// The same window twice: how it looks today, then with its old labels.
+function InterestsWindow() {
+  return (
+    <div className="museum-prop old-window">
+      <div className="old-window-today">
+        <header><h3>Interests</h3><CloseButton label="Close" tabIndex={-1} /></header>
+        <div><span>Music</span><span>Biking</span><span>Traveling</span><span>Trains</span></div>
+        <span className="old-window-pill">Back to overview</span>
+      </div>
+      <div className="old-window-before">
+        <header><h3>{'// CLASSIFIED INTEREST REGISTRY'}</h3><kbd>[ ✕ CLOSE DECK ]</kbd></header>
+        <div><span>MUSIC</span><span>BIKING</span><span>TRAVEL</span><span>TRAINS</span></div>
+        <kbd>[ ↩ BACK TO OVERVIEW ]</kbd>
+      </div>
+    </div>
+  );
+}
+
+function FlipCard() {
+  return (
+    <div className="museum-prop old-flip">
+      <div>
+        <section>
+          <span className="old-chip">WEB DEVELOPMENT</span>
+          <h3>Budgeting app</h3>
+          <p>A web app where you can input all your habits and generate future transactions for any date range based on those habits.</p>
+          <kbd>[ FLIP FOR DETAILS 🔄 ]</kbd>
+        </section>
+        <section>
+          <h3>IMPLEMENTATION DETAILS</h3>
+          <p>I decided to make a budgeting app so I can know how much money I would have at any date.</p>
+          <kbd>[ RETURN 🔄 ]</kbd>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+const gridCards = [
+  ['🤖 VIBE CODED WITH AI', 'Galaxy Life', 'An immersive 3D space travel and planetary survival simulator.'],
+  ['WEB DEVELOPMENT', 'Budgeting app', 'A web app where you can input all your habits and generate future transactions.'],
+  ['3D MODELING', 'Beaming video', 'A transporter beaming video modeled and rendered in Blender.'],
+];
+
+function CardGrid() {
+  return (
+    <div className="museum-prop old-grid">
+      <div className="old-filters">
+        <div><b>SECTOR ARCHIVE KEYWORD SEARCH</b><span>🔍 Search titles, descriptions...</span></div>
+        <div><b>SECTOR CLASSIFICATION</b><span>ALL ▼</span></div>
+        <div><b>DEVELOPMENT TYPE</b><span><i>ALL</i><i>AI</i><i>HAND-CODED</i></span></div>
+      </div>
+      <div className="old-cards">
+        {gridCards.map(([chip, title, description], index) => (
+          <article key={title} data-ai={index === 0 || undefined}>
+            <span className="old-chip">{chip}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <kbd>[ ACTIVATE HOLOGRAM ⚡ ]</kbd>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function History() {
+  return (
+    <>
+      <OldClock />
+      <TacticalMap />
+      <InterestsWindow />
+      <FlipCard />
+      <CardGrid />
+    </>
+  );
+}

@@ -80,6 +80,9 @@ export default function AresMuseum() {
             <p>
               Now the <span className="highlight-cyan">Dynamic Island</span> at the top shows where you are in the city. The <span className="highlight-amber">“Where to?”</span> signpost beside it lists each destination with its biking time and distance.
             </p>
+            <p>
+              When I travel, the clock, island and signpost <span className="highlight-cyan">merge into one</span> and I bike across the city inside. The next page opens right away, so the ride never slows it down.
+            </p>
           </div>
         </div>
 

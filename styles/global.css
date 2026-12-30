@@ -205,6 +205,16 @@ body {
   transition: border-radius var(--city-hud-motion);
 }
 
+/* During a ride, IslandRide draws one shape behind all three pieces and sets these variables. */
+.city-header[data-ride="merge"] :is(.city-island, .island-directions-button) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.city-header[data-ride] :is(.city-island, .island-directions-button) { opacity: var(--island-content, 1); }
+.city-header[data-ride] .island-directions-button { transform: translateX(calc(-1 * var(--island-shift, 0px))); }
+
 .city-island[data-expanded="true"] {
   max-height: var(--island-available-height, calc(100dvh - var(--city-header-top) - 10px));
   overflow-y: auto;

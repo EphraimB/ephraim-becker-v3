@@ -6,7 +6,7 @@ import { advanceSpring, mergeOutline, outerShift, ramp } from '../lib/island-mer
 import styles from './IslandRide.module.css';
 
 // Long enough to watch the ride. The page itself never waits for it.
-const RIDE_DURATION = 2900;
+const RIDE_DURATION = 2200;
 const STILL_FADE = 0.2;
 
 function Wheel({ x }) {

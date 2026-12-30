@@ -1,0 +1,39 @@
+# Ares City OS
+
+Ephraim Becker's personal website, presented as a city on Mars. Live at https://ephraimbecker.com.
+
+The structure, design and coding rules are here, and they apply to every change:
+
+@docs/ares-city-rules.md
+
+Read `docs/ares-city-context.md` before designing anything new.
+
+## Commands
+
+- `npm run dev`: local development
+- `npm run build`: static export to `out/`
+- `npm start`: preview the export with `serve`. Don't change it back to `next start`, which doesn't support `output: 'export'`.
+
+There are no tests or linter. Check a change by running the build, then looking at the affected pages at phone and desktop widths. The main mobile breakpoint is 900px.
+
+## World building
+
+New UI must be something that exists inside Ares City: a place, a device or a city service. Matching the colors isn't enough. A "View projects" button and featured project cards were removed from the homepage for this reason, so don't propose them there again. For a new visible element, describe the idea or show a mockup before building it.
+
+Write site text in plain, first-person sentences.
+
+## Things that are easy to miss
+
+- **Adding a sector** takes four changes: the page in `app/`, an entry in `lib/city-navigation.js`, its background, theme and name in `components/ClientLayoutWrapper.js`, and `public/assets/svgs/nav_<icon>.svg`.
+- **The museum describes the site.** When navigation, the clock or the way the site is built changes, update the matching exhibit in `app/museum/page.js`.
+- **Pages are prerendered at build time.** Anything based on the current time or the browser must be set in an effect, as `useMarsTime` does, or it will be stale or cause a hydration mismatch.
+- **Portfolio search, filters, sort and view live in the URL.** Read them with `usePortfolioCriteria` and change them through the URL, not separate React state, so links and the back button keep working.
+- **Interest artwork is cached by version.** After editing an interest slide's SVG, raise the `?v=` number in `components/InterestVisuals.js`.
+- **Motion** needs a `prefers-reduced-motion` fallback, in both CSS and JavaScript animations.
+- **Page images** should be WebP, sized for how large they display.
+
+## Git
+
+- Branch from `dev` as `feature/<name>` and open pull requests into `dev`.
+- `main` is the live site. Merging `dev` into `main` deploys it through Cloudflare Pages, so only do that when asked.
+- Start commit subjects with `feat:`, `fix:`, `perf:` or `chore:`.

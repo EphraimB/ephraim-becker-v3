@@ -18,6 +18,12 @@ body:has([data-scene="search"]) .city-header:not([data-ride], :has([aria-expande
 /* The island's search has no close button here, so the words can use its space */
 body:has(.museum) .island-navigation[inert] .island-search-row { grid-template-columns: minmax(0, 1fr); }
 
+/* At the old park, the island names each part of it */
+body:has([data-scene="park"]) .city-header:not([data-ride], :has([aria-expanded="true"])) .city-island {
+  border-color: var(--city-hud-focus);
+  transform: scale(1.06);
+}
+
 /* Pieces beside the one being explained step back */
 body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:not([data-ride], :has([aria-expanded="true"]))
   :is(.island-directions-button, [aria-controls="solar-clock-dialog"]),
@@ -32,7 +38,7 @@ body:has(:is([data-scene="clock"], [data-scene="clock-idea"], [data-scene="two-c
   [aria-controls="solar-clock-dialog"] { opacity: 0; transition-duration: .1s; }
 
 /* The whole header gives way */
-body:has(:is([data-scene="ride"], [data-scene="plain-text"], [data-scene="old-clock"])) .city-header:not([data-ride], :has([aria-expanded="true"]))
+body:has(:is([data-scene="ride"], [data-scene="plain-text"], [data-scene="old-clock"], [data-scene="ask"], [data-whole-page])) .city-header:not([data-ride], :has([aria-expanded="true"]))
   :is(.city-island, .island-directions-button, [aria-controls="solar-clock-dialog"]),
 body:has([data-stage="map"]) .city-header:not([data-ride], :has([aria-expanded="true"]))
   :is(.city-island, [aria-controls="solar-clock-dialog"]) { opacity: 0; }

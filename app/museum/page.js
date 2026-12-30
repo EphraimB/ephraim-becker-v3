@@ -3,24 +3,27 @@
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react';
 import { citySectors } from '../../lib/city-navigation';
 import { previewIsland } from '../../lib/island-preview';
+import BeforeAresCity from './BeforeAresCity';
 import EasterEggs, { SEARCH_EXAMPLE } from './EasterEggs';
+import Experiments from './Experiments';
 import History from './History';
 import HowItWorks from './HowItWorks';
-import { exhibits, stops } from './stops';
+import { wantsLessMotion } from './motion';
+import { exhibits, oldViews, stops } from './stops';
 import './styles.css';
 import './header.css';
 import './how-it-works.css';
 import './easter-eggs.css';
+import './experiments.css';
 import './history.css';
+import './before-ares-city.css';
 
 // A stop counts as seen once someone stays this long. Stops they scroll past sooner are remembered as skipped.
 const SEEN_AFTER = 700;
 // The next stop begins once it's this far up the window.
 const READING_LINE = 0.3;
 
-const wantsLessMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const entrance = { at: 0, moved: false, seen: new Set(), skipped: new Set() };
+const entrance = { at: 0, furthest: 0, moved: false, seen: new Set(), skipped: new Set() };
 
 function visit(state, action) {
   if (action.type === 'see') {
@@ -34,23 +37,29 @@ function visit(state, action) {
     for (let stop = state.at; stop < to; stop++) if (!state.seen.has(stop)) skipped.add(stop);
   }
   skipped.delete(to);
-  return { ...state, at: to, moved: state.moved || moved, skipped };
+  return { ...state, at: to, furthest: Math.max(state.furthest, to), moved: state.moved || moved, skipped };
 }
 
-function useStage({ stages }, at) {
+function useStage({ stages, repeat }, at) {
   const [progress, setProgress] = useState({ at, step: 0 });
 
   useEffect(() => {
     if (!stages) return;
-    const timers = stages.map(([, start], step) => setTimeout(() => setProgress({ at, step }), start));
+    const repeats = repeat && !wantsLessMotion();
+    let timers;
+    const play = () => {
+      timers = stages.map(([, start], step) => setTimeout(() => setProgress({ at, step }), start));
+      if (repeats) timers.push(setTimeout(play, repeat));
+    };
+    play();
     return () => timers.forEach(clearTimeout);
-  }, [at, stages]);
+  }, [at, stages, repeat]);
 
-  return stages?.[progress.at === at ? progress.step : 0][0];
+  return stages?.[progress.at === at ? progress.step : 0] ?? [];
 }
 
-// Changes the real Dynamic Island for the two stops about it. Returns the sector being shown, if any.
-function useIslandScene(scene) {
+// Changes the real Dynamic Island for the stops about it and at old places. Returns the sector being shown, if any.
+function useIslandScene(scene, place) {
   const [visiting, setVisiting] = useState(null);
 
   useEffect(() => {
@@ -77,6 +86,8 @@ function useIslandScene(scene) {
           if (letters === SEARCH_EXAMPLE.length) clearInterval(timer);
         }, 65);
       }
+    } else if (place) {
+      previewIsland({ title: place });
     }
 
     return () => {
@@ -84,23 +95,26 @@ function useIslandScene(scene) {
       previewIsland(null);
       setVisiting(null);
     };
-  }, [scene]);
+  }, [scene, place]);
 
   return visiting;
 }
 
 export default function AresMuseum() {
-  const [{ at, moved, seen, skipped }, dispatch] = useReducer(visit, entrance);
+  const [{ at, furthest, moved, seen, skipped }, dispatch] = useReducer(visit, entrance);
   const track = useRef(null);
   const next = useRef(null);
+  const tabs = useRef(null);
   const jumping = useRef(false);
 
   const stop = stops[at];
   const { scene, exhibit } = stop;
   const following = stops[at + 1];
-  const stage = useStage(stop, at);
-  const visiting = useIslandScene(scene);
-  const view = visiting ?? stop.view ?? '/museum';
+  const [stage, , shown] = useStage(stop, at);
+  const visiting = useIslandScene(scene, shown?.place);
+  const view = visiting ?? shown?.view ?? stop.view ?? '/museum';
+  // The last exhibits have a lot of pictures, so each one loads them when the visitor is a stop away.
+  const reached = (name) => furthest >= stops.findIndex((other) => other.scene === name) - 1;
 
   // The page is a long empty track. How far it has scrolled decides which stop shows.
   function followScroll() {
@@ -151,6 +165,16 @@ export default function AresMuseum() {
     return () => clearTimeout(timer);
   }, [at]);
 
+  // On a phone, the exhibits don't all fit, so the row slides to keep the current one in the middle.
+  useEffect(() => {
+    const row = tabs.current;
+    const { offsetLeft, offsetWidth } = row.children[exhibit];
+    row.scrollTo({
+      left: offsetLeft - (row.clientWidth - offsetWidth) / 2,
+      behavior: wantsLessMotion() ? 'instant' : 'smooth',
+    });
+  }, [exhibit]);
+
   // If nobody moves for a while, the next label lifts to show there's more.
   useEffect(() => {
     if (wantsLessMotion()) return;
@@ -177,7 +201,8 @@ export default function AresMuseum() {
   }
 
   return (
-    <div className="museum page-scroll" data-scene={scene} data-stage={stage} data-moved={moved || undefined}>
+    <div className="museum page-scroll" data-scene={scene} data-stage={stage} data-moved={moved || undefined}
+      data-whole-page={stop.wholePage}>
       <h1 className="island-visually-hidden">Ares City Museum</h1>
 
       {/* Everything the stops change on the page. It only illustrates the labels, so nobody needs to reach it. */}
@@ -186,9 +211,15 @@ export default function AresMuseum() {
           <div key={route} className="museum-view" data-here={route === view || undefined}
             style={{ backgroundImage: route === '/museum' || moved ? `url('${background}')` : undefined }} />
         ))}
+        {Object.entries(oldViews).map(([name, background]) => (
+          <div key={name} className="museum-view" data-view={name} data-here={name === view || undefined}
+            style={{ backgroundImage: reached('ask') ? `url('${background}')` : undefined }} />
+        ))}
         <HowItWorks scene={scene} />
         <EasterEggs scene={scene} />
+        <Experiments scene={scene} stage={stage} ready={reached('ask')} />
         <History />
+        <BeforeAresCity scene={scene} stage={stage} ready={reached('first-plan')} />
       </div>
 
       <div ref={track} className="museum-track" style={{ '--stops': stops.length }} aria-hidden="true" />
@@ -200,7 +231,8 @@ export default function AresMuseum() {
         </button>
 
         <div className="museum-label">
-          <nav className="museum-exhibits" aria-label="Exhibits">
+          <nav ref={tabs} className="museum-exhibits" aria-label="Exhibits"
+            data-first={exhibit === 0 || undefined} data-last={exhibit === exhibits.length - 1 || undefined}>
             {exhibits.map((name, index) => (
               <button key={name} type="button" aria-current={index === exhibit || undefined}
                 onClick={() => goTo(stops.findIndex((other) => other.exhibit === index), { jumped: true })}>

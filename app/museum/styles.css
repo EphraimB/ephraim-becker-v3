@@ -81,9 +81,10 @@ body:has(.museum) {
   box-shadow: 0 8px 26px #0008;
 }
 
-.museum-exhibits { display: flex; gap: 4px; padding: 6px 8px 0; }
+.museum-exhibits { display: flex; gap: 4px; padding: 6px 8px 0; overflow-x: auto; scrollbar-width: none; }
+.museum-exhibits::-webkit-scrollbar { display: none; }
 .museum-exhibits button {
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   min-height: 46px;
   padding: 4px 8px 6px;
   border: 0;
@@ -169,7 +170,16 @@ body:has(.museum) {
   .museum-track { height: calc(var(--stops) * 75svh); margin-bottom: 25svh; }
   .museum-card { padding: 7px 17px 15px; font-size: 1rem; }
   .museum-card h2 { font-size: 1.3rem; }
-  .museum-exhibits button { padding-inline: 6px; font-size: .94rem; }
+  .museum-exhibits button { min-width: 112px; padding-inline: 9px; font-size: .94rem; }
+  /* The exhibits don't all fit, so the row slides and fades out where there are more */
+  .museum-exhibits {
+    --fade-left: 26px;
+    --fade-right: 26px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  }
+  .museum-exhibits[data-first] { --fade-left: 0px; }
+  .museum-exhibits[data-last] { --fade-right: 0px; }
 }
 @media (max-width: 900px) and (max-height: 720px) {
   body:has(.museum) { --middle: 33svh; }

@@ -1,9 +1,20 @@
-// The museum's three exhibits and what each stop says. The page shows the stops in this order.
+// The museum's five exhibits and what each stop says. The page shows the stops in this order.
 //
-// `scene` picks what changes on the site at that stop (see HowItWorks.js, EasterEggs.js, History.js and header.css).
-// `view` is the sector whose background shows behind it. Without one, it's the museum's own.
-// `stages` are the steps a scene goes through: a name and the time it starts, in milliseconds.
-export const exhibits = ['How it works', 'Easter eggs', 'History'];
+// `scene` picks what changes on the site at that stop (see header.css and the component named after each exhibit).
+// `view` is the background behind it: a sector's route or a name from `oldViews`. Without one, it's the museum's own.
+// `stages` are the steps a scene goes through: a name and the time it starts, in milliseconds. A step can also change
+// the `view`, and the `place` the Dynamic Island shows. `repeat` is when the steps start over.
+// `wholePage` means an older website covers everything, including the header.
+export const exhibits = ['How it works', 'Easter eggs', 'Experiments', 'History', 'Before Ares City'];
+
+// Backgrounds of places that are no longer in the city.
+export const oldViews = {
+  'old-suite': '/assets/images/museum/old-suite.webp',
+  'old-park': '/assets/images/museum/old-park.webp',
+  'old-sensory-garden': '/assets/images/museum/old-sensory-garden.webp',
+  'old-campfire': '/assets/images/museum/old-campfire.webp',
+  'old-research-lab': '/assets/images/museum/old-research-lab.webp',
+};
 
 export const stops = [
   {
@@ -67,28 +78,99 @@ export const stops = [
     text: 'The search in the Portfolio Archives understands sentences. Try “oldest projects first”.',
   },
   {
-    exhibit: 2, scene: 'old-clock',
+    exhibit: 2, scene: 'ask', view: 'old-suite',
+    title: 'Ask me anything',
+    text: 'For a while, you could only learn about me by picking questions from a list. It was slow and tiring, and it hid my work.',
+  },
+  {
+    exhibit: 2, scene: 'park', repeat: 9900,
+    stages: [
+      ['park', 0, { view: 'old-park', place: 'Ares City Park' }],
+      ['garden', 3300, { view: 'old-sensory-garden', place: 'Sensory Garden' }],
+      ['campfire', 6600, { view: 'old-campfire', place: 'Meetup Campfire' }],
+    ],
+    title: 'The neurodiversity park',
+    text: 'This started as a story, then became a museum exhibit, and then a park with a sensory garden and a campfire. I kept redesigning it for six days, but it never felt right.',
+  },
+  {
+    exhibit: 2, scene: 'lab', view: 'old-research-lab',
+    stages: [
+      ['pill', 0, { place: 'Research Lab' }],
+      ['brain', 3000, { place: 'Research Lab' }],
+      ['free', 6000, { place: 'Research Lab' }],
+    ],
+    title: 'The Research Lab',
+    text: 'I had a cool idea: you swallow a pill, and it builds a computer inside your brain. You wouldn’t need a phone or any other device. The page looked ugly, and the idea could turn people away.',
+  },
+  {
+    exhibit: 2, scene: 'noticing', view: '/',
+    title: 'The homepage that noticed you',
+    text: 'I tried to imitate a brain-computer interface by guessing what you were thinking from how you moved your mouse or scrolled on your phone. It was too complex for me, but I may come back to it.',
+  },
+  {
+    exhibit: 3, scene: 'old-clock',
     title: 'The old clock',
     text: 'Before the globe, the time was one line of text at the top of every page. I replaced it in December 2026.',
   },
   {
-    exhibit: 2, scene: 'old-map', stages: [['tab', 0], ['drawer', 2000], ['list', 7000]],
+    exhibit: 3, scene: 'old-map', stages: [['tab', 0], ['drawer', 2000], ['list', 7000]],
     title: 'The tactical map',
     text: 'A tab on the left opened this drawer, but it wasn’t obvious to other people that they could click it. I replaced the tab and the drawer with “Where to?”, which is easier and faster.',
   },
   {
-    exhibit: 2, scene: 'old-labels', stages: [['today', 0], ['before', 1300]],
+    exhibit: 3, scene: 'old-labels', stages: [['today', 0], ['before', 1300]],
     title: 'Slashes and brackets',
     text: 'Headings used to start with // and buttons were wrapped in [ ]. I got rid of them because they were ugly.',
   },
   {
-    exhibit: 2, scene: 'old-cards', view: '/portfolio', stages: [['front', 0], ['back', 1700], ['grid', 4300], ['rack', 7800]],
+    exhibit: 3, scene: 'old-cards', view: '/portfolio', stages: [['front', 0], ['back', 1700], ['grid', 4300], ['rack', 7800]],
     title: 'The old project cards',
     text: 'My projects started as cards you flipped over. Then they were a grid under a panel of filters. I replaced it with the rack so employers, friends, family and curious strangers can see everything at a glance.',
   },
   {
-    exhibit: 2, scene: 'old-slates', view: '/portfolio', stages: [['shiny', 0], ['flat', 3600]],
+    exhibit: 3, scene: 'old-slates', view: '/portfolio', stages: [['shiny', 0], ['flat', 3600]],
     title: 'The first glass slates',
     text: 'My first glass slates had shiny edges, a glare and a copper glow. They reminded me of Android 2.3 Gingerbread, so I made them flat.',
+  },
+  {
+    exhibit: 4, scene: 'first-plan', stages: [['plan', 0], ['map', 4600]],
+    title: 'The first plan',
+    text: 'I love sci-fi, and I love imagining life on Mars. My first plan was a Mars base where every page was a room. A month later, it became a city.',
+  },
+  {
+    exhibit: 4, scene: 'mega-plan',
+    stages: [['split', 0], ['app', 3600], ['gone', 9200, { view: '/', place: 'Citizen Suite' }]],
+    title: 'The mega website I planned',
+    text: 'Version three was going to be a mega website, with each old feature in its own Docker app. A year and a half alone on the budgeting app wore me out, and I was back in college. So in summer 2026, I made Ares City, a static website.',
+  },
+  {
+    exhibit: 4, scene: 'second-site', wholePage: true,
+    title: 'My second website',
+    text: 'I made it in 2024 to learn Next.js and get a better look. Everything was glass, and my name at the top was in my own handwriting.',
+  },
+  {
+    exhibit: 4, scene: 'pi-age', wholePage: true,
+    title: 'My age in pi',
+    text: 'Before Mars years, my second website showed my age in pi. The border filled up as my next pi birthday got closer.',
+  },
+  {
+    exhibit: 4, scene: 'wheel', wholePage: true,
+    title: 'The wheel',
+    text: 'My first website had a wheel for a menu, with my face in the middle. I still love it.',
+  },
+  {
+    exhibit: 4, scene: 'whole-life', wholePage: true,
+    title: 'My whole life in one place',
+    text: 'My first website was about my life with autism. It had my diary, my college classes and a budget planner. PHP got painful and the website got too personal, so I left it in January 2023.',
+  },
+  {
+    exhibit: 4, scene: 'budget', wholePage: true,
+    title: 'The budget that ran itself',
+    text: 'I had a cool budgeting app. Every expense I added became a cron job, a timer on the server, so my balance updated by itself. It even scheduled my wishlist for days I could afford it.',
+  },
+  {
+    exhibit: 4, scene: 'day-one', wholePage: true,
+    title: 'Day one',
+    text: 'I started my first website on July 31, 2021, to learn web coding, share my life and have a place of my own. I called it finished the next day, then kept working on it for a year and a half.',
   },
 ];

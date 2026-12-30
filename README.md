@@ -56,7 +56,7 @@ Most of the text lives in `data/`, so it can change without touching any compone
 
 | File | What it holds |
 | --- | --- |
-| `data/personal.json` | Name, bio, birth date, profile photo and social links |
+| `data/personal.json` | Name, studies, bio, birth date, profile photo and social links |
 | `data/interests.json` | Interests and their slides |
 | `data/projects.json` | Projects and what their slates show |
 
@@ -69,7 +69,7 @@ Add an entry to `data/projects.json`. These fields control its slate in the rack
 | Field | What it does |
 | --- | --- |
 | `shelf` | The shelf it sits on. A new name adds a new shelf |
-| `made` | Its maker's mark: `hand` or `ai`. Leave it out for no mark |
+| `made` | Its maker's mark: `"hand"`, `"ai"`, or `["hand", "ai"]` for both. Leave it out for no mark |
 | `hook` | The few words on the slate's edge. About 36 characters fit on a phone |
 | `story` | What I did, shown in the peek |
 | `front` | Its place at the front of the rack. Slates without a number follow, newest first |

@@ -1,44 +1,6 @@
-.portfolio-modal-title-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  min-width: 0;
-}
-
-.modal-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--city-hud-muted);
-  font-size: .92rem;
-}
-
-.modal-gallery-grid--multi {
-  grid-template-columns: repeat(2, 1fr) !important;
-}
-
-.modal-gallery-grid .gallery-thumbnail { min-width: 0; font: inherit; color: inherit; }
-.modal-gallery-grid .gallery-thumbnail:focus-visible { outline: 2px solid #ffdcbb; outline-offset: 2px; }
-.lightbox-overlay button:focus-visible { outline: 2px solid #ffdcbb !important; outline-offset: 3px; }
-
-.archive-gallery-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.modal-download-item:not(:last-child) {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-}
-
 /* ================= SLATE RACK (SlateRack.js) ================= */
 
-.portfolio-content-container {
+.portfolio-shell {
   --slate: linear-gradient(180deg, #4a2922, #2a1613);
   --slate-lit: linear-gradient(180deg, #8a4a3b, var(--city-hud-bg));
   --slate-face: #1c0b06;
@@ -48,22 +10,25 @@
   color: var(--city-hud-text);
 }
 
-/* A dark plate keeps this readable over the skyline */
-.portfolio-info-panel {
+/* The nameplate and the shelves share one row, so the rack gets the rest of the window */
+.rack-top { display: grid; flex: none; gap: 8px; margin-bottom: 10px; }
+.nameplate {
   display: flex;
   align-items: center;
-  gap: 4px 14px;
-  flex: none;
-  margin-bottom: 10px;
-  padding: 7px 16px 7px 8px;
-  border-radius: 12px;
-  background: rgba(6, 9, 20, .78);
+  gap: 12px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 5px 14px 5px 6px;
+  border: 1px solid var(--city-hud-border);
+  border-radius: 14px;
+  background: var(--slate-face);
 }
-.portfolio-info-panel:focus { outline: none; }
-.portfolio-info-text { flex: 1; color: var(--city-hud-muted); font-size: 1rem; }
+.nameplate img { flex: none; border: 1px solid var(--city-hud-focus); border-radius: 50%; }
+.nameplate-copy { flex: 1; min-width: 0; line-height: 1.25; }
+.nameplate-name, .nameplate-line { display: block; }
+.nameplate-name { font-size: 1.08rem; font-weight: 600; }
+.nameplate-line { color: var(--city-hud-muted); font-size: .92rem; }
 
-.mark-legend { display: flex; gap: 14px; color: var(--city-hud-muted); font-size: .92rem; list-style: none; }
-.mark-legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .makers-mark { display: block; flex: none; width: 18px; height: 18px; }
 
 .portfolio-result-count {
@@ -80,18 +45,24 @@
   clip-path: inset(50%);
 }
 
-.shelf-labels { display: flex; flex-wrap: wrap; flex: none; gap: 6px; margin-bottom: 10px; }
+.shelf-labels { display: flex; flex-wrap: wrap; gap: 6px; }
 .shelf-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 12px;
   border: 1px solid var(--city-hud-border);
   border-radius: 10px;
   background: var(--slate-face);
   color: var(--city-hud-muted);
-  font: 500 1rem var(--font-sans);
+  font: 500 .96rem var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
 }
+.shelf-label .makers-mark { width: 17px; height: 17px; }
+.shelf-count { font-size: .88em; }
 .shelf-label:hover { border-color: var(--city-hud-focus); }
 .shelf-label[aria-pressed="true"] {
   border-color: var(--city-hud-focus);
@@ -135,6 +106,7 @@
 .slate-title { font-size: 1.02rem; font-weight: 600; }
 .slate-star { color: var(--neon-amber); }
 .slate-hook { color: var(--city-hud-muted); font-size: .9rem; }
+.slate-marks { display: flex; gap: 5px; }
 .slate-facts { display: flex; align-items: center; gap: 12px; color: var(--city-hud-muted); font-size: .88rem; }
 .slate[data-pulled] .slate-edge { border-color: var(--city-hud-focus); background: var(--slate-lit); }
 
@@ -177,8 +149,6 @@
 .slate-copy { padding: 14px 16px 16px; font-size: 1.02rem; line-height: 1.45; }
 .slate-peek-title { margin-bottom: 6px; font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
 .slate-story {
-  display: flex;
-  gap: 12px;
   margin-top: 12px;
   padding: 11px 13px;
   border: 1px solid var(--city-hud-border);
@@ -186,7 +156,9 @@
   color: var(--city-hud-muted);
   font-size: .98rem;
 }
-.slate-story .makers-mark { width: 20px; height: 20px; margin-top: 2px; color: var(--city-hud-text); }
+.slate-made { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 3px; }
+.slate-made > span { display: inline-flex; align-items: center; gap: 8px; }
+.slate-made .makers-mark { width: 20px; height: 20px; color: var(--city-hud-text); }
 .slate-mark-button {
   border: 0;
   border-bottom: 1px solid var(--city-hud-muted);
@@ -220,9 +192,14 @@
 
 /* Wide screens: the rack stands on the left and the peek slides out beside it */
 @media (min-width: 901px) {
+  .rack-top, .slate-rack { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+  .rack-top { align-items: center; gap: 0; }
+  .shelf-labels { justify-content: space-between; margin-left: var(--slate-pull); }
+
   .slate-rack {
+    /* The slates share the height the window has left, so the whole rack stays in view */
+    --rack-step: clamp(40px, calc((100dvh - var(--city-hud-size) - 130px) / var(--rack-rows)), 49px);
     display: grid;
-    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
     /* The last row takes any extra height, so a tall peek never spreads the slates apart */
     grid-template-rows: repeat(var(--rack-rows), auto) 1fr;
   }
@@ -230,12 +207,16 @@
   .slate-heading, .slate-more { grid-column: 1; }
   .slate-heading { margin-bottom: calc(-1 * var(--slate-overlap)); }
   .slate-edge {
-    min-height: 58px;
-    padding-bottom: 12px;
+    height: calc(var(--rack-step) + var(--slate-overlap));
+    min-height: 0;
+    padding-top: 3px;
+    padding-bottom: 11px;
     transform: scaleX(calc(1 - var(--slate-depth) * .066));
     transform-origin: right;
     transition: transform .28s var(--slate-motion);
   }
+  .slate-thumb { height: min(40px, var(--rack-step) - 7px); }
+  .slate-title, .slate-hook { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .slate-edge:hover { transform: translateX(8px); }
   .slate[data-pulled] .slate-edge {
     border-right-color: transparent;
@@ -251,6 +232,8 @@
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: start;
+    flex-direction: column;
+    max-height: max(100dvh - var(--city-hud-size) - 118px, 440px);
     margin-left: var(--slate-pull);
     overflow: hidden;
     border: 1px solid var(--city-hud-focus);
@@ -258,28 +241,55 @@
     box-shadow: 0 14px 44px #000b;
   }
   /* Until the page knows the screen size, the first slate is the one pulled out */
-  .slate-rack:not([data-measured]) .slate:first-child .slate-peek { display: block; }
-  .slate-picture { aspect-ratio: 14 / 5; }
+  .slate[data-pulled] .slate-peek,
+  .slate-rack:not([data-measured]) .slate:first-child .slate-peek { display: flex; }
+  /* The picture gives up height first, so the words and buttons always show */
+  .slate-picture { flex: 0 1 250px; min-height: 110px; aspect-ratio: auto; }
+  .slate-copy { flex: none; }
+  .os-workspace:has(.slate-rack) { padding-bottom: 8px; }
   .slate-rack[data-used] .slate[data-pulled] .slate-peek { animation: slate-pull .32s var(--slate-motion); }
   @keyframes slate-pull { from { transform: translateX(-26px); } }
 }
 
-/* Small laptops and tablets: the title and the few words beneath it need the room more than the year does */
-@media (max-width: 1100px) {
-  .slate-year { display: none; }
+/* Short windows: tighter lines keep each slate's words whole */
+@media (min-width: 901px) and (max-height: 720px) {
+  .slate-edge { padding-top: 2px; padding-bottom: 10px; }
+  .slate-title, .slate-hook { line-height: 1.18; }
+  .slate-title { font-size: .98rem; }
+  .slate-hook { font-size: .86rem; }
+}
+
+/* Small laptops and tablets: names need the room more than years and counts do */
+@media (max-width: 1180px) {
+  .slate-year, .shelf-count { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nameplate-school { display: none; }
+  .shelf-labels { gap: 4px; }
+  .shelf-label { padding: 0 8px; font-size: .9rem; }
+}
+
+/* There's no room beside the signpost here, and the tip would cover the nameplate. Other sectors still show it */
+@media (max-width: 1039px) {
+  .os-workspace:has(.nameplate) .island-tip { display: none; }
 }
 
 /* Phones: a slate opens in its place in the stack */
 @media (max-width: 900px) {
-  .portfolio-content-container { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-  .portfolio-info-panel { flex-wrap: wrap; justify-content: space-between; padding: 8px 14px 9px 8px; }
-  .portfolio-info-text { order: 1; flex-basis: 100%; padding-left: 6px; font-size: .95rem; }
-  .mark-legend { gap: 10px; font-size: .88rem; }
-  .shelf-label { flex: auto; padding: 0 11px; font-size: .94rem; }
+  .workspace-deck:has(.slate-rack) { padding-bottom: env(safe-area-inset-bottom) !important; }
+  .nameplate { min-height: 50px; padding: 3px 14px 3px 4px; }
+  .nameplate-school, .shelf-long { display: none; }
+  .shelf-short { display: inline-block; }
+  .shelf-short::first-letter { text-transform: uppercase; }
+  /* One row. It scrolls sideways once there are more shelves than fit */
+  .shelf-labels { flex-wrap: nowrap; gap: 4px; margin: -3px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+  .shelf-label { flex: 1 0 auto; gap: 3px; padding: 0 7px; font-size: .9rem; }
+  .shelf-label .makers-mark { width: 16px; height: 16px; }
 
   .slate-rack { overflow-anchor: none; }
   .slate + .slate { margin-top: calc(-1 * var(--slate-overlap)); }
-  .slate-edge { position: relative; grid-template-columns: 58px minmax(0, 1fr) auto; padding: 5px 12px 13px 7px; }
+  .slate-edge { position: relative; grid-template-columns: 58px minmax(0, 1fr) auto; min-height: 55px; padding: 4px 12px 12px 7px; }
+  .slate-thumb { height: 38px; }
   .slate-peek-title { display: none; }
   .slate-peek {
     padding-bottom: 12px;
@@ -291,26 +301,7 @@
   @keyframes slate-reveal { from { transform: translateY(-14px); } }
 }
 
-dialog.portfolio-modal-overlay {
-  margin: 0;
-  border: 0;
-  max-width: none;
-  max-height: none;
-  color: inherit;
-}
-dialog.portfolio-modal-overlay:not([open]) { display: none; }
-dialog.portfolio-modal-overlay::backdrop { background: transparent; }
-
 @media (prefers-reduced-motion: reduce) {
   .slate-edge,
-  .slate-rack[data-used] .slate[data-pulled] :is(.slate-peek, .slate-picture img),
-  dialog.portfolio-modal-overlay,
-  .portfolio-modal-content,
-  .lightbox-overlay { animation: none; transition: none; }
-  .modal-gallery-grid .gallery-thumbnail,
-  .modal-gallery-grid .gallery-thumbnail-overlay,
-  .lightbox-overlay button { transition: none !important; }
-  .modal-gallery-grid .gallery-thumbnail:hover { transform: none; }
-  .lightbox-overlay .lightbox-arrow-btn:hover,
-  .lightbox-overlay .lightbox-arrow-btn:active { transform: translateY(-50%) !important; }
+  .slate-rack[data-used] .slate[data-pulled] :is(.slate-peek, .slate-picture img) { animation: none; transition: none; }
 }

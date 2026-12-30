@@ -100,7 +100,7 @@
     "links": [
       {
         "src": "/projects/downloads/wizardc.zip",
-        "description": "Download Version 7.3 Program",
+        "description": "Download the app",
         "type": "download"
       }
     ]
@@ -208,12 +208,13 @@
     "category": "Concepts",
     "title": "Biking Forecast & Planner XR (Concept)",
     "shelf": "3D & VR",
-    "hook": "A bike planner that floats in your room",
-    "story": "This is a design concept, not a working app. I learned how to design gestures like swiping, pinching and gripping.",
+    "hook": "A bike planner in your own room",
+    "made": ["hand", "ai"],
+    "story": "This is a design concept, not a working app. I designed it in Google Slides and used AI for the photos.",
     "thumb": "/projects/thumbs/biking-forecast-xr.webp",
     "description": "A mixed reality concept that helps cyclists plan rides, with virtual bikes, maps and forecasts in the space around them.",
-    "technologies": [],
-    "details": "This is an extended reality (XR) design concept, not a working app. Imagine swiping through virtual bikes in your own room, tapping one to add gear, then gripping the handlebars to preview a cycling trip in VR with a heads-up display (HUD). A floating timeline shows the 7-day forecast, and you pinch to zoom in on the route map.",
+    "technologies": ["Google Slides"],
+    "details": "This is an extended reality (XR) design concept, not a working app. I designed it in Google Slides and used AI for the photos. Imagine swiping through virtual bikes in your own room, tapping one to add gear, then gripping the handlebars to preview a cycling trip in VR with a heads-up display (HUD). A floating timeline shows the 7-day forecast, and you pinch to zoom in on the route map.",
     "takeaways": "I learned how to design physical gestures that feel intuitive, like swiping, pinching and gripping. Balancing useful details, like accessory weight and ETA forecasts, with an immersive interface is still a key principle in my spatial designs.",
     "started": "2026-05-20",
     "finished": "Concept Design",
@@ -222,12 +223,12 @@
     "links": [
       {
         "src": "/projects/downloads/Biking Forecast & Planner XR.pptx",
-        "description": "PowerPoint (.pptx)",
+        "description": "Download the PowerPoint",
         "type": "download"
       },
       {
         "src": "/projects/downloads/Biking Forecast & Planner XR.pdf",
-        "description": "PDF (.pdf)",
+        "description": "Download the PDF",
         "type": "download"
       }
     ]

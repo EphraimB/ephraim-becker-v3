@@ -7,7 +7,6 @@ const paths = {
 
 // The stamp on a slate that shows how the project was made. Set `labelled` when no text beside it says so.
 export default function MakersMark({ made, labelled = false }) {
-  if (!marks[made]) return null;
   const naming = labelled ? { role: 'img', 'aria-label': marks[made].label } : { 'aria-hidden': true };
 
   return (

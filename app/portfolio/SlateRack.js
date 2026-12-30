@@ -1,15 +1,15 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import ActionIcon from '../../components/ActionIcon';
-import { filterProjects, marks, shelves } from '../../lib/portfolio-search';
+import { filterProjects, marks, projectMarks, shelves } from '../../lib/portfolio-search';
 import { updatePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import MakersMark from './MakersMark';
+import Nameplate from './Nameplate';
+import ProjectLinks from './ProjectLinks';
 
 // A long shelf shows its first slates and keeps the rest further back, so the rack stays easy to scan.
 const RACK_LIMIT = 12;
 const FRONT_SLATES = 10;
-
-const linkLabels = { github: 'See the code', youtube: 'Watch the video', demo: 'Try it' };
 
 // Wide screens have room for a peek beside the rack, so one slate is always pulled out there.
 const wideScreen = '(min-width: 901px)';
@@ -22,20 +22,27 @@ const isWide = () => window.matchMedia(wideScreen).matches;
 const unknownWidth = () => null;
 
 function ShelfLabels({ criteria, selected }) {
-  const choices = [{ id: null, label: 'All' }, ...shelves];
-  // Pressing a maker's mark adds a label for its slates.
-  const mark = Object.values(marks).find(({ id }) => id === criteria.shelf);
-  if (mark) choices.push(mark);
+  const choices = [
+    { id: null, label: 'All' },
+    ...shelves,
+    ...Object.entries(marks).map(([made, mark]) => ({ ...mark, made })),
+  ];
 
   return (
     <div className="shelf-labels" role="group" aria-label="Shelves">
-      {choices.map(({ id, label }) => {
+      {choices.map(({ id, label, made, short }) => {
         const active = id === criteria.shelf;
         return (
           <button type="button" key={label} className="shelf-label" aria-pressed={active}
             ref={active ? selected : null}
             onClick={() => updatePortfolioCriteria({ ...criteria, shelf: id })}>
-            {label} <span className="shelf-count">{filterProjects({ ...criteria, shelf: id }).length}</span>
+            {made ? (
+              <>
+                <MakersMark made={made} />
+                <span><span className="shelf-long">{short[0]} </span><span className="shelf-short">{short[1]}</span></span>
+              </>
+            ) : label}{' '}
+            <span className="shelf-count">{filterProjects({ ...criteria, shelf: id }).length}</span>
           </button>
         );
       })}
@@ -47,7 +54,7 @@ function Slate({ entry, depth, pulled, onPull, onStep, onOpen, onMark }) {
   const { project, year } = entry;
   const peekId = `slate-peek-${project.id}`;
   const cover = project.cover || project.image || project.images?.[0];
-  const mark = marks[project.made];
+  const made = projectMarks(project);
 
   return (
     <li className="slate" data-archive-project={project.id} data-pulled={pulled || undefined}
@@ -73,7 +80,11 @@ function Slate({ entry, depth, pulled, onPull, onStep, onOpen, onMark }) {
           </span>{' '}
           <span className="slate-facts">
             <span className="slate-year">{year ?? project.status}</span>
-            <MakersMark made={project.made} labelled />
+            {made.length > 0 && (
+              <span className="slate-marks">
+                {made.map((mark) => <MakersMark key={mark.id} made={mark.made} labelled />)}
+              </span>
+            )}
           </span>
         </button>
       </h3>
@@ -89,14 +100,18 @@ function Slate({ entry, depth, pulled, onPull, onStep, onOpen, onMark }) {
           <p className="slate-peek-title" aria-hidden="true">{project.title}</p>
           <p>{project.description}</p>
           <div className="slate-story">
-            <MakersMark made={project.made} />
-            <div>
-              {mark && (
-                <button type="button" className="slate-mark-button" title={`See every slate ${mark.label.toLowerCase()}`}
-                  onClick={() => onMark(mark.id)}>{mark.label}</button>
-              )}
-              <p>{project.story}</p>
-            </div>
+            {made.length > 0 && (
+              <p className="slate-made">
+                {made.map(({ made: name, id, label }) => (
+                  <span key={id}>
+                    <MakersMark made={name} />
+                    <button type="button" className="slate-mark-button" title={`See every slate ${label.replace('Made', 'made')}`}
+                      onClick={() => onMark(id)}>{label}</button>
+                  </span>
+                ))}
+              </p>
+            )}
+            <p>{project.story}</p>
           </div>
           {project.technologies.length > 0 && (
             <p className="slate-tools"><strong>Built with</strong> {project.technologies.join(', ')}</p>
@@ -104,13 +119,9 @@ function Slate({ entry, depth, pulled, onPull, onStep, onOpen, onMark }) {
           <div className="slate-actions">
             <button type="button" className="slate-action slate-action--main" aria-haspopup="dialog"
               onClick={(event) => onOpen(project, event.currentTarget)}>
-              <ActionIcon name="hologram" /> Activate hologram
+              See the full project
             </button>
-            {project.links.filter(({ type }) => linkLabels[type]).map(({ src, type }) => (
-              <a key={src} className="slate-action" href={src} target="_blank" rel="noopener noreferrer">
-                {linkLabels[type]}
-              </a>
-            ))}
+            <ProjectLinks links={project.links.filter(({ type }) => type !== 'download')} />
           </div>
         </div>
       </div>
@@ -126,6 +137,7 @@ export default function SlateRack({ criteria, entries, onOpen }) {
   const [expandedRack, setExpandedRack] = useState(null);
   const wide = useSyncExternalStore(subscribeToWidth, isWide, unknownWidth);
 
+  const query = criteria.query.trim();
   const rackKey = JSON.stringify([criteria.shelf, criteria.query]);
   const shortened = entries.length > RACK_LIMIT && expandedRack !== rackKey;
   const visible = shortened ? entries.slice(0, FRONT_SLATES) : entries;
@@ -173,7 +185,13 @@ export default function SlateRack({ criteria, entries, onOpen }) {
 
   return (
     <>
-      <ShelfLabels criteria={criteria} selected={selectedShelf} />
+      <div className="rack-top">
+        <Nameplate />
+        <ShelfLabels criteria={criteria} selected={selectedShelf} />
+      </div>
+      <p className={`portfolio-result-count ${query ? '' : 'portfolio-result-count--quiet'}`} role="status">
+        {entries.length} {entries.length === 1 ? 'project' : 'projects'}{query && ` matching “${query}”`}
+      </p>
       {entries.length > 0 && (
         <ol className="slate-rack" ref={rack} data-measured={wide !== null || undefined}
           data-used={pulledId !== null || undefined}

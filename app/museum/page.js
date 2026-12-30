@@ -1,140 +1,272 @@
 'use client';
 
-import SectionHeader from '../../components/SectionHeader';
-import { MarsFace, useMarsTime } from '../../components/SolClock';
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react';
+import { citySectors } from '../../lib/city-navigation';
+import { previewIsland } from '../../lib/island-preview';
+import BeforeAresCity from './BeforeAresCity';
+import EasterEggs, { SEARCH_EXAMPLE } from './EasterEggs';
+import Experiments from './Experiments';
+import History from './History';
+import HowItWorks from './HowItWorks';
+import { wantsLessMotion } from './motion';
+import { exhibits, oldViews, stops } from './stops';
 import './styles.css';
+import './header.css';
+import './how-it-works.css';
+import './easter-eggs.css';
+import './experiments.css';
+import './history.css';
+import './before-ares-city.css';
 
-const earthTimeFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'UTC',
-  month: 'short',
-  day: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-  timeZoneName: 'short',
-});
+// A stop counts as seen once someone stays this long. Stops they scroll past sooner are remembered as skipped.
+const SEEN_AFTER = 700;
+// The next stop begins once it's this far up the window.
+const READING_LINE = 0.3;
+
+const entrance = { at: 0, furthest: 0, moved: false, seen: new Set(), skipped: new Set() };
+
+function visit(state, action) {
+  if (action.type === 'see') {
+    return state.seen.has(action.stop) ? state : { ...state, seen: new Set(state.seen).add(action.stop) };
+  }
+
+  const { to, jumped, moved } = action;
+  if (to === state.at) return moved && !state.moved ? { ...state, moved } : state;
+  const skipped = new Set(state.skipped);
+  if (!jumped) {
+    for (let stop = state.at; stop < to; stop++) if (!state.seen.has(stop)) skipped.add(stop);
+  }
+  skipped.delete(to);
+  return { ...state, at: to, furthest: Math.max(state.furthest, to), moved: state.moved || moved, skipped };
+}
+
+function useStage({ stages, repeat }, at) {
+  const [progress, setProgress] = useState({ at, step: 0 });
+
+  useEffect(() => {
+    if (!stages) return;
+    const repeats = repeat && !wantsLessMotion();
+    let timers;
+    const play = () => {
+      timers = stages.map(([, start], step) => setTimeout(() => setProgress({ at, step }), start));
+      if (repeats) timers.push(setTimeout(play, repeat));
+    };
+    play();
+    return () => timers.forEach(clearTimeout);
+  }, [at, stages, repeat]);
+
+  return stages?.[progress.at === at ? progress.step : 0] ?? [];
+}
+
+// Changes the real Dynamic Island for the stops about it and at old places. Returns the sector being shown, if any.
+function useIslandScene(scene, place) {
+  const [visiting, setVisiting] = useState(null);
+
+  useEffect(() => {
+    let timer;
+    const still = wantsLessMotion();
+
+    if (scene === 'island' && !still) {
+      // Start from the museum, where the visitor is, and go around the city.
+      const home = citySectors.findIndex(({ route }) => route === '/museum');
+      let steps = 0;
+      timer = setInterval(() => {
+        steps++;
+        const sector = citySectors[(home + steps) % citySectors.length];
+        previewIsland({ title: sector.title });
+        setVisiting(sector.route);
+      }, 2400);
+    } else if (scene === 'search') {
+      let letters = still ? SEARCH_EXAMPLE.length : 0;
+      previewIsland({ search: SEARCH_EXAMPLE.slice(0, letters) });
+      if (!still) {
+        timer = setInterval(() => {
+          letters++;
+          previewIsland({ search: SEARCH_EXAMPLE.slice(0, letters) });
+          if (letters === SEARCH_EXAMPLE.length) clearInterval(timer);
+        }, 65);
+      }
+    } else if (place) {
+      previewIsland({ title: place });
+    }
+
+    return () => {
+      clearInterval(timer);
+      previewIsland(null);
+      setVisiting(null);
+    };
+  }, [scene, place]);
+
+  return visiting;
+}
 
 export default function AresMuseum() {
-  const marsTime = useMarsTime();
-  const clockFacts = [
-    ['Mars year', marsTime?.year],
-    ['Sol', marsTime?.sol],
-    ['Sol fraction', marsTime && `0.${marsTime.fractionDigits}`],
-    ['Total sols', marsTime?.sols.toFixed(1)],
-    ['One sol', '1.0275 Earth days'],
-    ['Earth time', marsTime && earthTimeFormat.format(marsTime.timestamp)],
-  ];
+  const [{ at, furthest, moved, seen, skipped }, dispatch] = useReducer(visit, entrance);
+  const track = useRef(null);
+  const next = useRef(null);
+  const tabs = useRef(null);
+  const jumping = useRef(false);
+
+  const stop = stops[at];
+  const { scene, exhibit } = stop;
+  const following = stops[at + 1];
+  const [stage, , shown] = useStage(stop, at);
+  const visiting = useIslandScene(scene, shown?.place);
+  const view = visiting ?? shown?.view ?? stop.view ?? '/museum';
+  // The last exhibits have a lot of pictures, so each one loads them when the visitor is a stop away.
+  const reached = (name) => furthest >= stops.findIndex((other) => other.scene === name) - 1;
+
+  // The page is a long empty track. How far it has scrolled decides which stop shows.
+  function followScroll() {
+    const { top, height } = track.current.getBoundingClientRect();
+    const spot = Math.max(0, (window.innerHeight * READING_LINE - top) / (height / stops.length));
+    next.current.style.setProperty('--toward-next', (spot % 1).toFixed(3));
+    dispatch({
+      type: 'arrive',
+      to: Math.min(stops.length - 1, Math.floor(spot)),
+      moved: window.scrollY > 8,
+      jumped: jumping.current,
+    });
+    jumping.current = false;
+  }
+
+  function goTo(index, { jumped = false } = {}) {
+    const { top, height } = track.current.getBoundingClientRect();
+    const start = window.scrollY + top + (index + 0.1) * (height / stops.length) - window.innerHeight * READING_LINE;
+    jumping.current = jumped;
+    window.scrollTo({ top: index ? start : 0, behavior: 'instant' });
+    followScroll();
+  }
+
+  const onScroll = useEffectEvent(followScroll);
+  // Turning a phone changes the length of the track, so land on the same stop again.
+  const onTurn = useEffectEvent(() => goTo(at, { jumped: true }));
+
+  useEffect(() => {
+    let width = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth !== width && window.scrollY > 8) onTurn();
+      else onScroll();
+      width = window.innerWidth;
+    };
+    const scrolled = () => onScroll();
+
+    scrolled();
+    window.addEventListener('scroll', scrolled, { passive: true });
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('scroll', scrolled);
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => dispatch({ type: 'see', stop: at }), SEEN_AFTER);
+    return () => clearTimeout(timer);
+  }, [at]);
+
+  // On a phone, the exhibits don't all fit, so the row slides to keep the current one in the middle.
+  useEffect(() => {
+    const row = tabs.current;
+    const { offsetLeft, offsetWidth } = row.children[exhibit];
+    row.scrollTo({
+      left: offsetLeft - (row.clientWidth - offsetWidth) / 2,
+      behavior: wantsLessMotion() ? 'instant' : 'smooth',
+    });
+  }, [exhibit]);
+
+  // If nobody moves for a while, the next label lifts to show there's more.
+  useEffect(() => {
+    if (wantsLessMotion()) return;
+    let timer;
+    const lift = () => {
+      next.current.animate(
+        { translate: ['0 0', '0 -16px', '0 0', '0 -8px', '0 0'] },
+        { duration: 1100, easing: 'ease-in-out' },
+      );
+      timer = setTimeout(lift, 8000);
+    };
+    timer = setTimeout(lift, moved ? 9000 : 3500);
+    return () => clearTimeout(timer);
+  }, [at, moved]);
+
+  function goBack() {
+    goTo(at - 1);
+    if (at === 1) next.current.focus({ preventScroll: true });
+  }
+
+  function goForward() {
+    dispatch({ type: 'see', stop: at });
+    goTo((at + 1) % stops.length);
+  }
 
   return (
-    <div className="citizen-card-shell museum-shell page-scroll">
-      {/* Walking Transit Sweeper Overlays */}
-      <div className="walking-motion-overlay museum-walking-overlay"></div>
+    <div className="museum page-scroll" data-scene={scene} data-stage={stage} data-moved={moved || undefined}
+      data-whole-page={stop.wholePage}>
+      <h1 className="island-visually-hidden">Ares City Museum</h1>
 
-      {/* Immersive Header Panel */}
-      <div className="museum-header">
-        <SectionHeader plain icon="museum">Ares City Museum of Web Engineering</SectionHeader>
+      {/* Everything the stops change on the page. It only illustrates the labels, so nobody needs to reach it. */}
+      <div inert>
+        {citySectors.map(({ route, background }) => (
+          <div key={route} className="museum-view" data-here={route === view || undefined}
+            style={{ backgroundImage: route === '/museum' || moved ? `url('${background}')` : undefined }} />
+        ))}
+        {Object.entries(oldViews).map(([name, background]) => (
+          <div key={name} className="museum-view" data-view={name} data-here={name === view || undefined}
+            style={{ backgroundImage: reached('ask') ? `url('${background}')` : undefined }} />
+        ))}
+        <HowItWorks scene={scene} />
+        <EasterEggs scene={scene} />
+        <Experiments scene={scene} stage={stage} ready={reached('ask')} />
+        <History />
+        <BeforeAresCity scene={scene} stage={stage} ready={reached('first-plan')} />
       </div>
 
-      {/* 3x2 Grid Container (Symmetrical 6-Card Layout) */}
-      <div className="museum-grid-container">
-        
-        {/* ROW 1 LEFT: PLAQUE 1 (SCI-FI INSPIRATION) */}
-        <div className="plaque-card">
-          <SectionHeader plain icon="rocket" as="h3" eyebrow="Exhibit 1: The sci-fi inspiration">
-            The Sci-Fi Passion & Ares Outpost
-          </SectionHeader>
-          <div className="plaque-body">
-            <p>
-              I’ve had a lifelong <span className="highlight-cyan">passion for science fiction</span>. It inspires me to push human potential and reimagine technology.
-            </p>
-            <p>
-              So instead of a standard developer portfolio, I built a place you can explore: <span className="highlight-amber">Ares City</span>, a habitat on Mars.
-            </p>
+      <div ref={track} className="museum-track" style={{ '--stops': stops.length }} aria-hidden="true" />
+
+      <div className="museum-dock">
+        <button type="button" className="museum-back" data-skipped={skipped.has(at - 1) || undefined}
+          disabled={at === 0} onClick={goBack}>
+          {at > 0 && <><span>{skipped.has(at - 1) ? 'You skipped:' : 'Back:'}</span> {stops[at - 1].title}</>}
+        </button>
+
+        <div className="museum-label">
+          <nav ref={tabs} className="museum-exhibits" aria-label="Exhibits"
+            data-first={exhibit === 0 || undefined} data-last={exhibit === exhibits.length - 1 || undefined}>
+            {exhibits.map((name, index) => (
+              <button key={name} type="button" aria-current={index === exhibit || undefined}
+                onClick={() => goTo(stops.findIndex((other) => other.exhibit === index), { jumped: true })}>
+                {name}
+                <span className="museum-marks" aria-hidden="true">
+                  {stops.map((other, number) => other.exhibit === index && (
+                    <i key={other.scene} data-seen={seen.has(number) || undefined} data-here={number === at || undefined} />
+                  ))}
+                </span>
+              </button>
+            ))}
+          </nav>
+          <div aria-live="polite">
+            {stops.map(({ scene: name, title, text }, index) => (
+              <section key={name} className="museum-card" data-here={index === at || undefined}>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </section>
+            ))}
           </div>
         </div>
 
-        {/* ROW 1 CENTER: PLAQUE 2 (SEO & 2D WEB) */}
-        <div className="plaque-card">
-          <SectionHeader plain icon="search" as="h3" eyebrow="Exhibit 2: Structural foundation">
-            Traditional 2D Web & SEO Pathways
-          </SectionHeader>
-          <div className="plaque-body">
-            <p>
-              Search engines can’t see inside heavy 3D worlds, which makes those sites hard to find. That’s why Ares City is a <span className="highlight-cyan">2D website built with Next.js</span>, with pages that search engines can read.
-            </p>
-            <p>
-              The realistic backgrounds and the navigation keep it immersive. Moving between pages should feel like <span className="highlight-amber">traveling to another part of the city</span>.
-            </p>
-          </div>
-        </div>
-
-        {/* ROW 1 RIGHT: PLAQUE 3 (RESPONSIVE NAV) */}
-        <div className="plaque-card">
-          <SectionHeader plain icon="compass" as="h3" eyebrow="Exhibit 3: Spatial transit">
-            Ares City Dynamic Island
-          </SectionHeader>
-          <div className="plaque-body">
-            <p>
-              I wanted navigation that felt like a sci-fi console and still worked well on a phone. My first plan was a full city map, like Google Maps, but it wouldn’t adapt well to different screens.
-            </p>
-            <p>
-              Now the <span className="highlight-cyan">Dynamic Island</span> at the top shows where you are in the city. The <span className="highlight-amber">“Where to?”</span> signpost beside it lists each destination with its biking time and distance.
-            </p>
-            <p>
-              When I travel, the clock, island and signpost <span className="highlight-cyan">merge into one</span> and I bike across the city inside. The next page opens right away, so the ride never slows it down.
-            </p>
-          </div>
-        </div>
-
-        {/* ROW 2 LEFT: PLAQUE 4 (SOLAR CLOCK) */}
-        <div className="plaque-card">
-          <SectionHeader plain icon="clock" as="h3" eyebrow="Exhibit 4: Planetary timekeeping">
-            Ares City Solar Clock
-          </SectionHeader>
-          <div className="plaque-body">
-            <p>
-              A day on Mars is called a sol. It lasts 24 hours, 39 minutes and 35 seconds.
-            </p>
-            <p>
-              This clock shows the <span className="highlight-cyan">Mars year, the sol and how much of the sol has passed</span>. It counts from the start of Mars Year 38, on November 12, 2024.
-            </p>
-
-            <div className="museum-clock">
-              <div className="museum-clock-face">
-                <MarsFace time={marsTime} />
-              </div>
-              <dl className="museum-clock-facts">
-                {clockFacts.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value ?? '––'}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </div>
-
-        {/* ROW 2 CENTER: PLAQUE 5 (AI PARTNERSHIP) */}
-        <div className="plaque-card">
-          <SectionHeader plain icon="spark" as="h3" eyebrow="Exhibit 5: Co-creation">
-            AI Partnership & "Vibe Coding"
-          </SectionHeader>
-          <div className="plaque-body">
-            <p>
-              I <span className="highlight-cyan">vibe coded</span> Ares City with AI. I directed the work, and AI generated the structure, calculated Mars time and set up the first styles.
-            </p>
-            <p>
-              Then I checked the math, refined the navigation and customized the colors to keep a hand-crafted feel.
-            </p>
-            <p>
-              The slates in the Portfolio Archives show how I made each project: a <span className="highlight-amber">hand</span> means I made it by hand, and a <span className="highlight-cyan">spark</span> means I made it with AI. Some have both.
-            </p>
-          </div>
-        </div>
-
+        <button ref={next} type="button" className="museum-next" onClick={goForward}>
+          <strong>
+            {!following ? 'Back to the start'
+              : !moved ? 'Scroll or press for next'
+                : following.exhibit !== exhibit ? <><span>Next exhibit:</span> {exhibits[following.exhibit]}</>
+                  : <><span>Next:</span> {following.title}</>}
+          </strong>
+          <small aria-hidden="true">
+            {following ? `${moved ? '' : `${following.title}. `}${following.text}` : 'That’s the whole museum. Thanks for visiting.'}
+          </small>
+        </button>
       </div>
-
     </div>
   );
 }

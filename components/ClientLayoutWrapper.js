@@ -2,23 +2,17 @@
 
 import { usePathname } from 'next/navigation';
 import DynamicIsland from './DynamicIsland';
+import { citySectors } from '../lib/city-navigation';
+
+const themes = { suite: 'suite', portfolio: 'metropolis', museum: 'quantum' };
 
 export default function ClientLayoutWrapper({ children }) {
   const pathname = usePathname();
 
-  let bgImage = '/assets/images/backgrounds/citizen-suite.webp';
-  let currentTheme = 'suite';
-  let hudSectorName = 'Citizen Suite';
-
-  if (pathname === '/portfolio') {
-    bgImage = '/assets/images/backgrounds/metropolis-core.webp';
-    currentTheme = 'metropolis';
-    hudSectorName = 'Portfolio Archives';
-  } else if (pathname === '/museum') {
-    bgImage = '/assets/images/backgrounds/ares-city-museum.webp';
-    currentTheme = 'quantum';
-    hudSectorName = 'Ares City Museum';
-  }
+  // An unknown address shows the Citizen Suite, the first sector.
+  const sector = citySectors.find(({ route }) => route === pathname) ?? citySectors[0];
+  const bgImage = sector.background;
+  const currentTheme = themes[sector.id];
 
   return (
     <>
@@ -34,7 +28,7 @@ export default function ClientLayoutWrapper({ children }) {
       <div className="hud-scanline"></div>
 
       <div className="os-workspace" data-theme={currentTheme}>
-        <DynamicIsland pathname={pathname} sectorName={hudSectorName} />
+        <DynamicIsland pathname={pathname} sectorName={sector.title} />
 
         <div className="workspace-deck">
           {children}

@@ -1,0 +1,69 @@
+/* What the museum does to the site's real header (components/DynamicIsland.js).
+   Only while nobody is using it: opening the signpost's list or starting a ride puts every piece back. */
+
+body:has(.museum) .city-header:not([data-ride]) :is(.city-island, .island-directions-button, [aria-controls="solar-clock-dialog"]) {
+  transition: opacity .45s, transform .85s var(--ease-out), border-color .4s, filter .18s;
+}
+
+/* The clock, island and signpost, as long as none of them is open */
+body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:not([data-ride], :has([aria-expanded="true"])) .city-island {
+  border-color: var(--city-hud-focus);
+  transform: translateY(calc(-1 * var(--to-header))) scale(var(--island-growth, 1.9));
+  transition-timing-function: linear, var(--ease-spring), linear;
+}
+body:has([data-scene="search"]) .city-header:not([data-ride], :has([aria-expanded="true"])) .city-island {
+  transform: translateY(calc(-1 * var(--to-header) - 120px)) scale(var(--island-growth, 1.9));
+}
+
+/* The island's search has no close button here, so the words can use its space */
+body:has(.museum) .island-navigation[inert] .island-search-row { grid-template-columns: minmax(0, 1fr); }
+
+/* At the old park, the island names each part of it */
+body:has([data-scene="park"]) .city-header:not([data-ride], :has([aria-expanded="true"])) .city-island {
+  border-color: var(--city-hud-focus);
+  transform: scale(1.06);
+}
+
+/* Pieces beside the one being explained step back */
+body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:not([data-ride], :has([aria-expanded="true"]))
+  :is(.island-directions-button, [aria-controls="solar-clock-dialog"]),
+body:has(:is([data-scene="signpost"], [data-scene="old-map"][data-stage="list"])) .city-header:not([data-ride], :has([aria-expanded="true"]))
+  :is(.city-island, [aria-controls="solar-clock-dialog"]) { opacity: .25; }
+
+body:has(:is([data-scene="signpost"], [data-scene="old-map"][data-stage="list"])) .city-header:not([data-ride], :has([aria-expanded="true"]))
+  .island-directions-button { border-color: var(--city-hud-focus); transform: scale(1.12); }
+
+/* The clock leaves the header while it's shown large */
+body:has(:is([data-scene="clock"], [data-scene="clock-idea"], [data-scene="two-clocks"])) .city-header:not([data-ride], :has([aria-expanded="true"]))
+  [aria-controls="solar-clock-dialog"] { opacity: 0; transition-duration: .1s; }
+
+/* The whole header gives way */
+body:has(:is([data-scene="ride"], [data-scene="plain-text"], [data-scene="old-clock"], [data-scene="ask"], [data-whole-page])) .city-header:not([data-ride], :has([aria-expanded="true"]))
+  :is(.city-island, .island-directions-button, [aria-controls="solar-clock-dialog"]),
+body:has([data-stage="map"]) .city-header:not([data-ride], :has([aria-expanded="true"]))
+  :is(.city-island, [aria-controls="solar-clock-dialog"]) { opacity: 0; }
+body:has([data-scene="ride"]) .city-header:not([data-ride], :has([aria-expanded="true"])) [aria-controls="solar-clock-dialog"] { transform: translateX(60%); }
+body:has([data-scene="ride"]) .city-header:not([data-ride], :has([aria-expanded="true"])) .island-directions-button { transform: translateX(-60%); }
+
+/* Its buttons still work, so show one that's pointed at or focused */
+body:has(.museum) .city-header:not([data-ride]) button:is(:hover, :focus-visible) { opacity: 1 !important; }
+
+/* The first-visit tip would cover what's being shown */
+body:has(.museum:not([data-scene="city"])) .island-tip { visibility: hidden; }
+
+/* The old drawer opened over the header */
+@media (max-width: 1350px) {
+  body:has([data-stage="drawer"]) .city-header:not([data-ride], :has([aria-expanded="true"]))
+    :is(.city-island, .island-directions-button, [aria-controls="solar-clock-dialog"]) { opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  body:has(.museum) { --island-growth: 1.72; }
+  body:has(.museum) .island-navigation[inert] input { font-size: .82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.museum) .city-header:not([data-ride]) :is(.city-island, .island-directions-button, [aria-controls="solar-clock-dialog"]) {
+    transition: none !important;
+  }
+}

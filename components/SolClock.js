@@ -75,7 +75,7 @@ export function MarsFace({ time, expanded = false }) {
   );
 }
 
-function EarthFace({ time }) {
+export function EarthFace({ time }) {
   return (
     <div className={`${styles.face} ${styles.earthFace}`}>
       <img
@@ -99,7 +99,7 @@ function EarthFace({ time }) {
   );
 }
 
-function readEarthTime(timestamp) {
+export function readEarthTime(timestamp) {
   const locale = navigator.languages;
   const time = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' });
   const date = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' });

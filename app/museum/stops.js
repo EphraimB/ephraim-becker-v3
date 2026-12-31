@@ -25,7 +25,7 @@ export const stops = [
   {
     exhibit: 0, scene: 'island',
     title: 'The Dynamic Island',
-    text: 'I love the Dynamic Island. It always shows where you are, and when you go somewhere else, the name and the view change with it. If you open something, like one of my interests or projects, it shows that too.',
+    text: 'I love the Dynamic Island. It always shows where you are, and when you go somewhere else, the name and the view change with it.',
   },
   {
     exhibit: 0, scene: 'clock',

@@ -31,7 +31,7 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 ## 🧭 Navigation Concept
 
 - The **city view** (`CityView.js`) is how people choose where to go. "Where to?" steps back until the page is a card beside previews of the other sectors, above the city. Each one has its plain name, biking time and distance. It opens by itself only on someone's first visit to the homepage. The previews are made from the pages' own parts (`PlacePreview.js`), not screenshots.
-- The **Dynamic Island** shows what's happening right now: the current sector, the city view's question, the bike ride, a search, or what someone has open. While something is open, "Where to?" splits off into its own button.
+- The **Dynamic Island** shows what's happening right now: the current sector, the city view's question, the bike ride, or a search. Opening an interest or a project, or moving through the museum, doesn't change it.
 - During a trip, the island shows the bike ride and counts down the minutes (`IslandRide.js`). The new page never waits for the ride.
 - Navigation uses plain names (Home, Projects, Museum) so it makes sense to people who have never been here. The sector names come second.
 - Sector transitions should feel smooth, avoiding harsh traditional web-page reloads.

@@ -23,7 +23,7 @@ My personal website, set in a city on Mars. Instead of scrolling through a stand
 ## Highlights
 
 - **The city view.** Press "Where to?" and you step back until you can see the whole city, with a preview of each place and how long it takes to bike there. Pick one to zoom in. It opens by itself the first time someone visits the homepage.
-- **A Dynamic Island for Ares City.** The bar at the top shows where you are and what you have open. Between pages, it shows me biking there and counts down the minutes, while the new page opens right away.
+- **A Dynamic Island for Ares City.** The bar at the top shows where you are. Between pages, it shows me biking there and counts down the minutes, while the new page opens right away.
 - **A working Mars clock.** It shows the Mars year, the sol (a day on Mars) and how much of the sol has passed. Open it to compare Mars and Earth time.
 - **Search that understands phrases.** Try "projects using Blender" or "projects between 2014 and 2016" in the archives.
 - **Shareable views.** Archive searches, shelves and open projects are saved in the URL, so you can link straight to them.

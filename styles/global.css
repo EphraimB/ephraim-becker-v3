@@ -344,7 +344,7 @@ body {
 }
 .city-header[data-island="city"] { --island-width: 500px; }
 .city-header[data-island="arrived"] { --island-width: 330px; }
-.city-header:is([data-island="live"], [data-island="search"], [data-island="preview-search"]) { --island-width: 430px; }
+.city-header:is([data-island="search"], [data-island="preview-search"]) { --island-width: 430px; }
 .city-header[data-island="preview"] { --island-width: 300px; }
 
 /* An enlarged picture fills the window */
@@ -365,7 +365,7 @@ body:has(.lightbox-overlay) .city-header { visibility: hidden; }
   color: var(--city-hud-text);
   transition: width .62s var(--spring), height .62s var(--spring);
 }
-.city-header:is([data-island="live"], [data-island="arrived"], [data-island^="preview"]) .city-island { height: max(var(--city-hud-size), 64px); }
+.city-header:is([data-island="arrived"], [data-island^="preview"]) .city-island { height: max(var(--city-hud-size), 64px); }
 
 .island-layer { height: 100%; animation: island-appear .3s both; }
 @keyframes island-appear { from { opacity: 0; filter: blur(8px); scale: .96; } }
@@ -453,7 +453,7 @@ body:has(.lightbox-overlay) .city-header { visibility: hidden; }
 }
 .island-split svg { width: 29px; height: 29px; }
 .island-split span { white-space: nowrap; }
-.city-header:not([data-island="live"], [data-island^="preview"]) .island-split { width: 0; margin-left: 0; opacity: 0; transform: translateX(-60px); }
+.city-header:not([data-island^="preview"]) .island-split { width: 0; margin-left: 0; opacity: 0; transform: translateX(-60px); }
 
 :is(.island-button, .island-split):hover { background: #fff0de; }
 :is(.island-button, .island-split):active { background: #f3cda5; }
@@ -633,10 +633,9 @@ body:has(.lightbox-overlay) .city-header { visibility: hidden; }
   .city-header { --piece-gap: 8px; --island-width: 302px; }
   .city-header[data-island="ride"] { --island-width: 372px; }
   .city-header:is([data-island="city"], [data-island="arrived"], [data-island="search"]) { --island-width: 302px; }
-  .city-header:is([data-island="live"], [data-island^="preview"]) { --island-width: 234px; }
+  .city-header[data-island^="preview"] { --island-width: 234px; }
 
   .island-row { gap: 9px; padding: 0 7px 0 14px; }
-  .city-header[data-search] .island-row { padding-left: 8px; }
   .island-words strong { font-size: 17px; }
   .island-words small { font-size: 13px; }
   .island-words--long strong { font-size: 15px; }
@@ -1454,7 +1453,7 @@ button.city-pill:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--city-header-clearance) 10px 10px; /* The island stays in view, showing what's open */
+  padding: var(--city-header-clearance) 10px 10px; /* The island stays in view */
   box-sizing: border-box;
 }
 

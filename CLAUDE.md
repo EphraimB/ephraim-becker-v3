@@ -24,7 +24,7 @@ Write site text in plain, first-person sentences.
 
 ## Things that are easy to miss
 
-- **Adding a sector** takes five changes: the page in `app/`, an entry with its names, spot in the city and background in `lib/city-navigation.js`, its theme in `components/ClientLayoutWrapper.js`, `public/assets/svgs/nav_<icon>.svg`, and its preview in `components/PlacePreview.js`.
+- **Adding a sector** takes four changes: the page in `app/`, an entry with its names, spot in the city and background in `lib/city-navigation.js`, its theme in `components/ClientLayoutWrapper.js`, and its preview in `components/PlacePreview.js`.
 - **The museum describes the site.** When navigation, the clock or the way the site is built changes, update the matching stop in `app/museum/stops.js`. Its How it works and Easter eggs scenes use the site's real header, clock, ride and project data. If the slates' look changes, restyle the copy in `app/museum/how-it-works.css` too. Experiments, History and Before Ares City show old versions, so leave them as they are.
 - **How it works says what something does now.** Why something was replaced belongs in the museum's History, and ideas that were dropped belong in Experiments.
 - **The first website was very personal.** The museum names its topics but never shows its entries, and the budget scenes use made-up amounts. Keep it that way.
@@ -32,7 +32,7 @@ Write site text in plain, first-person sentences.
 - **Portfolio search and the open shelf live in the URL.** Read them with `usePortfolioCriteria` and change them through the URL, not separate React state, so links and the back button keep working.
 - **Adding a project** only takes an entry in `data/projects.json`; the README lists its slate fields. Set `made` only when it's known how the project was made.
 - **Interest artwork is cached by version.** After editing an interest slide's SVG, raise the `?v=` number in `components/InterestVisuals.js`.
-- **The Dynamic Island shows what's open.** A page tells it with `useLiveActivity` (`lib/island-content.js`).
+- **The Dynamic Island stays the same while someone reads.** Showing the open interest, project or museum stop in it was tried and removed, so don't add it back. Only the museum's demonstrations change it, with `previewIsland` (`lib/island-content.js`).
 - **City view previews use the pages' own components**, so those must work twice on one page: no fixed ids that matter, and nothing that changes the whole document while closed.
 - **Motion** needs a `prefers-reduced-motion` fallback, in both CSS and JavaScript animations.
 - **Page images** should be WebP, sized for how large they display.

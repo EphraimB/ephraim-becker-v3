@@ -21,6 +21,3 @@ export const BicycleIcon = () => (
     <path d="m5 17 4.8-7 3 7H5m7.8 0 3.1-7H9.8m9.2 7-3.4-11H19M8 8h3" />
   </Icon>
 );
-
-// One of the drawings in public/assets/svgs, such as `nav_museum` or `interest_music`.
-export const CityIcon = ({ name }) => <Icon width="1.4"><use href={`/assets/svgs/${name}.svg#icon`} /></Icon>;

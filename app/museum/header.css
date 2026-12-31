@@ -1,18 +1,23 @@
 /* What the museum does to the site's real header (components/DynamicIsland.js).
    Only while the island is showing the museum: riding or stepping back to see the city puts every piece back. */
 
-body:has(.museum) .city-header:is([data-island="live"], [data-island^="preview"]) :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) {
+body:has(.museum) .city-header:is([data-island="rest"], [data-island^="preview"]) :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) {
   transition: width .62s var(--spring), height .62s var(--spring), margin .62s var(--spring), opacity .45s, transform .85s var(--ease-out), border-color .4s, filter .18s;
 }
 
-/* The island grows in the middle of the page */
-body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:is([data-island="live"], [data-island^="preview"]) .city-island {
+/* The island grows in the middle of the page. At rest, it's wider and only has the clock beside it. */
+body:has(.museum) .city-header { --island-growth: 1.9; --island-shift: 0px; }
+body:has(.museum) .city-header[data-island="rest"] {
+  --island-growth: 1.4;
+  --island-shift: calc((var(--city-hud-size) + var(--piece-gap)) / -2);
+}
+body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:is([data-island="rest"], [data-island^="preview"]) .city-island {
   border-color: var(--city-hud-focus);
-  transform: translateY(calc(-1 * var(--to-header))) scale(var(--island-growth, 1.9));
+  transform: translate(var(--island-shift), calc(-1 * var(--to-header))) scale(var(--island-growth));
   transition-timing-function: var(--spring), var(--spring), var(--spring), linear, var(--ease-spring), linear;
 }
-body:has([data-scene="search"]) .city-header:is([data-island="live"], [data-island^="preview"]) .city-island {
-  transform: translateY(calc(-1 * var(--to-header) - 120px)) scale(var(--island-growth, 1.9));
+body:has([data-scene="search"]) .city-header:is([data-island="rest"], [data-island^="preview"]) .city-island {
+  transform: translate(var(--island-shift), calc(-1 * var(--to-header) - 120px)) scale(var(--island-growth));
 }
 
 /* At the old park, the island names each part of it */
@@ -22,21 +27,22 @@ body:has([data-scene="park"]) .city-header[data-island="preview"] .city-island {
 }
 
 /* Pieces beside the one being explained step back */
-body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:is([data-island="live"], [data-island^="preview"])
+body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:is([data-island="rest"], [data-island^="preview"])
   :is(.island-split, [aria-controls="solar-clock-dialog"]),
-body:has([data-scene="where-to"]) .city-header[data-island="live"]
-  :is(.city-island, [aria-controls="solar-clock-dialog"]) { opacity: .25; }
+body:has([data-scene="where-to"]) .city-header[data-island="rest"]
+  :is(.island-words, [aria-controls="solar-clock-dialog"]) { opacity: .25; }
 
-body:has([data-scene="where-to"]) .city-header[data-island="live"] .island-split { transform: scale(1.12); }
+body:has(.museum) .city-header :is(.island-button, .island-words) { transition: transform .85s var(--ease-out), opacity .45s; }
+body:has([data-scene="where-to"]) .city-header[data-island="rest"] .island-button { transform: scale(1.12); }
 
 /* The clock leaves the header while it's shown large */
-body:has(:is([data-scene="clock"], [data-scene="clock-idea"], [data-scene="two-clocks"])) .city-header[data-island="live"]
+body:has(:is([data-scene="clock"], [data-scene="clock-idea"], [data-scene="two-clocks"])) .city-header[data-island="rest"]
   [aria-controls="solar-clock-dialog"] { opacity: 0; transition-duration: .1s; }
 
 /* The whole header gives way */
 body:has(:is([data-scene="ride"], [data-scene="plain-text"], [data-scene="old-clock"], [data-scene="old-signpost"],
   [data-stage="signpost"], [data-stage="map"], [data-scene="ask"], [data-whole-page]))
-  .city-header:is([data-island="live"], [data-island^="preview"])
+  .city-header:is([data-island="rest"], [data-island^="preview"])
   :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) { opacity: 0; }
 
 /* Its buttons still work, so show the pieces when one is pointed at or focused */
@@ -44,16 +50,20 @@ body:has(.museum) .city-header :is(.city-island, .island-split, [aria-controls="
 
 /* The old drawer opened over the header */
 @media (max-width: 1500px) {
-  body:has([data-stage="drawer"]) .city-header[data-island="live"]
+  body:has([data-stage="drawer"]) .city-header[data-island="rest"]
     :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) { opacity: 0; }
 }
 
+@media (max-width: 900px) {
+  body:has(.museum) .city-header[data-island="rest"] { --island-growth: 1.1; }
+}
 @media (max-width: 640px) {
-  body:has(.museum) { --island-growth: 1.5; }
+  body:has(.museum) .city-header { --island-growth: 1.5; }
+  body:has(.museum) .city-header[data-island="rest"] { --island-growth: 1.15; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(.museum) .city-header :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) {
+  body:has(.museum) .city-header :is(.city-island, .island-split, .island-button, .island-words, [aria-controls="solar-clock-dialog"]) {
     transition: none !important;
   }
 }

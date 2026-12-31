@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { citySectors } from '../../lib/city-navigation';
-import { previewIsland, useLiveActivity } from '../../lib/island-content';
+import { previewIsland } from '../../lib/island-content';
 import BeforeAresCity from './BeforeAresCity';
 import EasterEggs, { SEARCH_EXAMPLE } from './EasterEggs';
 import Experiments from './Experiments';
@@ -73,7 +73,7 @@ function useIslandScene(scene, place) {
       timer = setInterval(() => {
         steps++;
         const sector = citySectors[(home + steps) % citySectors.length];
-        previewIsland({ title: sector.name, detail: sector.title });
+        previewIsland({ sector });
         setVisiting(sector.route);
       }, 2400);
     } else if (scene === 'search') {
@@ -201,13 +201,6 @@ export default function AresMuseum() {
     dispatch({ type: 'see', stop: at });
     goTo((at + 1) % stops.length);
   }
-
-  useLiveActivity({
-    title: stop.title,
-    detail: `Stop ${at + 1} of ${stops.length}`,
-    icon: 'nav_museum',
-    action: { label: following ? 'Next' : 'Restart', run: goForward },
-  });
 
   return (
     <div className="museum page-scroll" data-scene={scene} data-stage={stage} data-moved={moved || undefined}

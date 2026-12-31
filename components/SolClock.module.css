@@ -1,6 +1,6 @@
 .clock {
   flex: none;
-  width: var(--city-hud-size);
+  width: var(--piece-height);
   margin-right: var(--piece-gap);
   color: #fff4e9;
   transition: width .62s var(--spring), margin .62s var(--spring), opacity .25s;
@@ -10,7 +10,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: var(--city-hud-size);
+  aspect-ratio: 1;
   padding: 2px;
   border: 1px solid var(--city-hud-border);
   overflow: hidden;

@@ -3,9 +3,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import IslandRide, { BikeLane } from './IslandRide';
-import { BicycleIcon, CheckIcon, CityIcon, LocationIcon, SearchIcon } from './IslandIcons';
+import { BicycleIcon, CheckIcon, LocationIcon, SearchIcon } from './IslandIcons';
 import SolClock from './SolClock';
-import { useIslandActivity, useIslandPreview } from '../lib/island-content';
+import { useIslandPreview } from '../lib/island-content';
 import { getFacet, interpretPortfolioQuery } from '../lib/portfolio-search';
 import { updatePortfolioCriteria, usePortfolioCriteria } from '../lib/use-portfolio-criteria';
 
@@ -36,25 +36,25 @@ function summarizeSearch({ facets, unfinished, years, sort, text }) {
   return labels;
 }
 
-// What the island shows right now. A trip comes first, then the city view, then whatever is happening on the page.
-function currentMode({ ride, above, searching, preview, activity }) {
+// What the island shows right now. A trip comes first, then the city view, then a search or what the museum is demonstrating.
+function currentMode({ ride, above, searching, preview }) {
   if (ride) return ride.arrived ? 'arrived' : 'ride';
   if (above) return 'city';
   if (searching) return 'search';
-  if (preview) return preview.search === undefined ? 'preview' : 'preview-search';
-  return activity ? 'live' : 'rest';
+  if (preview?.title) return 'preview';
+  if (preview?.search !== undefined) return 'preview-search';
+  return 'rest';
 }
 
 /**
  * The clock and the island at the top of every place. The island grows and shrinks to fit what's happening:
- * where someone is, the city view's question, the bike ride, a search, or what they have open on the page.
- * While something is open, "Where to?" splits off into its own button beside the island.
+ * where someone is, the city view's question, the bike ride or a search. Opening something on a page doesn't change it.
+ * While the museum demonstrates something in it, "Where to?" splits off into its own button beside the island.
  */
 export default function DynamicIsland({ ref, pathname, sector, city, ride, onStepBack, onEndRide }) {
   const onPortfolio = pathname === '/portfolio';
   const criteria = usePortfolioCriteria();
   const preview = useIslandPreview();
-  const activity = useIslandActivity();
   const [searchOpen, setSearchOpen] = useState(false);
 
   const input = useRef(null);
@@ -63,10 +63,11 @@ export default function DynamicIsland({ ref, pathname, sector, city, ride, onSte
   const restoreSearchFocus = useRef(false);
 
   const mode = currentMode({
-    ride, above: city?.zoom === 'above', searching: onPortfolio && searchOpen, preview, activity,
+    ride, above: city?.zoom === 'above', searching: onPortfolio && searchOpen, preview,
   });
   const searchVisible = mode === 'search';
-  const split = mode === 'live' || mode.startsWith('preview');
+  const place = preview?.sector ?? sector;
+  const split = mode.startsWith('preview');
   const interpreted = searchVisible ? interpretPortfolioQuery(criteria.query) : null;
   const queryLabels = interpreted ? summarizeSearch(interpreted) : [];
   const searchFeedback = queryLabels.join(' · ') || (interpreted?.text ? `Text: “${interpreted.text}”` : '');
@@ -150,8 +151,8 @@ export default function DynamicIsland({ ref, pathname, sector, city, ride, onSte
     rest: () => (
       <BikeLane parked>
         <span className="island-words">
-          <strong>{sector.name}</strong>
-          <small className="island-wide">{sector.title}</small>
+          <strong>{place.name}</strong>
+          <small className="island-wide">{place.title}</small>
           <small className="island-narrow">You’re here</small>
         </span>
         {searchButton}
@@ -181,22 +182,10 @@ export default function DynamicIsland({ ref, pathname, sector, city, ride, onSte
         </span>
       </button>
     ),
-    live: () => (
-      <div className="island-row">
-        {searchButton || <span className="island-round island-wide"><CityIcon name={activity.icon} /></span>}
-        <span className="island-words island-words--long">
-          <strong>{activity.title}</strong>
-          <small>{activity.detail}</small>
-        </span>
-        {activity.action && (
-          <button type="button" className="island-button" onClick={activity.action.run}>{activity.action.label}</button>
-        )}
-      </div>
-    ),
     preview: () => (
       <div className="island-row">
         <span className="island-round"><LocationIcon /></span>
-        <span className="island-words island-words--long"><strong>{preview.title}</strong><small>{preview.detail ?? 'You’re here'}</small></span>
+        <span className="island-words island-words--long"><strong>{preview.title}</strong><small>You’re here</small></span>
       </div>
     ),
     'preview-search': () => (
@@ -233,7 +222,7 @@ export default function DynamicIsland({ ref, pathname, sector, city, ride, onSte
     <header className="city-header" data-island={mode} data-search={Boolean(searchButton) || undefined} onKeyDown={handleEscape}>
       <SolClock />
       <div ref={ref} className="city-island" tabIndex={-1}>
-        <div key={mode} className="island-layer">{content()}</div>
+        <div key={mode === 'rest' ? place.route : mode} className="island-layer">{content()}</div>
       </div>
       <button type="button" className="island-split" inert={!split} onClick={onStepBack}>
         <BicycleIcon />

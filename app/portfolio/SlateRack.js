@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import ActionIcon from '../../components/ActionIcon';
 import { filterProjects, marks, projectMarks, shelves } from '../../lib/portfolio-search';
-import { useLiveActivity } from '../../lib/island-content';
 import { updatePortfolioCriteria } from '../../lib/use-portfolio-criteria';
 import MakersMark from './MakersMark';
 import Nameplate from './Nameplate';
@@ -144,14 +143,6 @@ export default function SlateRack({ criteria, entries, onOpen }) {
   const visible = shortened ? entries.slice(0, FRONT_SLATES) : entries;
   const pulledIsHere = visible.some(({ project }) => project.id === pulledId);
   const openId = pulledIsHere ? pulledId : wide ? visible[0]?.project.id : null;
-
-  // The Dynamic Island shows the slate someone pulled out. The one that starts out pulled isn't their choice yet.
-  const chosen = pulledIsHere ? visible.find(({ project }) => project.id === pulledId) : null;
-  useLiveActivity(chosen && {
-    title: chosen.project.title,
-    detail: `${chosen.year ?? chosen.project.status} project`,
-    action: { label: 'Open', run: () => onOpen(chosen.project, null) },
-  });
 
   // On a phone, closing the slate above moves the page. Hold the pressed slate still, then bring it to the top.
   useLayoutEffect(() => {

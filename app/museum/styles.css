@@ -6,7 +6,7 @@
 body:has(.museum) {
   --middle: 41vh; /* The center of whatever is being shown, above the label */
   --header-center: calc(var(--city-header-top) + var(--city-island-height) / 2);
-  --header-width: 602px; /* The clock, the island with a stop in it, and "Where to?" */
+  --header-width: min(646px, 100vw - 20px); /* The clock and the island */
   --to-header: calc(var(--header-center) - var(--middle));
   --to-clock: calc((var(--city-hud-size) - var(--header-width)) / 2);
   --ease-out: cubic-bezier(.2, .85, .25, 1);

@@ -11,7 +11,6 @@ import SocialIconSvg from '../components/SocialIconSvg';
 import SectionHeader from '../components/SectionHeader';
 import CloseButton from '../components/CloseButton';
 import ActionIcon from '../components/ActionIcon';
-import { useLiveActivity } from '../lib/island-content';
 
 const getBrandColor = (name) => {
   switch (name.toLowerCase()) {
@@ -77,15 +76,6 @@ export default function AresDashboard() {
       document.documentElement.classList.remove('modal-open');
     };
   }, [activeInterest]);
-
-  // While an interest is open, the Dynamic Island shows it and can turn its pages
-  const pages = activeInterest?.slides?.length ?? 0;
-  useLiveActivity(activeInterest && {
-    title: activeInterest.tag,
-    detail: pages > 1 ? `Page ${activeSlide + 1} of ${pages}` : 'Interest',
-    icon: `interest_${activeInterest.id}`,
-    action: pages > 1 ? { label: 'Next', run: () => setActiveSlide((activeSlide + 1) % pages) } : undefined,
-  });
 
   // Dynamic Mars Age calculation based on current time - client side only
   useEffect(() => {

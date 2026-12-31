@@ -1,11 +1,18 @@
-// The museum's five exhibits and what each stop says. The page shows the stops in this order.
+// The museum's five exhibits and what each stop says. The page shows the stops in this order. The first one is the
+// entrance, which isn't part of an exhibit.
 //
 // `scene` picks what changes on the site at that stop (see header.css and the component named after each exhibit).
 // `view` is the background behind it: a sector's route or a name from `oldViews`. Without one, it's the museum's own.
 // `stages` are the steps a scene goes through: a name and the time it starts, in milliseconds. A step can also change
 // the `view`, and the `place` the Dynamic Island shows. `repeat` is when the steps start over.
 // `wholePage` means an older website covers everything, including the header.
-export const exhibits = ['How it works', 'Easter eggs', 'Experiments', 'History', 'Before Ares City'];
+export const exhibits = [
+  { name: 'How it works', about: 'The city, the clock and the bike ride' },
+  { name: 'Easter eggs', about: 'Small surprises you may have missed' },
+  { name: 'Experiments', about: 'Ideas I tried that didn’t stay' },
+  { name: 'History', about: 'How this website used to look' },
+  { name: 'Before Ares City', about: 'My first two websites' },
+];
 
 // Backgrounds of places that are no longer in the city.
 export const oldViews = {
@@ -17,6 +24,11 @@ export const oldViews = {
 };
 
 export const stops = [
+  {
+    scene: 'entrance',
+    title: 'Ares City Museum',
+    text: 'This is where I show how my website works and what came before it. Press Start, and I’ll show you around, one thing at a time.',
+  },
   {
     exhibit: 0, scene: 'city',
     title: 'Welcome to Ares City',
@@ -179,3 +191,5 @@ export const stops = [
     text: 'I started my first website on July 31, 2021, to learn web coding, share my life and have a place of my own. I called it finished the next day, then kept working on it for a year and a half.',
   },
 ];
+
+export const stopsOf = (index) => stops.filter(({ exhibit }) => exhibit === index);

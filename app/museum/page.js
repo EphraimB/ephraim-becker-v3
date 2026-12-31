@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { citySectors } from '../../lib/city-navigation';
 import { previewIsland } from '../../lib/island-content';
 import BeforeAresCity from './BeforeAresCity';
@@ -9,7 +10,7 @@ import Experiments from './Experiments';
 import History from './History';
 import HowItWorks from './HowItWorks';
 import { wantsLessMotion } from './motion';
-import { exhibits, oldViews, stops } from './stops';
+import { exhibits, oldViews, stops, stopsOf } from './stops';
 import './styles.css';
 import './header.css';
 import './how-it-works.css';
@@ -17,28 +18,6 @@ import './easter-eggs.css';
 import './experiments.css';
 import './history.css';
 import './before-ares-city.css';
-
-// A stop counts as seen once someone stays this long. Stops they scroll past sooner are remembered as skipped.
-const SEEN_AFTER = 700;
-// The next stop begins once it's this far up the window.
-const READING_LINE = 0.3;
-
-const entrance = { at: 0, furthest: 0, moved: false, seen: new Set(), skipped: new Set() };
-
-function visit(state, action) {
-  if (action.type === 'see') {
-    return state.seen.has(action.stop) ? state : { ...state, seen: new Set(state.seen).add(action.stop) };
-  }
-
-  const { to, jumped, moved } = action;
-  if (to === state.at) return moved && !state.moved ? { ...state, moved } : state;
-  const skipped = new Set(state.skipped);
-  if (!jumped) {
-    for (let stop = state.at; stop < to; stop++) if (!state.seen.has(stop)) skipped.add(stop);
-  }
-  skipped.delete(to);
-  return { ...state, at: to, furthest: Math.max(state.furthest, to), moved: state.moved || moved, skipped };
-}
 
 function useStage({ stages, repeat }, at) {
   const [progress, setProgress] = useState({ at, step: 0 });
@@ -101,109 +80,84 @@ function useIslandScene(scene, place) {
 }
 
 export default function AresMuseum() {
-  const [{ at, furthest, moved, seen, skipped }, dispatch] = useReducer(visit, entrance);
+  const [{ at, furthest }, setVisit] = useState({ at: 0, furthest: 0 });
+  // The list of exhibits belongs to the stop it was opened at, so moving on closes it.
+  const [listedAt, setListedAt] = useState(null);
   const track = useRef(null);
   const next = useRef(null);
-  const tabs = useRef(null);
-  const jumping = useRef(false);
+  const toggle = useRef(null);
+  const step = useRef(0);
 
   const stop = stops[at];
   const { scene, exhibit } = stop;
   const following = stops[at + 1];
+  const listing = listedAt === at;
+  const inside = furthest > 0;
   const [stage, , shown] = useStage(stop, at);
   const visiting = useIslandScene(scene, shown?.place);
   const view = visiting ?? shown?.view ?? stop.view ?? '/museum';
   // The last exhibits have a lot of pictures, so each one loads them when the visitor is a stop away.
   const reached = (name) => furthest >= stops.findIndex((other) => other.scene === name) - 1;
 
-  // The page is a long empty track. How far it has scrolled decides which stop shows.
+  // The page is a long empty track with one piece for each stop. The piece closest to the top of the window decides
+  // which stop shows, so half a piece of scrolling is enough to reach the next one.
   function followScroll() {
-    const { top, height } = track.current.getBoundingClientRect();
-    const spot = Math.max(0, (window.innerHeight * READING_LINE - top) / (height / stops.length));
-    next.current.style.setProperty('--toward-next', (spot % 1).toFixed(3));
-    dispatch({
-      type: 'arrive',
-      to: Math.min(stops.length - 1, Math.floor(spot)),
-      moved: window.scrollY > 8,
-      jumped: jumping.current,
-    });
-    jumping.current = false;
+    const to = Math.min(stops.length - 1, Math.max(0, Math.round(window.scrollY / step.current)));
+    setVisit((now) => (to === now.at ? now : { at: to, furthest: Math.max(now.furthest, to) }));
   }
 
-  function goTo(index, { jumped = false } = {}) {
-    const { top, height } = track.current.getBoundingClientRect();
-    const start = window.scrollY + top + (index + 0.1) * (height / stops.length) - window.innerHeight * READING_LINE;
-    jumping.current = jumped;
-    window.scrollTo({ top: index ? start : 0, behavior: 'instant' });
+  function goTo(index) {
+    window.scrollTo({ top: index * step.current, behavior: 'instant' });
     followScroll();
   }
 
   const onScroll = useEffectEvent(followScroll);
-  // Turning a phone changes the length of the track, so land on the same stop again.
-  const onTurn = useEffectEvent(() => goTo(at, { jumped: true }));
+  // Turning a phone or resizing the window changes the length of the track, so land on the same stop again.
+  const onResize = useEffectEvent(() => {
+    const length = track.current.offsetHeight / stops.length;
+    if (length === step.current) return;
+    step.current = length;
+    goTo(at);
+  });
 
   // A layout effect, so the listeners go away together with the page. Otherwise, the scroll to the top of the next page
   // could still reach them once the track is gone.
   useLayoutEffect(() => {
-    let width = window.innerWidth;
-    const onResize = () => {
-      if (window.innerWidth !== width && window.scrollY > 8) onTurn();
-      else onScroll();
-      width = window.innerWidth;
-    };
     const scrolled = () => onScroll();
+    const resized = () => onResize();
 
+    step.current = track.current.offsetHeight / stops.length;
     scrolled();
     window.addEventListener('scroll', scrolled, { passive: true });
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', resized);
     return () => {
       window.removeEventListener('scroll', scrolled);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', resized);
     };
   }, []);
 
-  useEffect(() => {
-    const timer = setTimeout(() => dispatch({ type: 'see', stop: at }), SEEN_AFTER);
-    return () => clearTimeout(timer);
-  }, [at]);
-
-  // On a phone, the exhibits don't all fit, so the row slides to keep the current one in the middle.
-  useEffect(() => {
-    const row = tabs.current;
-    const { offsetLeft, offsetWidth } = row.children[exhibit];
-    row.scrollTo({
-      left: offsetLeft - (row.clientWidth - offsetWidth) / 2,
-      behavior: wantsLessMotion() ? 'instant' : 'smooth',
-    });
-  }, [exhibit]);
-
-  // If nobody moves for a while, the next label lifts to show there's more.
-  useEffect(() => {
-    if (wantsLessMotion()) return;
-    let timer;
-    const lift = () => {
-      next.current.animate(
-        { translate: ['0 0', '0 -16px', '0 0', '0 -8px', '0 0'] },
-        { duration: 1100, easing: 'ease-in-out' },
-      );
-      timer = setTimeout(lift, 8000);
-    };
-    timer = setTimeout(lift, moved ? 9000 : 3500);
-    return () => clearTimeout(timer);
-  }, [at, moved]);
+  // Escape closes the list and goes back to the button that opened it.
+  function closeList(event) {
+    if (event.key !== 'Escape' || !listing) return;
+    event.preventDefault();
+    setListedAt(null);
+    toggle.current.focus({ preventScroll: true });
+  }
 
   function goBack() {
     goTo(at - 1);
     if (at === 1) next.current.focus({ preventScroll: true });
   }
 
-  function goForward() {
-    dispatch({ type: 'see', stop: at });
-    goTo((at + 1) % stops.length);
+  function openExhibit(index) {
+    // The list has to be gone before Next can take the focus.
+    flushSync(() => setListedAt(null));
+    goTo(stops.findIndex((other) => other.exhibit === index));
+    next.current.focus({ preventScroll: true });
   }
 
   return (
-    <div className="museum page-scroll" data-scene={scene} data-stage={stage} data-moved={moved || undefined}
+    <div className="museum page-scroll" data-scene={scene} data-stage={stage} data-inside={inside || undefined}
       data-whole-page={stop.wholePage}>
       <h1 className="island-visually-hidden">Ares City Museum</h1>
 
@@ -211,7 +165,7 @@ export default function AresMuseum() {
       <div inert>
         {citySectors.map(({ route, background }) => (
           <div key={route} className="museum-view" data-here={route === view || undefined}
-            style={{ backgroundImage: route === '/museum' || moved ? `url('${background}')` : undefined }} />
+            style={{ backgroundImage: route === '/museum' || inside ? `url('${background}')` : undefined }} />
         ))}
         {Object.entries(oldViews).map(([name, background]) => (
           <div key={name} className="museum-view" data-view={name} data-here={name === view || undefined}
@@ -224,50 +178,55 @@ export default function AresMuseum() {
         <BeforeAresCity scene={scene} stage={stage} ready={reached('first-plan')} />
       </div>
 
-      <div ref={track} className="museum-track" style={{ '--stops': stops.length }} aria-hidden="true" />
+      <div ref={track} className="museum-track" aria-hidden="true">
+        {stops.map(({ scene: name }) => <i key={name} />)}
+      </div>
 
       <div className="museum-dock">
-        <button type="button" className="museum-back" data-skipped={skipped.has(at - 1) || undefined}
-          disabled={at === 0} onClick={goBack}>
-          {at > 0 && <><span>{skipped.has(at - 1) ? 'You skipped:' : 'Back:'}</span> {stops[at - 1].title}</>}
-        </button>
+        <div className="museum-label" onKeyDown={closeList}>
+          <div className="museum-place">
+            <span>
+              {exhibits[exhibit]
+                ? `${exhibits[exhibit].name} · ${stopsOf(exhibit).indexOf(stop) + 1} of ${stopsOf(exhibit).length}`
+                : `${exhibits.length} exhibits`}
+            </span>
+            <button ref={toggle} type="button" aria-expanded={listing} onClick={() => setListedAt(listing ? null : at)}>
+              {listing ? 'Close' : 'All exhibits'}
+            </button>
+          </div>
 
-        <div className="museum-label">
-          <nav ref={tabs} className="museum-exhibits" aria-label="Exhibits"
-            data-first={exhibit === 0 || undefined} data-last={exhibit === exhibits.length - 1 || undefined}>
-            {exhibits.map((name, index) => (
-              <button key={name} type="button" aria-current={index === exhibit || undefined}
-                onClick={() => goTo(stops.findIndex((other) => other.exhibit === index), { jumped: true })}>
-                {name}
-                <span className="museum-marks" aria-hidden="true">
-                  {stops.map((other, number) => other.exhibit === index && (
-                    <i key={other.scene} data-seen={seen.has(number) || undefined} data-here={number === at || undefined} />
-                  ))}
+          {listing && (
+            <nav className="museum-exhibits" aria-label="Exhibits">
+              {exhibits.map(({ name, about }, index) => (
+                <button key={name} type="button" aria-current={index === exhibit || undefined} onClick={() => openExhibit(index)}>
+                  <strong>{name}</strong> <span>{about}</span>
+                </button>
+              ))}
+            </nav>
+          )}
+
+          <div hidden={listing}>
+            <div aria-live="polite">
+              {stops.map(({ scene: name, title, text }, index) => (
+                <section key={name} className="museum-card" data-here={index === at || undefined}>
+                  <h2>{title}</h2>
+                  <p>{text}</p>
+                </section>
+              ))}
+            </div>
+            <div className="museum-steps">
+              {at > 0 && <button type="button" className="museum-back" onClick={goBack}>Back</button>}
+              <button ref={next} type="button" className="museum-next" onClick={() => goTo((at + 1) % stops.length)}>
+                <strong>
+                  {at === 0 ? 'Start' : !following ? 'Back to the start' : following.exhibit !== exhibit ? 'Next exhibit' : 'Next'}
+                </strong>{' '}
+                <span>
+                  {!following ? 'Thanks for visiting' : following.exhibit !== exhibit ? exhibits[following.exhibit].name : following.title}
                 </span>
               </button>
-            ))}
-          </nav>
-          <div aria-live="polite">
-            {stops.map(({ scene: name, title, text }, index) => (
-              <section key={name} className="museum-card" data-here={index === at || undefined}>
-                <h2>{title}</h2>
-                <p>{text}</p>
-              </section>
-            ))}
+            </div>
           </div>
         </div>
-
-        <button ref={next} type="button" className="museum-next" onClick={goForward}>
-          <strong>
-            {!following ? 'Back to the start'
-              : !moved ? 'Scroll or press for next'
-                : following.exhibit !== exhibit ? <><span>Next exhibit:</span> {exhibits[following.exhibit]}</>
-                  : <><span>Next:</span> {following.title}</>}
-          </strong>
-          <small aria-hidden="true">
-            {following ? `${moved ? '' : `${following.title}. `}${following.text}` : 'That’s the whole museum. Thanks for visiting.'}
-          </small>
-        </button>
       </div>
     </div>
   );

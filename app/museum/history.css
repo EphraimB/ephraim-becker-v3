@@ -64,7 +64,7 @@
 }
 [data-stage="drawer"] .old-drawer { translate: 0; visibility: visible; transition: translate .6s cubic-bezier(.19, 1, .22, 1); }
 .old-drawer::before { content: ''; position: absolute; inset: 0; opacity: .18; }
-.museum[data-moved] .old-drawer::before { background: url('/assets/images/backgrounds/city-map.webp') center / cover; }
+.museum[data-inside] .old-drawer::before { background: url('/assets/images/backgrounds/city-map.webp') center / cover; }
 .old-drawer > * { position: relative; }
 .old-drawer-close {
   display: block;

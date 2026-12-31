@@ -1,13 +1,7 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import NavIconSvg from './NavIconSvg';
-import { advanceSpring, mergeOutline, outerShift, ramp } from '../lib/island-merge';
+import { useEffect, useState } from 'react';
 import styles from './IslandRide.module.css';
-
-// Long enough to watch the ride. The page itself never waits for it.
-const RIDE_DURATION = 2200;
-const STILL_FADE = 0.2;
 
 function Wheel({ x }) {
   return (
@@ -102,100 +96,41 @@ export function Lane() {
   );
 }
 
+// The island's window onto the bike lane. The cyclist waits in it until there's somewhere to go.
+export function BikeLane({ parked = false, children }) {
+  return (
+    <div className={styles.scene} data-parked={parked || undefined}>
+      <Skyline />
+      <Lane />
+      <Cyclist />
+      {children}
+    </div>
+  );
+}
+
 /**
- * The trip between two sectors. The clock, island and signpost merge into one capsule, a cyclist
- * rides across the city inside it, and the capsule splits into the three pieces again.
- * It lives in the layout that every sector shares, so the new page appears without waiting for it.
- *
- * `skip` is a ref. Setting it to true ends the ride early.
+ * The trip between two places. The minutes count down for as long as the ride lasts.
+ * It lives in the layout that every place shares, so the new page appears without waiting for it.
  */
-export default function IslandRide({ ride, arrived, skip, onEnd }) {
-  const outline = useRef(null);
-  const path = useRef(null);
-  const scene = useRef(null);
-  const spring = useRef({ position: 0, velocity: 0 });
-  const latest = useRef(null);
+export default function IslandRide({ ride }) {
+  const { destination, trip, still, duration } = ride;
+  const minutes = trip?.minutes;
+  const [left, setLeft] = useState(minutes);
 
-  useLayoutEffect(() => {
-    latest.current = { arrived, onEnd };
-  });
-
-  // Fade the header's own pieces and restore them however the ride ends.
   useEffect(() => {
-    const header = outline.current.parentElement;
-    return () => {
-      header.style.removeProperty('--island-shift');
-      header.style.removeProperty('--island-content');
-    };
-  }, []);
-
-  useLayoutEffect(() => {
-    const header = outline.current.parentElement;
-    const started = performance.now();
-    let previous = started;
-    let frame;
-
-    function draw() {
-      const { position } = spring.current;
-      const width = header.clientWidth;
-      const height = header.clientHeight;
-      const gap = parseFloat(getComputedStyle(header).columnGap) || 0;
-
-      if (ride.still) {
-        path.current.setAttribute('d', mergeOutline(width, height, gap, 1));
-        outline.current.style.opacity = position;
-        scene.current.style.opacity = position;
-        header.style.setProperty('--island-content', 1 - position);
-        return;
-      }
-      path.current.setAttribute('d', mergeOutline(width, height, gap, position));
-      scene.current.style.opacity = ramp(position, 0.5, 0.95);
-      header.style.setProperty('--island-shift', `${outerShift(gap, position).toFixed(2)}px`);
-      header.style.setProperty('--island-content', (1 - ramp(position, 0.02, 0.35)).toFixed(3));
-    }
-
-    function tick(now) {
-      const seconds = Math.max(0, now - previous) / 1000;
-      previous = now;
-      const done = skip.current || (latest.current.arrived && now - started >= RIDE_DURATION);
-      const target = done ? 0 : 1;
-
-      if (ride.still) {
-        const step = seconds / STILL_FADE;
-        const { position } = spring.current;
-        spring.current = { position: done ? Math.max(0, position - step) : Math.min(1, position + step), velocity: 0 };
-      } else {
-        spring.current = advanceSpring(spring.current, target, seconds);
-      }
-      draw();
-
-      if (done && spring.current.position === 0 && spring.current.velocity === 0) latest.current.onEnd();
-      else frame = requestAnimationFrame(tick);
-    }
-
-    draw();
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [ride, skip]);
-
-  const { destination, trip } = ride;
+    if (still || !minutes) return;
+    const countdown = setInterval(() => setLeft((now) => Math.max(1, now - 1)), duration / minutes);
+    return () => clearInterval(countdown);
+  }, [still, minutes, duration]);
 
   return (
-    <>
-      <svg ref={outline} className={styles.outline} aria-hidden="true">
-        <path ref={path} />
-      </svg>
-      <div ref={scene} className={styles.scene} aria-hidden="true">
-        <Skyline />
-        <Lane />
-        <Cyclist />
-        <div className={styles.sign}>
-          <small>Cycling to</small>
-          <strong>{destination.title}</strong>
-          {trip && <small>{trip.distance} · {trip.duration}</small>}
-        </div>
-        <span className={styles.destination}><NavIconSvg type={destination.icon} /></span>
-      </div>
-    </>
+    <BikeLane>
+      <span className="island-words">
+        <small>Cycling to</small>
+        <strong>{destination.name}</strong>
+        {trip && <small>{left} min left · {trip.distance}</small>}
+      </span>
+      <span className="island-photo" style={{ backgroundImage: `url('${destination.background}')` }} />
+    </BikeLane>
   );
 }

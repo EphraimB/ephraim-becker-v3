@@ -55,115 +55,23 @@
 [data-stage="part"] .museum-dial-hours { opacity: 0; scale: 1.3; filter: blur(8px); }
 [data-stage="part"] .museum-dial-part { scale: 1.16; color: var(--cream); }
 
-/* The signpost's list */
-.museum-destinations {
-  width: min(430px, 94vw);
-  padding: 14px 12px 12px;
-  border: 1px solid #e1a47d66;
-  border-radius: 26px;
-  background: #42241ff5;
-  box-shadow: 0 18px 60px #000a;
-  color: var(--city-hud-text);
-  font: 500 1.06rem/1.2 system-ui, sans-serif;
-  transform: translate(var(--to-signpost), var(--to-header)) scale(.12);
-}
-.museum-destinations strong { display: block; padding: 0 10px 12px; font-size: 1.3rem; font-weight: 650; }
-.museum-destinations > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.museum-destinations > div > div {
-  display: grid;
-  align-content: center;
-  gap: 5px;
-  min-height: 108px;
-  padding: 10px 13px;
-  border: 1px solid #f2c2a329;
-  border-radius: 15px;
-  background: #f5cfb013;
-  font-weight: 620;
-}
-.museum-destinations > div > :last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 88px; }
-.museum-destinations [data-here] { border-color: #f0be9473; background: #f1b88e26; }
-.museum-destination-icon { width: 22px; height: 22px; color: var(--city-hud-muted); }
-.museum-destination-icon svg { display: block; width: 100%; height: 100%; }
-.museum-destinations small { display: flex; align-items: center; gap: 6px; color: var(--city-hud-muted); font-size: .88rem; font-weight: 500; }
-.museum-destinations small svg { flex: none; width: 18px; }
-.museum-destinations [data-here] small { color: var(--cream); }
-[data-stage="list"] .museum-destinations {
-  opacity: 1;
-  transform: none;
-  transition: opacity .2s .15s, transform .9s .15s var(--ease-spring);
-}
-
-/* The city map opens from the signpost */
-.museum-map {
+/* Stepping back. The label covers the bottom of the page, so the city sits higher and smaller. */
+.museum-city {
   position: fixed;
   z-index: 30;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(#070c16 12%, #2a0f08 60%, #1b0906);
-  clip-path: circle(0 at calc(50vw + var(--to-signpost)) var(--header-center));
-  pointer-events: none;
-  transition: clip-path .8s cubic-bezier(.6, 0, .4, 1);
-}
-[data-stage="map"] .museum-map {
-  clip-path: circle(150vmax at calc(50vw + var(--to-signpost)) var(--header-center));
-  transition: clip-path 1.3s .2s cubic-bezier(.5, 0, .25, 1);
-}
-.museum-map-land {
-  --land: max(100vw, 100vh);
-  position: absolute;
-  left: 50%;
-  top: calc(var(--middle) + 2vh);
-  width: var(--land);
-  height: var(--land);
-  translate: -50% -48%;
-  scale: 1.5;
-  transform-origin: 50% 48%;
-  transition: scale 1.9s .2s var(--ease-out);
-}
-[data-stage="map"] .museum-map-land { scale: 1; }
-.museum-map-land::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent);
-  mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent);
-}
-/* Loads once someone starts looking around */
-.museum[data-moved] .museum-map-land::before { background: url('/assets/images/museum/city-map.webp') center / cover; }
-.museum-map-land svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: var(--cream);
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 5px #ffb072);
-}
-.museum-map-land path { stroke-width: 4.5; stroke-dasharray: 1 11; }
-[data-stage="map"] .museum-map-land path { animation: museum-route 1s linear infinite; }
-@keyframes museum-route { to { stroke-dashoffset: -12; } }
-.museum-pin {
-  position: absolute;
-  padding: 8px 15px;
-  border: 1px solid var(--city-hud-border);
-  border-radius: 22px;
-  background: var(--city-hud-bg);
-  box-shadow: 0 8px 20px #000a;
-  color: var(--city-hud-text);
-  font: 650 1rem/1.2 system-ui, sans-serif;
-  text-align: center;
-  white-space: nowrap;
   opacity: 0;
-  translate: -50% -100%;
-  scale: .3;
-  transform-origin: 50% 100%;
-  transition: opacity .3s, scale .5s var(--ease-spring);
+  pointer-events: none;
+  transform: translateZ(0);
+  transition: opacity .3s;
 }
-.museum-pin small { display: block; color: var(--city-hud-muted); font-size: .81rem; font-weight: 400; }
-.museum-pin[data-here] { background: var(--cream); color: var(--ink); }
-.museum-pin[data-here] small { color: #5b3327; }
-[data-stage="map"] .museum-pin { opacity: 1; scale: 1; transition-delay: calc(1s + var(--order) * .18s); }
+.museum-city.city { --card-scale: .235; --card-y: -15vh; --card-radius: 20px; }
+[data-scene="where-to"] .museum-city { opacity: 1; }
+.museum-city .city-stop { font-size: 15px; }
+.museum-city .city-stop-label { top: calc(100% + 10px); }
+.museum-city .city-stop-label strong { font-size: 22px; }
+.museum-city .city-stop-trip { margin-top: 4px; font-size: 18px; }
 
 /* The bike ride: the header's capsule, grown into the middle of the page */
 .museum-ride {
@@ -374,15 +282,8 @@
 @media (max-width: 900px) {
   .museum-dial { --size: min(72vw, 31svh); }
 
-  .museum-destinations { padding-top: 11px; font-size: 1rem; }
-  .museum-destinations strong { padding-bottom: 9px; }
-  .museum-destinations > div > div { min-height: 88px; }
-  .museum-destinations > div > :last-child:nth-child(odd) { min-height: 66px; }
-  .museum-destinations small { font-size: .82rem; }
-
-  .museum-map-land { --land: max(150vw, 60vh); }
-  .museum-pin { padding: 6px 11px; font-size: .88rem; translate: var(--phone-shift, -50%) -100%; }
-  .museum-pin small { font-size: .75rem; }
+  .museum-city.city { --card-scale: .26; --card-y: -16svh; }
+  .museum-city .city-stop-about { display: none; }
 
   .museum-ride { --ride-scale: 2.05; }
   [data-scene="ride"] .museum-ride { top: calc(var(--middle) - 100px); height: 200px; border-radius: 44px; }

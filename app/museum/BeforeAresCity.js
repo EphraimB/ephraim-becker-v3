@@ -37,6 +37,32 @@ function FirstPlan() {
   );
 }
 
+// Where each place sits on city-map.webp. The first one is where the visitor is.
+// On a phone, `--phone-shift` moves a sign near the edge back onto the screen. Without it, the sign is centered.
+const mapPins = [
+  ['Ares City Museum', 'You are here', { left: '73.5%', top: '48%', '--phone-shift': '-74%' }],
+  ['Citizen Suite', '7 min · 2 km', { left: '52%', top: '39%' }],
+  ['Portfolio Archives', '21 min · 6.4 km', { left: '25%', top: '46.5%', '--phone-shift': '-28%' }],
+];
+
+function CityMap() {
+  return (
+    <div className="museum-map">
+      <div className="museum-map-land">
+        <svg viewBox="0 0 900 900">
+          <path d="M656 486C610 452 560 420 480 396" />
+          <path d="M656 486C560 540 470 575 372 540S260 480 204 452" />
+        </svg>
+        {mapPins.map(([title, trip, spot], index) => (
+          <div key={title} className="museum-pin" data-here={index === 0 || undefined} style={{ ...spot, '--order': index }}>
+            {title}<small>{trip}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // One Docker container for each part of the first website. Only the budgeting app got built.
 const containers = [
   ['Timeline', 'timeline'], ['Everyday Life', 'sentiment'], ['College Life', 'school'],
@@ -243,6 +269,7 @@ export default function BeforeAresCity({ scene, stage, ready }) {
   return (
     <>
       <FirstPlan />
+      <CityMap />
       <MegaPlan counting={stage === 'app'} ready={ready} />
       <SecondSite ready={ready} />
       <FirstSite scene={scene} ready={ready} />

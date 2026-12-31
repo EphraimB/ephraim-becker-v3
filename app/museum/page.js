@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { citySectors } from '../../lib/city-navigation';
-import { previewIsland } from '../../lib/island-preview';
+import { previewIsland, useLiveActivity } from '../../lib/island-content';
 import BeforeAresCity from './BeforeAresCity';
 import EasterEggs, { SEARCH_EXAMPLE } from './EasterEggs';
 import Experiments from './Experiments';
@@ -73,7 +73,7 @@ function useIslandScene(scene, place) {
       timer = setInterval(() => {
         steps++;
         const sector = citySectors[(home + steps) % citySectors.length];
-        previewIsland({ title: sector.title });
+        previewIsland({ title: sector.name, detail: sector.title });
         setVisiting(sector.route);
       }, 2400);
     } else if (scene === 'search') {
@@ -142,7 +142,9 @@ export default function AresMuseum() {
   // Turning a phone changes the length of the track, so land on the same stop again.
   const onTurn = useEffectEvent(() => goTo(at, { jumped: true }));
 
-  useEffect(() => {
+  // A layout effect, so the listeners go away together with the page. Otherwise, the scroll to the top of the next page
+  // could still reach them once the track is gone.
+  useLayoutEffect(() => {
     let width = window.innerWidth;
     const onResize = () => {
       if (window.innerWidth !== width && window.scrollY > 8) onTurn();
@@ -200,6 +202,13 @@ export default function AresMuseum() {
     goTo((at + 1) % stops.length);
   }
 
+  useLiveActivity({
+    title: stop.title,
+    detail: `Stop ${at + 1} of ${stops.length}`,
+    icon: 'nav_museum',
+    action: { label: following ? 'Next' : 'Restart', run: goForward },
+  });
+
   return (
     <div className="museum page-scroll" data-scene={scene} data-stage={stage} data-moved={moved || undefined}
       data-whole-page={stop.wholePage}>
@@ -215,7 +224,7 @@ export default function AresMuseum() {
           <div key={name} className="museum-view" data-view={name} data-here={name === view || undefined}
             style={{ backgroundImage: reached('ask') ? `url('${background}')` : undefined }} />
         ))}
-        <HowItWorks scene={scene} />
+        <HowItWorks scene={scene} stage={stage} />
         <EasterEggs scene={scene} />
         <Experiments scene={scene} stage={stage} ready={reached('ask')} />
         <History />

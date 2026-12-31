@@ -5,16 +5,16 @@
 /* On the body, because the header needs these too */
 body:has(.museum) {
   --middle: 41vh; /* The center of whatever is being shown, above the label */
-  --header-center: 58px;
-  --header-width: min(468px, 100vw - 40px);
+  --header-center: calc(var(--city-header-top) + var(--city-island-height) / 2);
+  --header-width: 602px; /* The clock, the island with a stop in it, and "Where to?" */
   --to-header: calc(var(--header-center) - var(--middle));
-  --to-clock: calc(38px - var(--header-width) / 2);
-  --to-signpost: calc(var(--header-width) / 2 - 38px);
+  --to-clock: calc((var(--city-hud-size) - var(--header-width)) / 2);
   --ease-out: cubic-bezier(.2, .85, .25, 1);
   --ease-spring: cubic-bezier(.3, 1.25, .45, 1);
 }
 
-.museum {
+/* The city view's preview of the museum borrows these styles without being a .museum */
+.museum, .museum-preview {
   --glass: rgba(10, 28, 35, .95);
   --cream: var(--city-hud-focus);
   --ink: #3a1a12;
@@ -164,8 +164,6 @@ body:has(.museum) {
 @media (max-width: 900px) {
   body:has(.museum) {
     --middle: 36svh;
-    --header-center: calc(var(--city-header-top) + var(--city-hud-size) / 2);
-    --header-width: min(468px, 100vw - 20px);
   }
   .museum-track { height: calc(var(--stops) * 75svh); margin-bottom: 25svh; }
   .museum-card { padding: 7px 17px 15px; font-size: 1rem; }
@@ -180,6 +178,9 @@ body:has(.museum) {
   }
   .museum-exhibits[data-first] { --fade-left: 0px; }
   .museum-exhibits[data-last] { --fade-right: 0px; }
+}
+@media (max-width: 640px) {
+  body:has(.museum) { --header-width: min(370px, 100vw - 20px); }
 }
 @media (max-width: 900px) and (max-height: 720px) {
   body:has(.museum) { --middle: 33svh; }

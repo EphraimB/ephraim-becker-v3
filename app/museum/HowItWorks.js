@@ -1,26 +1,16 @@
 import { useEffect, useState } from 'react';
-import { BicycleIcon, bikingTrip } from '../../components/DynamicIsland';
+import { CityGround, CityStops, spotOf } from '../../components/CityView';
 import { Cyclist, Lane, Skyline } from '../../components/IslandRide';
-import NavIconSvg from '../../components/NavIconSvg';
 import { useMarsTime } from '../../components/SolClock';
-import { citySectors } from '../../lib/city-navigation';
+import { bikingTrip, citySectors, sectorsFromWest } from '../../lib/city-navigation';
 import { getMarsTime } from '../../lib/mars-time.mjs';
 import { projectIndex, projectMarks } from '../../lib/portfolio-search';
 import MakersMark from '../portfolio/MakersMark';
+import { useTurns } from './motion';
 import Rack from './Rack';
 import { stops } from './stops';
 
 const HERE = '/museum';
-const elsewhere = citySectors.filter(({ route }) => route !== HERE);
-
-// Where each sector sits on city-map.webp. A sector without a spot isn't on the map.
-// On a phone, `--phone-shift` moves a sign near the edge back onto the screen. Without it, the sign is centered.
-const mapSpots = {
-  '/museum': { left: '73.5%', top: '48%', '--phone-shift': '-74%' },
-  '/': { left: '52%', top: '39%' },
-  '/portfolio': { left: '25%', top: '46.5%', '--phone-shift': '-28%' },
-};
-
 // One project for each way of making them: by hand, with AI, and both.
 const examples = [['hand'], ['ai'], ['hand', 'ai']]
   .map((made) => projectIndex.find(({ project }) => [project.made ?? []].flat().join() === made.join())?.project)
@@ -62,61 +52,31 @@ function Dial({ scene }) {
   );
 }
 
-// The signpost's own list, enlarged.
-function Destinations() {
+// The real city view, made smaller so the label doesn't cover it. It starts from the museum, where the visitor is.
+function StepBack({ scene, stage }) {
+  // It has a preview of every page, so it loads a stop early and goes away afterward.
+  if (!['clock-idea', 'where-to', 'ride'].includes(scene)) return null;
+
   return (
-    <div className="museum-prop museum-destinations">
-      <strong>Where to?</strong>
-      <div>
-        {citySectors.map(({ route, title, icon }) => {
-          const trip = bikingTrip(HERE, route);
-          return (
-            <div key={route} data-here={route === HERE || undefined}>
-              <span className="museum-destination-icon"><NavIconSvg type={icon} /></span>
-              {title}
-              {trip
-                ? <small><BicycleIcon /><span>{trip.duration}<br />{trip.distance}</span></small>
-                : <small>Current location</small>}
-            </div>
-          );
-        })}
-      </div>
+    <div className="museum-city city" data-zoom={stage === 'above' ? 'above' : 'landing'}
+      style={{ '--places': sectorsFromWest.length, '--focus': spotOf(HERE) }}>
+      <CityGround />
+      <CityStops here={HERE} />
     </div>
   );
 }
 
-function CityMap() {
-  return (
-    <div className="museum-map">
-      <div className="museum-map-land">
-        <svg viewBox="0 0 900 900">
-          <path d="M656 486C610 452 560 420 480 396" />
-          <path d="M656 486C560 540 470 575 372 540S260 480 204 452" />
-        </svg>
-        {[HERE, ...elsewhere.map(({ route }) => route)].filter((route) => mapSpots[route]).map((route, index) => {
-          const trip = bikingTrip(HERE, route);
-          return (
-            <div key={route} className="museum-pin" data-here={route === HERE || undefined}
-              style={{ ...mapSpots[route], '--order': index }}>
-              {citySectors.find((sector) => sector.route === route).title}
-              <small>{trip ? `${trip.duration} · ${trip.distance}` : 'You are here'}</small>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+const destination = citySectors.find(({ route }) => route !== HERE);
+const trip = bikingTrip(HERE, destination.route);
 
-function Ride() {
-  const [destination] = elsewhere;
-  const trip = bikingTrip(HERE, destination.route);
+function Ride({ running }) {
+  const passed = useTurns(running, trip.minutes, 900);
 
   return (
     <div className="museum-ride">
       <div className="museum-ride-city"><Skyline /><Lane /></div>
       <div className="museum-ride-bike"><Cyclist /></div>
-      <p><small>Cycling to</small>{destination.title}<small>{trip.distance} · {trip.duration}</small></p>
+      <p><small>Cycling to</small>{destination.name}<small>{trip.minutes - passed} min left · {trip.distance}</small></p>
     </div>
   );
 }
@@ -146,13 +106,12 @@ function Marks() {
   );
 }
 
-export default function HowItWorks({ scene }) {
+export default function HowItWorks({ scene, stage }) {
   return (
     <>
-      <CityMap />
-      <Destinations />
+      <StepBack scene={scene} stage={stage} />
       <Dial scene={scene} />
-      <Ride />
+      <Ride running={scene === 'ride'} />
       <PlainText />
       <Rack />
       <Marks />

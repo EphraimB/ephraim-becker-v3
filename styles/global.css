@@ -1890,11 +1890,11 @@ button.city-pill:focus-visible {
   image-rendering: crisp-edges;
 }
 
-/* Global body scroll lock when modal is open */
+/* Global body scroll lock when modal is open. Only the site's own city view counts, not the small one in the museum. */
 html.modal-open,
 html.modal-open body,
-html:has(#solar-clock-dialog[open], .city[data-zoom]),
-body:has(#solar-clock-dialog[open], .city[data-zoom]) {
+html:has(#solar-clock-dialog[open], body > .city[data-zoom]),
+body:has(#solar-clock-dialog[open], > .city[data-zoom]) {
   overflow: hidden !important;
 }
 

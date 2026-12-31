@@ -3,7 +3,7 @@ import SlateRack from '../app/portfolio/SlateRack';
 import { exhibits, stops } from '../app/museum/stops';
 import { filterProjects } from '../lib/portfolio-search';
 import '../app/portfolio/styles.css';
-import '../app/museum/styles.css';
+import '../app/museum/label.css';
 
 const everything = { query: '', shelf: null };
 
@@ -22,12 +22,12 @@ const places = {
     <div className="museum-preview">
       <div className="museum-dock">
         <div className="museum-label">
-          <div className="museum-exhibits" data-first="">
-            {exhibits.map((name, index) => <button key={name} type="button" aria-current={index === 0 || undefined}>{name}</button>)}
-          </div>
+          <div className="museum-place"><span>{exhibits.length} exhibits</span><button type="button">All exhibits</button></div>
           <section className="museum-card" data-here=""><h2>{stops[0].title}</h2><p>{stops[0].text}</p></section>
+          <div className="museum-steps">
+            <button type="button" className="museum-next"><strong>Start</strong> <span>{exhibits[0].name}</span></button>
+          </div>
         </div>
-        <div className="museum-next"><strong>Scroll or press for next</strong></div>
       </div>
     </div>
   ),

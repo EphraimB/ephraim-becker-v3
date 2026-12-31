@@ -13,19 +13,19 @@ body:has(.museum) {
   --ease-spring: cubic-bezier(.3, 1.25, .45, 1);
 }
 
-/* The city view's preview of the museum borrows these styles without being a .museum */
-.museum, .museum-preview {
-  --glass: rgba(10, 28, 35, .95);
-  --cream: var(--city-hud-focus);
-  --ink: #3a1a12;
-  width: 100%;
-  color: var(--text-primary);
-  font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-}
+/* One piece for each stop. Scrolling half a piece is enough to reach the next stop. */
+.museum-track { --piece: 50vh; margin-bottom: calc(100vh - var(--piece) - var(--city-header-clearance)); }
+.museum-track i { display: block; height: var(--piece); }
 
-.museum-track { height: calc(var(--stops) * 75vh); margin-bottom: 25vh; }
+/* With a finger, one swipe goes to the next stop instead of flying past a few, so a piece is longer than a swipe.
+   A mouse wheel moves in steps that are too small for this, so it scrolls freely. */
+@media (pointer: coarse) {
+  html:has(.museum) { scroll-snap-type: y mandatory; }
+  /* On phones, the body is a scroll container of its own, which would keep these from reaching the page */
+  body:has(.museum) { overflow: clip visible !important; }
+  .museum-track { --piece: 65svh; }
+  .museum-track i { scroll-margin-top: var(--city-header-clearance); scroll-snap-align: start; scroll-snap-stop: always; }
+}
 
 /* The view behind everything. It dims when something in front of it is being explained. */
 .museum-view {
@@ -38,6 +38,7 @@ body:has(.museum) {
   transition: opacity 1s, filter .9s, scale 1.4s var(--ease-out);
 }
 .museum-view[data-here] { opacity: 1; }
+[data-scene="entrance"] .museum-view[data-here] { filter: brightness(.8); }
 [data-scene="city"] .museum-view[data-here] { filter: none; animation: museum-breathe 6s ease-in-out infinite; }
 [data-scene="island"] .museum-view[data-here] { filter: brightness(.8); scale: 1.04; }
 :is([data-scene="old-clock"], [data-scene="old-map"]) .museum-view[data-here] { filter: brightness(.55); }
@@ -60,124 +61,10 @@ body:has(.museum) {
 .museum-prop small { display: block; }
 .museum-prop .makers-mark { display: block; flex: none; width: 18px; height: 18px; }
 
-/* ================= THE LABEL =================
-   The next label is tucked under this one and the previous one behind it, so it's clear that there's more both ways. */
-
-.museum-dock {
-  position: fixed;
-  z-index: 50;
-  left: 50%;
-  bottom: 0;
-  width: min(620px, 100% - 20px);
-  translate: -50%;
-}
-
-.museum-label {
-  position: relative;
-  z-index: 1;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 18px;
-  background: var(--glass);
-  box-shadow: 0 8px 26px #0008;
-}
-
-.museum-exhibits { display: flex; gap: 4px; padding: 6px 8px 0; overflow-x: auto; scrollbar-width: none; }
-.museum-exhibits::-webkit-scrollbar { display: none; }
-.museum-exhibits button {
-  flex: 1 0 auto;
-  min-height: 46px;
-  padding: 4px 8px 6px;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: #c9d6dc;
-  font: inherit;
-  font-size: 1rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.museum-exhibits button:hover { background: #ffffff12; }
-.museum-exhibits [aria-current] { color: var(--cream); font-weight: 600; }
-
-/* One mark for each stop */
-.museum-marks { display: flex; align-items: center; gap: 4px; height: 8px; margin-top: 3px; }
-.museum-marks i { flex: 1; height: 4px; border-radius: 4px; background: #ffffff38; transition: background .3s, height .3s; }
-.museum-marks [data-seen] { background: var(--cream); }
-.museum-marks [data-here] { height: 8px; background: var(--cream); }
-
-.museum-card { display: none; padding: 9px 20px 18px; }
-.museum-card[data-here] { display: block; animation: museum-arrive .45s var(--ease-out); }
-.museum-card h2 { margin: 1px 0 5px; color: var(--city-hud-text); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
-.museum-card p { text-wrap: pretty; }
-@keyframes museum-arrive { from { opacity: 0; transform: translateY(16px); } }
-
-.museum-back,
-.museum-next {
-  display: block;
-  width: calc(100% - 20px);
-  margin-inline: auto;
-  overflow: hidden;
-  border: 1px solid var(--city-hud-border);
-  border-bottom: 0;
-  border-radius: 18px 18px 0 0;
-  background: var(--city-hud-bg);
-  color: var(--city-hud-text);
-  font: inherit;
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
-}
-:is(.museum-back, .museum-next):hover { background: #7a4538; }
-:is(.museum-back, .museum-next) span { color: var(--city-hud-muted); font-weight: 400; }
-:is(.museum-back, .museum-next, .museum-exhibits button):focus-visible {
-  outline: 2px solid var(--cream);
-  outline-offset: -4px;
-}
-
-.museum-back {
-  height: 62px;
-  margin-bottom: -18px;
-  padding: 0 18px 18px;
-  font-size: 1rem;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  transition: translate .4s var(--ease-out), opacity .3s, visibility .4s;
-}
-.museum-back:disabled { visibility: hidden; opacity: 0; translate: 0 44px; }
-.museum-back[data-skipped] { border-color: var(--cream); }
-.museum-back[data-skipped] span { color: var(--cream); }
-
-.museum-next {
-  display: flex;
-  flex-direction: column;
-  height: 122px;
-  margin-top: -18px;
-  margin-bottom: calc(env(safe-area-inset-bottom, 0px) - 48px);
-  padding: 28px 18px 0;
-  transform: translateY(calc(var(--toward-next, 0) * -14px));
-}
-.museum-next strong,
-.museum-next small { overflow: hidden; }
-.museum-next strong { font-weight: 600; line-height: 1.3; text-overflow: ellipsis; }
-.museum-next small { margin-top: 7px; color: var(--city-hud-muted); font-size: 1rem; line-height: 1.4; }
-
 @media (max-width: 900px) {
   body:has(.museum) {
     --middle: 36svh;
   }
-  .museum-track { height: calc(var(--stops) * 75svh); margin-bottom: 25svh; }
-  .museum-card { padding: 7px 17px 15px; font-size: 1rem; }
-  .museum-card h2 { font-size: 1.3rem; }
-  .museum-exhibits button { min-width: 112px; padding-inline: 9px; font-size: .94rem; }
-  /* The exhibits don't all fit, so the row slides and fades out where there are more */
-  .museum-exhibits {
-    --fade-left: 26px;
-    --fade-right: 26px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
-  }
-  .museum-exhibits[data-first] { --fade-left: 0px; }
-  .museum-exhibits[data-last] { --fade-right: 0px; }
 }
 @media (max-width: 640px) {
   body:has(.museum) { --header-width: min(370px, 100vw - 20px); }

@@ -20,6 +20,13 @@ body:has([data-scene="search"]) .city-header:is([data-island="rest"], [data-isla
   transform: translate(var(--island-shift), calc(-1 * var(--to-header) - 120px)) scale(var(--island-growth));
 }
 
+/* "Where to?" is only an example while the island is explained, so it doesn't compete with the label's Next button */
+body:has([data-scene="island"]) .city-header[data-island="rest"] .island-button:not(:hover, :focus-visible) {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--city-hud-border);
+  color: var(--city-hud-text);
+}
+
 /* At the old park, the island names each part of it */
 body:has([data-scene="park"]) .city-header[data-island="preview"] .city-island {
   border-color: var(--city-hud-focus);
@@ -41,7 +48,7 @@ body:has(:is([data-scene="clock"], [data-scene="clock-idea"], [data-scene="two-c
 
 /* The whole header gives way */
 body:has(:is([data-scene="ride"], [data-scene="plain-text"], [data-scene="old-clock"], [data-scene="old-signpost"],
-  [data-stage="signpost"], [data-stage="map"], [data-scene="ask"], [data-whole-page]))
+  [data-stage="signpost"], [data-stage="map"], [data-scene="old-hologram"], [data-scene="ask"], [data-whole-page]))
   .city-header:is([data-island="rest"], [data-island^="preview"])
   :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) { opacity: 0; }
 
@@ -52,6 +59,11 @@ body:has(.museum) .city-header :is(.city-island, .island-split, [aria-controls="
 @media (max-width: 1500px) {
   body:has([data-stage="drawer"]) .city-header[data-island="rest"]
     :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) { opacity: 0; }
+}
+
+/* On a phone held sideways, the label reaches almost up to the header, so the island stays where it is */
+@media (max-height: 500px) {
+  body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:is([data-island="rest"], [data-island^="preview"]) .city-island { transform: none; }
 }
 
 @media (max-width: 900px) {

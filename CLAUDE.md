@@ -20,7 +20,7 @@ There are no tests or linter. Check a change by running the build, then looking 
 
 New UI must be something that exists inside Ares City: a place, a device or a city service. Matching the colors isn't enough. A "View projects" button and featured project cards were removed from the homepage for this reason, so don't propose them there again. For a new visible element, describe the idea or show a mockup before building it.
 
-Write site text in plain, first-person sentences.
+Write site text in plain, first-person sentences. Visitors include people who have never coded, so a sentence with a technical term has to make sense without knowing the term, and still name it: “Next.js, a toolkit for making websites”. Explain it right there, not in a tooltip or glossary.
 
 ## Things that are easy to miss
 

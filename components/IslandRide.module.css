@@ -32,7 +32,7 @@
   width: 68px;
   height: 64px;
   align-self: end;
-  margin-bottom: 14px;
+  margin-bottom: 9px; /* Puts the tires on the lane */
   overflow: visible;
 }
 

@@ -114,7 +114,7 @@ function Slate({ entry, depth, pulled, onPull, onStep, onOpen, onMark }) {
             <p>{project.story}</p>
           </div>
           {project.technologies.length > 0 && (
-            <p className="slate-tools"><strong>Built with</strong> {project.technologies.join(', ')}</p>
+            <p className="slate-tools"><strong>Built with</strong> {project.technologies.map(({ name }) => name).join(', ')}</p>
           )}
           <div className="slate-actions">
             <button type="button" className="slate-action slate-action--main" aria-haspopup="dialog"

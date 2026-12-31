@@ -9,7 +9,7 @@ body:has(.museum) .city-header:is([data-island="rest"], [data-island^="preview"]
 body:has(.museum) .city-header { --island-growth: 1.9; --island-shift: 0px; }
 body:has(.museum) .city-header[data-island="rest"] {
   --island-growth: 1.4;
-  --island-shift: calc((var(--city-hud-size) + var(--piece-gap)) / -2);
+  --island-shift: calc((var(--city-island-height) + var(--piece-gap)) / -2);
 }
 body:has(:is([data-scene="island"], [data-scene="search"])) .city-header:is([data-island="rest"], [data-island^="preview"]) .city-island {
   border-color: var(--city-hud-focus);

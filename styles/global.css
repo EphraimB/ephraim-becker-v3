@@ -40,7 +40,7 @@
   --city-hud-muted: #f1c8af;
   --city-hud-focus: #ffdcbb;
   --city-hud-ink: #3a1a12; /* Words on a cream button */
-  --city-hud-size: 76px; /* The round pieces beside the island */
+  --city-hud-size: 76px; /* The "Where to?" button once it splits off, and the island while it's small */
   --city-island-height: 92px;
   --city-header-top: 20px;
   --city-header-clearance: calc(var(--city-header-top) + var(--city-island-height) + 16px);
@@ -328,6 +328,7 @@ body {
 
 .city-header {
   --island-width: 560px;
+  --piece-height: var(--city-island-height); /* The clock and the island share it. Only a long search makes the island taller. */
   --piece-gap: 10px;
   position: fixed;
   z-index: 1050;
@@ -355,7 +356,7 @@ body:has(.lightbox-overlay) .city-header { visibility: hidden; }
   flex: 0 1 auto;
   width: var(--island-width);
   min-width: 0;
-  height: var(--city-island-height);
+  height: var(--piece-height);
   overflow: hidden;
   border: 1px solid var(--city-hud-border);
   border-radius: calc(var(--city-island-height) / 2);
@@ -365,7 +366,7 @@ body:has(.lightbox-overlay) .city-header { visibility: hidden; }
   color: var(--city-hud-text);
   transition: width .62s var(--spring), height .62s var(--spring);
 }
-.city-header:is([data-island="arrived"], [data-island^="preview"]) .city-island { height: max(var(--city-hud-size), 64px); }
+.city-header:is([data-island="arrived"], [data-island^="preview"]) { --piece-height: max(var(--city-hud-size), 64px); }
 
 .island-layer { height: 100%; animation: island-appear .3s both; }
 @keyframes island-appear { from { opacity: 0; filter: blur(8px); scale: .96; } }

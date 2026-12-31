@@ -136,7 +136,41 @@ function CardGrid() {
   );
 }
 
-export default function History() {
+// The window a card opened, with the words it had for Galaxy Life.
+function OldHologram({ ready }) {
+  return (
+    <div className="museum-prop old-hologram">
+      <header><b>Web development</b><span className="old-chip">🤖 VIBE CODED WITH AI</span><CloseButton label="Close" tabIndex={-1} /></header>
+      <div>
+        <section>
+          <h4>VISUAL MEDIA COMPONENT</h4>
+          <div className="old-shots">
+            {[1, 2, 3, 4].map((shot) => (
+              <figure key={shot}>
+                {ready && <img src={`/projects/galaxy-life-${shot}.webp`} alt="" />}
+                <figcaption>Screenshot {shot}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="old-dates"><p><small>COMMENCED</small>2026-04-10</p><p><small>COMPLETED</small>2026-04-12</p></div>
+        </section>
+        <section>
+          <h3>Galaxy Life</h3>
+          <p className="old-description">
+            <small>SYSTEM DESCRIPTION</small>
+            An interactive 3D space travel and planetary survival simulator. Your webcam tracks your face, and the cockpit view moves with you.
+          </p>
+          <h4>DEVELOPMENT DETAILS &amp; CHALLENGES</h4>
+          <p>My futuristic cockpit won 1st Place for UI Design at the Adelphi University AI Society Hackathon. I vibe coded the app with AI in just 2 hours, then improved it over the weekend.</p>
+          <h4>WHAT I TOOK AWAY</h4>
+          <p>AI helped me build complex 3D graphics and computer vision solo, and fast.</p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+export default function History({ ready }) {
   return (
     <>
       <OldClock />
@@ -145,6 +179,7 @@ export default function History() {
       <InterestsWindow />
       <FlipCard />
       <CardGrid />
+      <OldHologram ready={ready} />
     </>
   );
 }

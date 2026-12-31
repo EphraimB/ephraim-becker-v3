@@ -12,6 +12,7 @@ import HowItWorks from './HowItWorks';
 import { wantsLessMotion } from './motion';
 import { exhibits, oldViews, stops, stopsOf } from './stops';
 import './styles.css';
+import './label.css';
 import './header.css';
 import './how-it-works.css';
 import './easter-eggs.css';
@@ -174,7 +175,7 @@ export default function AresMuseum() {
         <HowItWorks scene={scene} stage={stage} />
         <EasterEggs scene={scene} />
         <Experiments scene={scene} stage={stage} ready={reached('ask')} />
-        <History />
+        <History ready={reached('old-hologram')} />
         <BeforeAresCity scene={scene} stage={stage} ready={reached('first-plan')} />
       </div>
 

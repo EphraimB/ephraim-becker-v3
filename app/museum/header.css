@@ -48,7 +48,7 @@ body:has(:is([data-scene="clock"], [data-scene="clock-idea"], [data-scene="two-c
 
 /* The whole header gives way */
 body:has(:is([data-scene="ride"], [data-scene="plain-text"], [data-scene="old-clock"], [data-scene="old-signpost"],
-  [data-stage="signpost"], [data-stage="map"], [data-scene="ask"], [data-whole-page]))
+  [data-stage="signpost"], [data-stage="map"], [data-scene="old-hologram"], [data-scene="ask"], [data-whole-page]))
   .city-header:is([data-island="rest"], [data-island^="preview"])
   :is(.city-island, .island-split, [aria-controls="solar-clock-dialog"]) { opacity: 0; }
 

@@ -72,6 +72,7 @@ Add an entry to `data/projects.json`. These fields control its slate in the rack
 | Field | What it does |
 | --- | --- |
 | `shelf` | The shelf it sits on. A new name adds a new shelf |
+| `technologies` | What it was built with. `name` is the tool, and `use` finishes the sentence for people who don't know it: "MediaPipe to follow your face" |
 | `made` | Its maker's mark: `"hand"`, `"ai"`, or `["hand", "ai"]` for both. Leave it out for no mark |
 | `hook` | The few words on the slate's edge. About 36 characters fit on a phone |
 | `story` | What I did, shown in the peek |

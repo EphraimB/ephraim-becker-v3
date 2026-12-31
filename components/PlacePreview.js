@@ -3,7 +3,7 @@ import SlateRack from '../app/portfolio/SlateRack';
 import { exhibits, stops } from '../app/museum/stops';
 import { filterProjects } from '../lib/portfolio-search';
 import '../app/portfolio/styles.css';
-import '../app/museum/styles.css';
+import '../app/museum/label.css';
 
 const everything = { query: '', shelf: null };
 

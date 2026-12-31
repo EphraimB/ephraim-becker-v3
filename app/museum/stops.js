@@ -37,7 +37,7 @@ export const stops = [
   {
     exhibit: 0, scene: 'island',
     title: 'The Dynamic Island',
-    text: 'I love the Dynamic Island. It always shows where you are, and when you go somewhere else, the name and the view change with it.',
+    text: 'I love the Dynamic Island, the black pill at the top of newer iPhones that changes with what you’re doing. Mine always shows where you are, and when you go somewhere else, the name and the view change with it.',
   },
   {
     exhibit: 0, scene: 'clock',
@@ -62,7 +62,7 @@ export const stops = [
   {
     exhibit: 0, scene: 'plain-text',
     title: 'What search engines see',
-    text: 'Search engines can’t see inside heavy 3D worlds. So Ares City is a 2D website built with Next.js, and underneath the city, every page is text they can read.',
+    text: 'Search engines like Google can’t see inside heavy 3D worlds. So I built Ares City in 2D with Next.js, a toolkit for making websites, and underneath the city, every page is text they can read.',
   },
   {
     exhibit: 0, scene: 'archives', view: '/portfolio', stages: [['rack', 0], ['peek', 2200]],
@@ -72,7 +72,7 @@ export const stops = [
   {
     exhibit: 0, scene: 'marks', view: '/portfolio',
     title: 'By hand and with AI',
-    text: 'I vibe coded this website: I directed the work, and AI generated the structure and first styles. On the slates, a hand marks what I made by hand and a spark marks what I made with AI.',
+    text: 'I vibe coded this website: I told AI what I wanted, and it wrote the structure and first styles. On the slates, a hand marks what I made by hand and a spark marks what I made with AI.',
   },
   {
     exhibit: 1, scene: 'two-clocks',
@@ -117,7 +117,7 @@ export const stops = [
   {
     exhibit: 2, scene: 'noticing', view: '/',
     title: 'The homepage that noticed you',
-    text: 'I tried to imitate a brain-computer interface by guessing what you were thinking from how you moved your mouse or scrolled on your phone. It was too complex for me, but I may come back to it.',
+    text: 'A brain-computer interface lets you use a computer with your thoughts. I tried to imitate one by guessing what you were thinking from how you moved your mouse or scrolled on your phone. It was too complex for me, but I may come back to it.',
   },
   {
     exhibit: 3, scene: 'old-clock',
@@ -125,7 +125,7 @@ export const stops = [
     text: 'Before the globe, the time was one line of text at the top of every page. I replaced it in December 2026.',
   },
   {
-    exhibit: 3, scene: 'old-map', stages: [['tab', 0], ['drawer', 2000], ['signpost', 7000]],
+    exhibit: 3, scene: 'old-map', stages: [['tab', 0], ['drawer', 2000]],
     title: 'The tactical map',
     text: 'A tab on the left opened this drawer, but it wasn’t obvious to other people that they could click it. I replaced the tab and the drawer with a “Where to?” signpost, which was easier and faster.',
   },
@@ -145,9 +145,14 @@ export const stops = [
     text: 'My projects started as cards you flipped over. Then they were a grid under a panel of filters. I replaced it with the rack so employers, friends, family and curious strangers can see everything at a glance.',
   },
   {
+    exhibit: 3, scene: 'old-hologram', view: '/portfolio',
+    title: 'The old project hologram',
+    text: '“Activate hologram” opened this window, with glowing borders and headings like “System description”. The button’s name was confusing, so now it says “See the full project”, and the whole project fits in one view.',
+  },
+  {
     exhibit: 3, scene: 'old-slates', view: '/portfolio', stages: [['shiny', 0], ['flat', 3600]],
     title: 'The first glass slates',
-    text: 'My first glass slates had shiny edges, a glare and a copper glow. They reminded me of Android 2.3 Gingerbread, so I made them flat.',
+    text: 'My first glass slates had shiny edges, a glare and a copper glow. They reminded me of Android 2.3 Gingerbread, the phone software from 2010, so I made them flat.',
   },
   {
     exhibit: 4, scene: 'first-plan', stages: [['plan', 0], ['map', 4600]],
@@ -158,12 +163,12 @@ export const stops = [
     exhibit: 4, scene: 'mega-plan',
     stages: [['split', 0], ['app', 3600], ['gone', 9200, { view: '/', place: 'Citizen Suite' }]],
     title: 'The mega website I planned',
-    text: 'Version three was going to be a mega website, with each old feature in its own Docker app. A year and a half alone on the budgeting app wore me out, and I was back in college. So in summer 2026, I made Ares City, a static website.',
+    text: 'Version three was going to be a mega website, with each old feature as its own app, packed in its own box with Docker. A year and a half alone on the budgeting app wore me out, and I was back in college. So in summer 2026, I made Ares City, a static website: just pages, with no apps running behind them.',
   },
   {
     exhibit: 4, scene: 'second-site', wholePage: true,
     title: 'My second website',
-    text: 'I made it in 2024 to learn Next.js and get a better look. Everything was glass, and my name at the top was in my own handwriting.',
+    text: 'I made it in 2024 to get a better look and to learn Next.js, the toolkit I still use for this website. Everything was glass, and my name at the top was in my own handwriting.',
   },
   {
     exhibit: 4, scene: 'pi-age', wholePage: true,
@@ -178,7 +183,7 @@ export const stops = [
   {
     exhibit: 4, scene: 'whole-life', wholePage: true,
     title: 'My whole life in one place',
-    text: 'My first website was about my life with autism. It had my diary, my college classes and a budget planner. PHP got painful and the website got too personal, so I left it in January 2023.',
+    text: 'My first website was about my life with autism. It had my diary, my college classes and a budget planner. PHP, the language I wrote it in, got painful and the website got too personal, so I left it in January 2023.',
   },
   {
     exhibit: 4, scene: 'budget', wholePage: true,

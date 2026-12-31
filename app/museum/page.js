@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { citySectors } from '../../lib/city-navigation';
 import { previewIsland, useLiveActivity } from '../../lib/island-content';
 import BeforeAresCity from './BeforeAresCity';
@@ -142,7 +142,9 @@ export default function AresMuseum() {
   // Turning a phone changes the length of the track, so land on the same stop again.
   const onTurn = useEffectEvent(() => goTo(at, { jumped: true }));
 
-  useEffect(() => {
+  // A layout effect, so the listeners go away together with the page. Otherwise, the scroll to the top of the next page
+  // could still reach them once the track is gone.
+  useLayoutEffect(() => {
     let width = window.innerWidth;
     const onResize = () => {
       if (window.innerWidth !== width && window.scrollY > 8) onTurn();

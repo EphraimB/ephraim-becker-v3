@@ -24,14 +24,16 @@ The website is structured as a **spatial city grid of interconnected sectors**:
 
 - **Citizen Suite** (`/`): Ephraim's home and personal profile, with his biography, social links and interests.
 - **Portfolio Archives** (`/portfolio`): Ephraim's nameplate above a rack of slates, one for each project, cut from the same smoked glass as the control room behind them. The glass is flat, without shine or glow, and cream marks whatever is active. Pulling one out gives a peek, and "See the full project" projects it as a hologram with everything in one view. Shelves group the slates, and maker's marks show whether a project was made by hand, with AI or both.
-- **Ares City Museum** (`/museum`): Five exhibits, in this order: how the website works, its easter eggs, experiments that didn't stay, its history, and what came before Ares City, going back in time to the first website. Scrolling moves from stop to stop, and the website itself changes to show what each label explains: the real Dynamic Island grows, the signpost opens into a city map, in History one part at a time goes back to its old look, and in Before Ares City the older websites cover the whole page. Nothing points at the background artwork, so it can be replaced.
+- **Ares City Museum** (`/museum`): Five exhibits, in this order: how the website works, its easter eggs, experiments that didn't stay, its history, and what came before Ares City, going back in time to the first website. Scrolling moves from stop to stop, and the website itself changes to show what each label explains: the real Dynamic Island grows, the page steps back to show the city, in History one part at a time goes back to its old look, and in Before Ares City the older websites cover the whole page. Nothing points at the background artwork, so it can be replaced.
 
 ---
 
 ## 🧭 Navigation Concept
 
-- The **Dynamic Island** shows the current sector, and its "Where to?" picker lists destinations with biking estimates.
-- During a trip, the clock, island and signpost merge into one capsule that shows the bike ride (`IslandRide.js`). The new page never waits for the ride.
+- The **city view** (`CityView.js`) is how people choose where to go. "Where to?" steps back until the page is a card beside previews of the other sectors, above the city. Each one has its plain name, biking time and distance. It opens by itself only on someone's first visit to the homepage. The previews are made from the pages' own parts (`PlacePreview.js`), not screenshots.
+- The **Dynamic Island** shows what's happening right now: the current sector, the city view's question, the bike ride, a search, or what someone has open. While something is open, "Where to?" splits off into its own button.
+- During a trip, the island shows the bike ride and counts down the minutes (`IslandRide.js`). The new page never waits for the ride.
+- Navigation uses plain names (Home, Projects, Museum) so it makes sense to people who have never been here. The sector names come second.
 - Sector transitions should feel smooth, avoiding harsh traditional web-page reloads.
 
 ---

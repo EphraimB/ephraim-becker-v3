@@ -25,7 +25,7 @@ export const stops = [
   {
     exhibit: 0, scene: 'island',
     title: 'The Dynamic Island',
-    text: 'I love the Dynamic Island. It always shows where you are, and when you go somewhere else, the name and the view change with it.',
+    text: 'I love the Dynamic Island. It always shows where you are, and when you go somewhere else, the name and the view change with it. If you open something, like one of my interests or projects, it shows that too.',
   },
   {
     exhibit: 0, scene: 'clock',
@@ -38,14 +38,14 @@ export const stops = [
     text: 'I wanted the time here to belong to Mars. My first version split the sol into hours, minutes and seconds, but hours come from Earth. So I dropped them, and now it shows how far along the sol is.',
   },
   {
-    exhibit: 0, scene: 'signpost', stages: [['list', 0], ['map', 3000]],
-    title: 'The “Where to?” signpost',
-    text: 'Press it to see every place in the city and how long the bike ride takes. Pick one, and you’re on your way.',
+    exhibit: 0, scene: 'where-to', stages: [['page', 0], ['above', 900]],
+    title: 'Where to?',
+    text: 'Press “Where to?” and you step back until you can see the whole city. Every place is there, with how long it takes to bike to it. Pick one, and you’re on your way. It was inspired by the iPhone’s app switcher and Google Maps.',
   },
   {
     exhibit: 0, scene: 'ride',
     title: 'The bike ride',
-    text: 'When you pick a place, the clock, island and signpost merge into one and I bike across the city inside. The next page opens right away, so the ride never slows you down.',
+    text: 'When you pick a place, the page opens right away while I bike there inside the island. The minutes count down until I arrive.',
   },
   {
     exhibit: 0, scene: 'plain-text',
@@ -113,9 +113,14 @@ export const stops = [
     text: 'Before the globe, the time was one line of text at the top of every page. I replaced it in December 2026.',
   },
   {
-    exhibit: 3, scene: 'old-map', stages: [['tab', 0], ['drawer', 2000], ['list', 7000]],
+    exhibit: 3, scene: 'old-map', stages: [['tab', 0], ['drawer', 2000], ['signpost', 7000]],
     title: 'The tactical map',
-    text: 'A tab on the left opened this drawer, but it wasn’t obvious to other people that they could click it. I replaced the tab and the drawer with “Where to?”, which is easier and faster.',
+    text: 'A tab on the left opened this drawer, but it wasn’t obvious to other people that they could click it. I replaced the tab and the drawer with a “Where to?” signpost, which was easier and faster.',
+  },
+  {
+    exhibit: 3, scene: 'old-signpost', stages: [['signpost', 0], ['list', 2200]],
+    title: 'The signpost',
+    text: '“Where to?” used to be a small signpost beside the island, and pressing it opened this list. It was easy to miss, so I made the button bigger and replaced the list with a view of the whole city.',
   },
   {
     exhibit: 3, scene: 'old-labels', stages: [['today', 0], ['before', 1300]],

@@ -1,14 +1,16 @@
 .clock {
-  grid-column: 1;
-  width: var(--city-hud-size);
+  flex: none;
+  width: var(--piece-height);
+  margin-right: var(--piece-gap);
   color: #fff4e9;
+  transition: width .62s var(--spring), margin .62s var(--spring), opacity .25s;
 }
 
 .trigger {
   display: grid;
   place-items: center;
   width: 100%;
-  height: var(--city-hud-size);
+  aspect-ratio: 1;
   padding: 2px;
   border: 1px solid var(--city-hud-border);
   overflow: hidden;
@@ -18,18 +20,6 @@
   color: inherit;
   cursor: pointer;
   transition: filter 180ms ease;
-}
-
-/* During a ride the clock merges into the Dynamic Island. */
-:global(.city-header[data-ride]) .trigger {
-  transform: translateX(var(--island-shift, 0px));
-  opacity: var(--island-content, 1);
-}
-
-:global(.city-header[data-ride="merge"]) .trigger {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
 }
 
 .trigger:hover {
@@ -294,6 +284,13 @@
 }
 
 @media (max-width: 640px) {
+  /* The curved heading is too small to read here, so the numbers use its space */
+  .compact .title { display: none; }
+  .compact .date { top: 24%; }
+  .compact .year { font-size: 32cqi; }
+  .compact .sol { font-size: 24cqi; }
+  .compact .fraction { top: 59%; font-size: 19cqi; }
+
   .panel {
     --planet-size: min(76vw, 17.5rem);
     grid-template-columns: var(--planet-size);
@@ -306,6 +303,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .clock,
   .trigger {
     transition: none;
   }

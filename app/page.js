@@ -70,11 +70,8 @@ export default function AresDashboard() {
 
   // Lock background body scrolling when modal is active
   useEffect(() => {
-    if (activeInterest) {
-      document.documentElement.classList.add('modal-open');
-    } else {
-      document.documentElement.classList.remove('modal-open');
-    }
+    if (!activeInterest) return;
+    document.documentElement.classList.add('modal-open');
     return () => {
       document.documentElement.classList.remove('modal-open');
     };

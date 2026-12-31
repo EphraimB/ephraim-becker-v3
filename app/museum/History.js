@@ -1,4 +1,5 @@
 import CloseButton from '../../components/CloseButton';
+import { BicycleIcon, LocationIcon } from '../../components/IslandIcons';
 import { useMarsTime } from '../../components/SolClock';
 
 // Earlier versions of the site's parts, with the words and colors they had in its git history.
@@ -37,6 +38,35 @@ function TacticalMap() {
         </section>
       </div>
     </>
+  );
+}
+
+function SignpostIcon() {
+  return (
+    <svg viewBox="0 0 24 24">
+      <path d="M12 1.4v21.2M8.7 22.6h6.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M5.2 2.9h13.3L21.6 5l-3.1 2.1H5.2ZM18.8 8.8H5.5L2.4 10.9 5.5 13h13.3ZM5.2 14.7h13.3l3.1 2.1-3.1 2.1H5.2Z"
+        fill="currentColor" stroke="#66372e" strokeWidth="1.1" strokeLinejoin="round" paintOrder="stroke" />
+    </svg>
+  );
+}
+
+// The header before the city view, and the list its signpost opened.
+function Signpost() {
+  return (
+    <div className="museum-prop old-signpost">
+      <div className="old-header">
+        <i />
+        <p><LocationIcon /><span>Ares City Museum<small>Current location</small></span></p>
+        <b><SignpostIcon />Where to?</b>
+      </div>
+      <div className="old-list">
+        <strong>Where to?</strong>
+        <section>Citizen Suite<small><BicycleIcon /><span>6 min 34 sec<br />2 km</span></small></section>
+        <section>Portfolio Archives<small><BicycleIcon /><span>21 min 18 sec<br />6.4 km</span></small></section>
+        <section data-here="">Ares City Museum<small>Current location</small></section>
+      </div>
+    </div>
   );
 }
 
@@ -106,14 +136,50 @@ function CardGrid() {
   );
 }
 
-export default function History() {
+// The window a card opened, with the words it had for Galaxy Life.
+function OldHologram({ ready }) {
+  return (
+    <div className="museum-prop old-hologram">
+      <header><b>Web development</b><span className="old-chip">🤖 VIBE CODED WITH AI</span><CloseButton label="Close" tabIndex={-1} /></header>
+      <div>
+        <section>
+          <h4>VISUAL MEDIA COMPONENT</h4>
+          <div className="old-shots">
+            {[1, 2, 3, 4].map((shot) => (
+              <figure key={shot}>
+                {ready && <img src={`/projects/galaxy-life-${shot}.webp`} alt="" />}
+                <figcaption>Screenshot {shot}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="old-dates"><p><small>COMMENCED</small>2026-04-10</p><p><small>COMPLETED</small>2026-04-12</p></div>
+        </section>
+        <section>
+          <h3>Galaxy Life</h3>
+          <p className="old-description">
+            <small>SYSTEM DESCRIPTION</small>
+            An interactive 3D space travel and planetary survival simulator. Your webcam tracks your face, and the cockpit view moves with you.
+          </p>
+          <h4>DEVELOPMENT DETAILS &amp; CHALLENGES</h4>
+          <p>My futuristic cockpit won 1st Place for UI Design at the Adelphi University AI Society Hackathon. I vibe coded the app with AI in just 2 hours, then improved it over the weekend.</p>
+          <h4>WHAT I TOOK AWAY</h4>
+          <p>AI helped me build complex 3D graphics and computer vision solo, and fast.</p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+export default function History({ ready }) {
   return (
     <>
       <OldClock />
       <TacticalMap />
+      <Signpost />
       <InterestsWindow />
       <FlipCard />
       <CardGrid />
+      <OldHologram ready={ready} />
     </>
   );
 }

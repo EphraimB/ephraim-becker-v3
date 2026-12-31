@@ -53,7 +53,7 @@ Each sector page must adhere to these rules:
 
 ## 🗺 Navigation
 
-- **Primary Navigation**: The **Dynamic Island** header and its "Where to?" destination picker. Destinations are listed in `lib/city-navigation.js`.
+- **Primary Navigation**: The **Dynamic Island** header and the city view that its "Where to?" button opens. Destinations are listed in `lib/city-navigation.js`.
 - **Spatial Transitions**: Moving between sectors should feel like travel, not a sudden page reload.
 
 ---

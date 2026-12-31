@@ -7,7 +7,7 @@
   font-display: swap;
 }
 
-/* The first plan, which then opens into the city map from how-it-works.css */
+/* The first plan, which then opens into a map of the city */
 .early-plan {
   width: min(660px, 93vw);
   padding: 20px 24px;
@@ -29,8 +29,78 @@
 [data-stage="plan"] .early-plan li:nth-child(2) { animation-delay: .8s; }
 [data-stage="plan"] .early-plan li:nth-child(3) { animation-delay: 1.1s; }
 [data-stage="plan"] .early-plan li:nth-child(4) { animation-delay: 1.4s; }
-[data-scene="first-plan"] .museum-map { clip-path: circle(0 at 50% var(--middle)); }
-[data-scene="first-plan"][data-stage="map"] .museum-map { clip-path: circle(150vmax at 50% var(--middle)); }
+
+/* The city it became */
+.museum-map {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#070c16 12%, #2a0f08 60%, #1b0906);
+  clip-path: circle(0 at 50% var(--middle));
+  pointer-events: none;
+  transition: clip-path .8s cubic-bezier(.6, 0, .4, 1);
+}
+[data-stage="map"] .museum-map {
+  clip-path: circle(150vmax at 50% var(--middle));
+  transition: clip-path 1.3s .2s cubic-bezier(.5, 0, .25, 1);
+}
+.museum-map-land {
+  --land: max(100vw, 100vh);
+  position: absolute;
+  left: 50%;
+  top: calc(var(--middle) + 2vh);
+  width: var(--land);
+  height: var(--land);
+  translate: -50% -48%;
+  scale: 1.5;
+  transform-origin: 50% 48%;
+  transition: scale 1.9s .2s var(--ease-out);
+}
+[data-stage="map"] .museum-map-land { scale: 1; }
+.museum-map-land::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent);
+}
+/* Loads once someone starts looking around */
+.museum[data-inside] .museum-map-land::before { background: url('/assets/images/backgrounds/city-map.webp') center / cover; }
+.museum-map-land svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--cream);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px #ffb072);
+}
+.museum-map-land path { stroke-width: 4.5; stroke-dasharray: 1 11; }
+[data-stage="map"] .museum-map-land path { animation: museum-route 1s linear infinite; }
+@keyframes museum-route { to { stroke-dashoffset: -12; } }
+.museum-pin {
+  position: absolute;
+  padding: 8px 15px;
+  border: 1px solid var(--city-hud-border);
+  border-radius: 22px;
+  background: var(--city-hud-bg);
+  box-shadow: 0 8px 20px #000a;
+  color: var(--city-hud-text);
+  font: 650 1rem/1.2 system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% -100%;
+  scale: .3;
+  transform-origin: 50% 100%;
+  transition: opacity .3s, scale .5s var(--ease-spring);
+}
+.museum-pin small { display: block; color: var(--city-hud-muted); font-size: .81rem; font-weight: 400; }
+.museum-pin[data-here] { background: var(--cream); color: var(--ink); }
+.museum-pin[data-here] small { color: #5b3327; }
+[data-stage="map"] .museum-pin { opacity: 1; scale: 1; transition-delay: calc(1s + var(--order) * .18s); }
 
 /* The mega website: containers, then the one app that got built */
 [data-scene="mega-plan"][data-stage="gone"] .museum-view[data-here] { filter: none; animation: museum-breathe 6s ease-in-out infinite; }
@@ -291,6 +361,9 @@ body:has([data-whole-page]) .hud-scanline { visibility: hidden; }
 [data-scene="day-one"] .early-day-one section > p:last-child { animation-delay: 2.2s; }
 
 @media (max-width: 900px) {
+  .museum-map-land { --land: max(150vw, 60vh); }
+  .museum-pin { padding: 6px 11px; font-size: .88rem; translate: var(--phone-shift, -50%) -100%; }
+  .museum-pin small { font-size: .75rem; }
   .early-plan { padding: 14px 15px; font-size: 13px; }
   .early-plan h3 { font-size: 17px; }
   .early-plan li { padding: 7px 9px; font-size: 12.5px; }

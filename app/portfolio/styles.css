@@ -220,7 +220,7 @@
 
   .slate-rack {
     /* The slates share the height the window has left, so the whole rack stays in view */
-    --rack-step: clamp(40px, calc((100dvh - var(--city-hud-size) - 130px) / var(--rack-rows)), 49px);
+    --rack-step: clamp(40px, calc((100dvh - var(--city-island-height) - 130px) / var(--rack-rows)), 49px);
     position: relative;
     display: grid;
     /* The last row takes any extra height, so a tall peek never spreads the slates apart */
@@ -261,13 +261,13 @@
 
   .slate-peek {
     position: sticky;
-    top: calc(var(--city-hud-size) + 32px);
+    top: calc(var(--city-island-height) + 32px);
     z-index: 1;
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: start;
     flex-direction: column;
-    max-height: max(100dvh - var(--city-hud-size) - 118px, 440px);
+    max-height: max(100dvh - var(--city-island-height) - 118px, 440px);
     margin-left: var(--slate-pull);
     overflow: hidden;
     border: 1px solid rgba(255, 224, 194, .5);
@@ -303,11 +303,6 @@
   .nameplate-school { display: none; }
   .shelf-labels { gap: 4px; }
   .shelf-label { padding: 0 10px; font-size: .9rem; }
-}
-
-/* There's no room beside the signpost here, and the tip would cover the nameplate. Other sectors still show it */
-@media (max-width: 1039px) {
-  .os-workspace:has(.nameplate) .island-tip { display: none; }
 }
 
 /* Phones: a slate opens in its place in the stack */

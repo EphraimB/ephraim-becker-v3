@@ -64,7 +64,7 @@
 }
 [data-stage="drawer"] .old-drawer { translate: 0; visibility: visible; transition: translate .6s cubic-bezier(.19, 1, .22, 1); }
 .old-drawer::before { content: ''; position: absolute; inset: 0; opacity: .18; }
-.museum[data-moved] .old-drawer::before { background: url('/assets/images/museum/city-map.webp') center / cover; }
+.museum[data-inside] .old-drawer::before { background: url('/assets/images/backgrounds/city-map.webp') center / cover; }
 .old-drawer > * { position: relative; }
 .old-drawer-close {
   display: block;
@@ -100,6 +100,42 @@
 .old-drawer [data-here] em { color: #00f0ff; }
 .old-drawer strong { display: flex; justify-content: space-between; gap: 8px; margin: 3px 0; color: #fff; font-size: 14px; }
 .old-drawer strong em { flex: none; padding-top: 3px; }
+
+/* The header's old signpost, and the list it opened */
+.old-signpost { width: min(468px, 94vw); color: #fff3e8; font: 500 17px/1.2 system-ui, sans-serif; transform: translateY(var(--to-header)); }
+:is([data-stage="signpost"], [data-stage="list"]) .old-signpost { opacity: 1; transform: translateY(105px); transition: opacity .2s, transform .9s var(--ease-spring); }
+[data-stage="list"] .old-signpost { transform: none; }
+.old-header { display: flex; justify-content: center; gap: 10px; }
+.old-header > * { height: 76px; border: 1px solid #e5ad8466; background: #66372e; box-shadow: 0 6px 19px #27100ab0; }
+.old-header i, .old-header b { display: grid; flex: 0 0 76px; border-radius: 50%; }
+.old-header i { background: linear-gradient(#502d2380, #2b15137a), url('/assets/images/mars-viking-pia00407.webp') center / cover; }
+.old-header b { place-items: center; place-content: center; gap: 3px; font-size: 10.9px; font-weight: 650; line-height: 1; white-space: nowrap; }
+.old-header b svg { width: 34px; height: 34px; }
+[data-stage="list"] .old-header b { border-color: #ffdcbb; background: #7a4538; }
+.old-header p { flex: 1; display: flex; align-items: center; gap: 7px; min-width: 0; padding-inline: 17px; border-radius: 38px; font-size: 16px; font-weight: 650; }
+.old-header p svg { flex: none; width: 18px; color: #f1c8af; }
+.old-header small { margin-top: 5px; color: #f1c8af; font-size: 10.2px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.old-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  width: min(360px, 86vw);
+  margin: 8px 0 0 auto;
+  padding: 12px 10px 10px;
+  border: 1px solid #e1a47d66;
+  border-radius: 20px;
+  background: #42241ff5;
+  opacity: 0;
+  transform: scale(.2);
+  transform-origin: calc(100% - 38px) 0;
+  transition: opacity .2s, transform .7s var(--ease-spring);
+}
+[data-stage="list"] .old-list { opacity: 1; transform: none; }
+.old-list strong { grid-column: 1 / -1; padding: 0 8px 3px; font-size: 1.15rem; }
+.old-list section { display: grid; align-content: center; gap: 5px; min-height: 76px; padding: 7px 11px; border: 1px solid #f2c2a329; border-radius: 12px; background: #f5cfb013; }
+.old-list section[data-here] { grid-column: 1 / -1; min-height: 58px; border-color: #f0be9473; background: #f1b88e26; }
+.old-list small { display: flex; align-items: center; gap: 6px; color: #f1c8af; font-size: 14px; }
+.old-list small svg { flex: none; width: 17px; }
 
 /* A window as it is today, which then gets its old labels back. The museum's own label changes with it. */
 .old-window { display: grid; width: min(600px, 94vw); scale: .8; }
@@ -257,6 +293,50 @@
   text-align: right;
 }
 
+/* The window each card opened, before a project fit in one view. It covered the header, so it can use all the room
+   above the label. */
+.old-hologram {
+  --room: calc(100vh - 280px);
+  top: calc(var(--room) / 2);
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 94vw);
+  height: min(520px, var(--room) - 32px);
+  overflow: hidden;
+  border: 2px solid #00f0ff;
+  border-radius: 16px;
+  background: rgba(10, 14, 30, .96);
+  box-shadow: 0 0 40px rgba(0, 240, 255, .35);
+  color: #f2f6fc;
+  font: 14px/1.5 var(--font-sans);
+  transform: scale(.9);
+}
+[data-scene="old-hologram"] .old-hologram { opacity: 1; transform: none; }
+.old-hologram header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-bottom: 1.5px solid rgba(0, 240, 255, .25);
+  background: rgba(6, 9, 20, .4);
+}
+.old-hologram header b { font-size: 16px; font-weight: 600; }
+.old-hologram header .old-chip { align-self: center; border-color: #c77dff; color: #d6b4fc; }
+.old-hologram header .close-button { margin-left: auto; }
+.old-hologram > div { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; min-height: 0; padding: 16px 20px; }
+.old-hologram :is(h3, h4, small, .old-dates) { font-family: var(--font-tech); }
+.old-hologram h3 { margin-bottom: 9px; font-size: 19px; }
+.old-hologram h4 { margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, .08); color: #00f0ff; font-size: 11px; }
+.old-hologram h4 ~ h4 { margin-top: 12px; color: #0f8; }
+.old-hologram small { display: block; color: #00f0ff; font-size: 9px; letter-spacing: 1px; }
+.old-description { margin-bottom: 14px; padding: 9px 13px; border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px; background: rgba(255, 255, 255, .03); }
+.old-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.old-shots figure { height: 142px; padding: 6px; border: 1.5px solid rgba(255, 255, 255, .1); border-radius: 10px; background: rgba(0, 0, 0, .3); }
+.old-shots img { display: block; width: 100%; height: 104px; border-radius: 6px; object-fit: cover; }
+.old-shots figcaption { margin-top: 3px; color: #f1c8af; font-size: 12px; text-align: center; }
+.old-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.old-dates p { padding: 8px 10px; border: 1px solid rgba(255, 255, 255, .07); border-radius: 8px; font-size: 12px; font-weight: 700; }
+
 /* The first glass slates: shiny edges, a glare across the rack and a copper glow */
 .museum-glare {
   position: absolute;
@@ -293,9 +373,20 @@
 @media (min-width: 901px) and (max-height: 800px) {
   .old-flip { height: 280px; }
   .old-cards article { height: 206px; }
+  .old-shots figure { height: 112px; }
+  .old-shots img { height: 76px; }
 }
 
 @media (max-width: 900px) {
+  .old-hologram { --room: calc(100svh - 345px); }
+  .old-hologram header { gap: 8px; padding: 7px 10px 7px 14px; white-space: nowrap; }
+  .old-hologram header b { font-size: 14px; }
+  .old-hologram header .old-chip { font-size: 8px; }
+  .old-hologram > div { grid-template-columns: 1fr; gap: 14px; padding: 12px 14px; }
+  .old-shots figure { height: 98px; }
+  .old-shots img { height: 62px; }
+  .old-dates { display: none; }
+
   .old-tab { top: 104px; }
 
   .old-window > div { padding: 15px; }

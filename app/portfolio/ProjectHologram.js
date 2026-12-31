@@ -165,7 +165,12 @@ export default function ProjectHologram({ project, opener, onClose }) {
               </section>
             )}
             {project.technologies.length > 0 && (
-              <p className="hologram-tools"><strong>Built with</strong> {project.technologies.join(', ')}</p>
+              <p className="hologram-tools">
+                <strong>Built with</strong>{' '}
+                {project.technologies.map(({ name, use }, index) => (
+                  <span key={name}>{index > 0 && ', '}<b>{name}</b>{use && ` ${use}`}</span>
+                ))}
+              </p>
             )}
           </div>
 
